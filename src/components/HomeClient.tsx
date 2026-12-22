@@ -213,16 +213,11 @@ export function HomeClient({ projects, shots }: HomeClientProps) {
         const isHovered = hoveredRef.current === item.id;
         const scale = (0.58 + depth * 0.56) * (isHovered ? 1.18 : 1);
 
-        let opacity = 0.28 + depth * 0.72;
-        if (selectedRef.current) {
-          opacity = 0;
-        } else if (hoveredRef.current && !isHovered) {
-          opacity *= 0.42;
-        }
+        const opacity = selectedRef.current ? 0 : 1;
 
         el.style.transform = `translate3d(calc(-50% + ${px.toFixed(1)}px), calc(-50% + ${py.toFixed(1)}px), 0) scale(${scale.toFixed(3)})`;
         el.style.zIndex = String(isHovered ? 60 : Math.round(depth * 40) + 1);
-        el.style.opacity = opacity.toFixed(3);
+        el.style.opacity = String(opacity);
       }
 
       raf = requestAnimationFrame(animate);
