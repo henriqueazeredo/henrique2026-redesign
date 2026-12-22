@@ -7,6 +7,8 @@ export interface Project {
   year: string;
   shortDescription: string;
   cover: string;
+  coverWidth: number;
+  coverHeight: number;
   accent: string;
   role: string;
   team: string;
@@ -23,6 +25,8 @@ export interface Shot {
   title: string;
   category: string;
   src: string;
+  width: number;
+  height: number;
   aspect: "landscape" | "portrait" | "square";
 }
 
@@ -49,6 +53,8 @@ export const PROJECTS: Project[] = [
     shortDescription:
       "Personalized experience where every meal fits your dietary needs.",
     cover: "/images/covers/snapmeal.png",
+    coverWidth: 1926,
+    coverHeight: 2760,
     accent: "#1C1C1A",
     role: "Digital & UX/UI Designer",
     team: "3 Designers",
@@ -87,6 +93,8 @@ export const PROJECTS: Project[] = [
     shortDescription:
       "A moment-based shopping journey. Personalization, social collaboration, and gamification.",
     cover: "/images/covers/pingodoce.png",
+    coverWidth: 1250,
+    coverHeight: 1668,
     accent: "#14532D",
     role: "Digital Designer",
     team: "1 Project Manager · 4 Designers · 4 Digital Marketeers",
@@ -123,6 +131,8 @@ export const PROJECTS: Project[] = [
     shortDescription:
       "Transforming complex workflows into scalable, reliable systems.",
     cover: "/images/covers/arqolo.png",
+    coverWidth: 1717,
+    coverHeight: 1245,
     accent: "#18181B",
     role: "Brand & Visual Designer",
     team: "Design Team",
@@ -155,6 +165,8 @@ export const PROJECTS: Project[] = [
     shortDescription:
       "AI-powered platform that makes physical activity accessible to anyone, anywhere.",
     cover: "/images/covers/dotmoovs.png",
+    coverWidth: 1162,
+    coverHeight: 835,
     accent: "#111827",
     role: "Digital Designer",
     team: "Independent Design Contribution",
@@ -180,29 +192,29 @@ export const PROJECTS: Project[] = [
 ];
 
 export const SHOTS: Shot[] = [
-  { id: "shot-01", index: "01", title: "Interface Exploration I", category: "UI Shot", src: "/images/shots/01.png", aspect: "landscape" },
-  { id: "shot-02", index: "02", title: "Interface Exploration II", category: "UI Shot", src: "/images/shots/02.png", aspect: "landscape" },
-  { id: "shot-03", index: "03", title: "Component Study", category: "System", src: "/images/shots/03.png", aspect: "landscape" },
-  { id: "shot-04", index: "04", title: "Visual Direction I", category: "Exploration", src: "/images/shots/04.png", aspect: "landscape" },
-  { id: "shot-05", index: "05", title: "Layout Study I", category: "Web Design", src: "/images/shots/05.png", aspect: "landscape" },
-  { id: "shot-06", index: "06", title: "Product Snapshot", category: "Product", src: "/images/shots/06.png", aspect: "landscape" },
-  { id: "shot-07", index: "07", title: "Screen Architecture", category: "UI Shot", src: "/images/shots/07.png", aspect: "landscape" },
-  { id: "shot-08", index: "08", title: "Visual Direction II", category: "Exploration", src: "/images/shots/08.png", aspect: "landscape" },
-  { id: "shot-09", index: "09", title: "Card Composition", category: "System", src: "/images/shots/09.png", aspect: "square" },
-  { id: "shot-10", index: "10", title: "Mobile Flow Study", category: "Mobile UI", src: "/images/shots/10.png", aspect: "landscape" },
-  { id: "shot-11", index: "11", title: "Typography & Grid", category: "System", src: "/images/shots/11.png", aspect: "landscape" },
-  { id: "shot-12", index: "12", title: "Brand Presentation", category: "Branding", src: "/images/shots/12.png", aspect: "landscape" },
-  { id: "shot-13", index: "13", title: "Detail Frame I", category: "UI Shot", src: "/images/shots/13.png", aspect: "landscape" },
-  { id: "shot-14", index: "14", title: "Interactive Preview", category: "Web Design", src: "/images/shots/14.png", aspect: "landscape" },
-  { id: "shot-15", index: "15", title: "Visual Concept I", category: "Exploration", src: "/images/shots/15.png", aspect: "landscape" },
-  { id: "shot-16", index: "16", title: "Detail Frame II", category: "UI Shot", src: "/images/shots/16.png", aspect: "landscape" },
-  { id: "shot-17", index: "17", title: "Visual Concept II", category: "Exploration", src: "/images/shots/17.png", aspect: "landscape" },
-  { id: "shot-18", index: "18", title: "Vertical Study I", category: "Mobile UI", src: "/images/shots/18.png", aspect: "portrait" },
-  { id: "shot-19", index: "19", title: "Product Interface", category: "Product", src: "/images/shots/19.png", aspect: "landscape" },
-  { id: "shot-20", index: "20", title: "Landing Section", category: "Web Design", src: "/images/shots/20.png", aspect: "landscape" },
-  { id: "shot-21", index: "21", title: "Module Preview", category: "System", src: "/images/shots/21.png", aspect: "landscape" },
-  { id: "shot-22", index: "22", title: "Vertical Study II", category: "Mobile UI", src: "/images/shots/22.png", aspect: "portrait" },
-  { id: "shot-23", index: "23", title: "Editorial Frame", category: "Branding", src: "/images/shots/23.png", aspect: "portrait" },
-  { id: "shot-24", index: "24", title: "System Overview", category: "System", src: "/images/shots/24.png", aspect: "landscape" },
-  { id: "shot-25", index: "25", title: "Motion Keyframe", category: "Exploration", src: "/images/shots/25.png", aspect: "square" },
+  { id: "shot-01", index: "01", title: "Interface Exploration I", category: "UI Shot", src: "/images/shots/01.png", width: 1788, height: 1200, aspect: "landscape" },
+  { id: "shot-02", index: "02", title: "Interface Exploration II", category: "UI Shot", src: "/images/shots/02.png", width: 1788, height: 1200, aspect: "landscape" },
+  { id: "shot-03", index: "03", title: "Component Study", category: "System", src: "/images/shots/03.png", width: 1582, height: 1054, aspect: "landscape" },
+  { id: "shot-04", index: "04", title: "Visual Direction I", category: "Exploration", src: "/images/shots/04.png", width: 1788, height: 1200, aspect: "landscape" },
+  { id: "shot-05", index: "05", title: "Layout Study I", category: "Web Design", src: "/images/shots/05.png", width: 1788, height: 1200, aspect: "landscape" },
+  { id: "shot-06", index: "06", title: "Product Snapshot", category: "Product", src: "/images/shots/06.png", width: 1582, height: 1210, aspect: "landscape" },
+  { id: "shot-07", index: "07", title: "Screen Architecture", category: "UI Shot", src: "/images/shots/07.png", width: 1788, height: 1200, aspect: "landscape" },
+  { id: "shot-08", index: "08", title: "Visual Direction II", category: "Exploration", src: "/images/shots/08.png", width: 1788, height: 1200, aspect: "landscape" },
+  { id: "shot-09", index: "09", title: "Card Composition", category: "System", src: "/images/shots/09.png", width: 1073, height: 1006, aspect: "square" },
+  { id: "shot-10", index: "10", title: "Mobile Flow Study", category: "Mobile UI", src: "/images/shots/10.png", width: 1788, height: 1200, aspect: "landscape" },
+  { id: "shot-11", index: "11", title: "Typography & Grid", category: "System", src: "/images/shots/11.png", width: 1788, height: 1200, aspect: "landscape" },
+  { id: "shot-12", index: "12", title: "Brand Presentation", category: "Branding", src: "/images/shots/12.png", width: 4000, height: 2668, aspect: "landscape" },
+  { id: "shot-13", index: "13", title: "Detail Frame I", category: "UI Shot", src: "/images/shots/13.png", width: 1444, height: 1006, aspect: "landscape" },
+  { id: "shot-14", index: "14", title: "Interactive Preview", category: "Web Design", src: "/images/shots/14.png", width: 1600, height: 1200, aspect: "landscape" },
+  { id: "shot-15", index: "15", title: "Visual Concept I", category: "Exploration", src: "/images/shots/15.png", width: 1788, height: 1200, aspect: "landscape" },
+  { id: "shot-16", index: "16", title: "Detail Frame II", category: "UI Shot", src: "/images/shots/16.png", width: 1444, height: 1006, aspect: "landscape" },
+  { id: "shot-17", index: "17", title: "Visual Concept II", category: "Exploration", src: "/images/shots/17.png", width: 1788, height: 1200, aspect: "landscape" },
+  { id: "shot-18", index: "18", title: "Vertical Study I", category: "Mobile UI", src: "/images/shots/18.png", width: 1202, height: 1512, aspect: "portrait" },
+  { id: "shot-19", index: "19", title: "Product Interface", category: "Product", src: "/images/shots/19.png", width: 1788, height: 1200, aspect: "landscape" },
+  { id: "shot-20", index: "20", title: "Landing Section", category: "Web Design", src: "/images/shots/20.png", width: 1788, height: 1200, aspect: "landscape" },
+  { id: "shot-21", index: "21", title: "Module Preview", category: "System", src: "/images/shots/21.png", width: 1538, height: 1032, aspect: "landscape" },
+  { id: "shot-22", index: "22", title: "Vertical Study II", category: "Mobile UI", src: "/images/shots/22.png", width: 1202, height: 1512, aspect: "portrait" },
+  { id: "shot-23", index: "23", title: "Editorial Frame", category: "Branding", src: "/images/shots/23.png", width: 1202, height: 1395, aspect: "portrait" },
+  { id: "shot-24", index: "24", title: "System Overview", category: "System", src: "/images/shots/24.png", width: 1788, height: 1200, aspect: "landscape" },
+  { id: "shot-25", index: "25", title: "Motion Keyframe", category: "Exploration", src: "/images/shots/25.png", width: 1202, height: 1148, aspect: "square" },
 ];

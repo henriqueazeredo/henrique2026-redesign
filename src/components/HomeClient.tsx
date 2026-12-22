@@ -86,7 +86,7 @@ export function HomeClient({ projects, shots }: HomeClientProps) {
       description: p.shortDescription,
       src: p.cover,
       href: `/projects/${p.slug}`,
-      aspect: p.slug === "snapmeal" || p.slug === "pingodoce" ? 0.76 : 1.18,
+      aspect: p.coverWidth / p.coverHeight,
     }));
 
     const pickedShots = shots.slice(0, 14).map((s) => ({
@@ -97,7 +97,7 @@ export function HomeClient({ projects, shots }: HomeClientProps) {
       description:
         "Selected visual exploration from Henrique Azeredo's digital design archive — focusing on composition, typography, and interface clarity.",
       src: s.src,
-      aspect: s.aspect === "portrait" ? 0.78 : s.aspect === "square" ? 0.92 : 1.08,
+      aspect: s.width / s.height,
     }));
 
     const combined = [...projectItems, ...pickedShots];
@@ -333,8 +333,11 @@ export function HomeClient({ projects, shots }: HomeClientProps) {
       <div className="gn-cloud">
         {items.map((item, idx) => {
           const isSelected = selectedId === item.id;
-          const baseWidth = item.aspect >= 1 ? 104 : 84;
-          const baseHeight = Math.round(baseWidth / item.aspect);
+          const maxSide = 128;
+          const baseWidth =
+            item.aspect >= 1 ? maxSide : Math.round(maxSide * item.aspect);
+          const baseHeight =
+            item.aspect >= 1 ? Math.round(maxSide / item.aspect) : maxSide;
 
           return (
             <button

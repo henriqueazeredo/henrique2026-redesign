@@ -328,17 +328,29 @@ body.is-creative-space {
 }
 
 .gn-card.is-selected {
-  width: min(380px, 78vw) !important;
-  height: min(68dvh, 520px) !important;
-  max-width: 78vw;
-  max-height: 68dvh;
+  width: auto !important;
+  height: auto !important;
+  max-width: min(82vw, 960px);
+  max-height: 70dvh;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
   cursor: none;
-  transition: width 0.55s var(--ease-spring), height 0.55s var(--ease-spring),
-    transform 0.55s var(--ease-spring), opacity 0.35s ease;
+  transition: transform 0.5s var(--ease-spring), opacity 0.35s ease;
+}
+
+.gn-card.is-selected img {
+  width: auto;
+  height: auto;
+  max-width: min(82vw, 960px);
+  max-height: 70dvh;
+  object-fit: contain;
+  display: block;
 }
 
 .gn-card.is-selected.is-overview-open {
-  transform: translate3d(-50%, -62%, 0) scale(0.86) !important;
+  transform: translate3d(-50%, -62%, 0) scale(0.84) !important;
 }
 
 .gn-overview-panel {
@@ -887,37 +899,37 @@ body.is-creative-space {
    PROJECTS GRID (GIONATAN EDITORIAL STYLE)
    ========================================= */
 .projects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(18px, 2vw, 28px) clamp(12px, 1.4vw, 18px);
+  columns: 2;
+  column-gap: clamp(12px, 1.4vw, 18px);
   margin-bottom: clamp(64px, 9vh, 108px);
 }
 
 .project-card {
   display: flex;
   flex-direction: column;
+  break-inside: avoid;
+  margin-bottom: clamp(24px, 2.6vw, 34px);
 }
 
 .project-card__media {
   position: relative;
-  aspect-ratio: 4 / 3;
   width: 100%;
   overflow: hidden;
-  border-radius: 6px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: transparent;
+  padding: 0;
+  border: none;
 }
 
 .project-card__img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
+  height: auto;
+  display: block;
   transition: transform 0.75s var(--ease-out);
 }
 
 .project-card:hover .project-card__img {
-  transform: scale(1.035);
+  transform: scale(1.025);
 }
 
 .project-card__index {
@@ -935,7 +947,7 @@ body.is-creative-space {
 }
 
 .project-card__info {
-  padding: 14px 2px 6px;
+  padding: 12px 0 4px;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -970,35 +982,37 @@ body.is-creative-space {
 }
 
 /* =========================================
-   SHOTS GRID (3-COLUMN TIGHT WHITE GUTTERS)
+   SHOTS GRID (NATURAL MASONRY, ZERO MARGINS)
    ========================================= */
 .shots-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(10px, 1vw, 14px);
+  columns: 3;
+  column-gap: clamp(10px, 1vw, 14px);
 }
 
 .shot-card {
   position: relative;
   display: flex;
   flex-direction: column;
+  width: 100%;
   text-align: left;
+  break-inside: avoid;
+  margin-bottom: clamp(14px, 1.4vw, 20px);
 }
 
 .shot-card__media {
   position: relative;
   width: 100%;
-  aspect-ratio: 3 / 2;
   overflow: hidden;
-  border-radius: 4px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: transparent;
+  padding: 0;
+  border: none;
 }
 
 .shot-card__img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  display: block;
   transition: transform 0.65s var(--ease-out);
 }
 
@@ -1207,18 +1221,18 @@ body.is-creative-space {
 
 .case-cover {
   width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: 8px;
+  border-radius: 6px;
   overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--bg-subtle);
+  border: none;
+  background: transparent;
+  padding: 0;
   margin-bottom: 56px;
 }
 
 .case-cover img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  display: block;
 }
 
 .case-body {
@@ -1529,7 +1543,7 @@ body.is-creative-space {
 
 @media (max-width: 1024px) {
   .shots-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    columns: 2;
   }
 
   .case-hero__top,
@@ -1559,7 +1573,10 @@ body.is-creative-space {
   }
 
   .projects-grid,
-  .shots-grid,
+  .shots-grid {
+    columns: 1;
+  }
+
   .case-two-col,
   .case-highlights,
   .capabilities-grid {
