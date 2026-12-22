@@ -14,6 +14,7 @@ const NAV_ITEMS = [
 export function Navbar() {
   const pathname = usePathname();
   const [time, setTime] = useState<string>("--:--");
+  const [showTime, setShowTime] = useState(false);
 
   useEffect(() => {
     const updateClock = () => {
@@ -26,7 +27,7 @@ export function Navbar() {
         }).format(new Date());
         setTime(formatted);
       } catch {
-        setTime("14:30");
+        setTime("15:30");
       }
     };
 
@@ -41,44 +42,43 @@ export function Navbar() {
   };
 
   return (
-    <header className="site-header">
-      <Link href="/" className="brand-mark" aria-label={SITE.name}>
-        <img
-          src={SITE.avatar}
-          alt={SITE.name}
-          className="brand-mark__avatar"
-          width={24}
-          height={24}
-        />
-        <span className="brand-mark__text">
-          <span>HA</span>
-          <span className="brand-mark__dot">.D</span>
-        </span>
-      </Link>
+    <header className="gn-header">
+      <div className="gn-header__center">
+        <Link href="/" className="gn-wordmark" aria-label={`${SITE.name} — home`}>
+          <span>{SITE.monogram}</span>
+          <span className="gn-wordmark__dot">.D</span>
+        </Link>
 
-      <nav className="nav-pills" aria-label="Main navigation">
-        {NAV_ITEMS.map((item) => {
-          const active = isActive(item.href);
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`nav-pill${active ? " is-active" : ""}`}
-              aria-current={active ? "page" : undefined}
-            >
-              <span className="nav-pill__label">{item.label}</span>
-              <span className="nav-pill__sup">{item.num}</span>
-            </Link>
-          );
-        })}
-      </nav>
-
-      <div className="header-utility">
-        <div className="clock-pill" title="Current local time in Porto, Portugal">
-          <span className="clock-pill__dot" aria-hidden="true" />
-          <span>Porto · {time}</span>
-        </div>
+        <nav className="gn-nav" aria-label="Main navigation">
+          {NAV_ITEMS.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`gn-pill${active ? " is-active" : ""}`}
+                aria-current={active ? "page" : undefined}
+              >
+                <span className="gn-pill__label">{item.label}</span>
+                <span className="gn-pill__sup">{item.num}</span>
+              </Link>
+            );
+          })}
+        </nav>
       </div>
+
+      <button
+        type="button"
+        className={`gn-dot-btn${showTime ? " is-open" : ""}`}
+        onClick={() => setShowTime((v) => !v)}
+        onMouseEnter={() => setShowTime(true)}
+        onMouseLeave={() => setShowTime(false)}
+        aria-label={`Porto local time: ${time}`}
+        title={`Porto, PT · ${time}`}
+      >
+        <span className="gn-dot-btn__time">Porto · {time}</span>
+        <span className="gn-dot-btn__dot" aria-hidden="true" />
+      </button>
     </header>
   );
 }
