@@ -111,15 +111,15 @@ img {
 }
 
 /* =========================================
-   MINIMAL HEADER (CENTERED NAV, top: 8px)
+   QUENTIN-STYLE TOP DOCK NAVBAR
    ========================================= */
 .gn-header {
   position: fixed;
-  top: 8px;
+  top: 12px;
   left: 0;
   right: 0;
   z-index: 120;
-  height: 28px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -152,62 +152,40 @@ img {
   transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 16px;
+  background: #2c2c2c;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 6px 20px rgba(0, 0, 0, 0.12);
 }
 
 .gn-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 28px;
-  padding: 0 7px;
-  border-radius: 3px;
-  background: rgba(237, 237, 237, 0.56);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  color: var(--ink);
-  transition: padding 0.35s var(--ease-spring), background 0.2s ease;
-  white-space: nowrap;
-}
-
-.gn-pill:hover {
-  background: rgba(237, 237, 237, 0.85);
-}
-
-.gn-pill.is-active {
-  padding: 0 12px;
-  gap: 3px;
-  background: rgba(237, 237, 237, 0.78);
-}
-
-.gn-pill__label {
-  font-family: var(--font-serif);
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.01em;
-  display: inline-block;
-  overflow: hidden;
-  transition: max-width 0.38s var(--ease-spring), opacity 0.25s ease;
+  white-space: nowrap;
+  transition: background 0.24s var(--ease-out), color 0.2s ease;
 }
 
-.gn-pill:not(.is-active) .gn-pill__label {
-  max-width: 0;
-  opacity: 0;
+.gn-pill:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
 }
 
-.gn-pill.is-active .gn-pill__label {
-  max-width: 140px;
-  opacity: 1;
-}
-
-.gn-pill__sup {
-  font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 500;
-  line-height: 1;
-  transform: translateY(-4px);
-  color: var(--ink-secondary);
+.gn-pill.is-active {
+  background: #ffffff;
+  color: #0d0d0d;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
 .gn-location-time {
@@ -222,6 +200,7 @@ img {
 }
 
 @media (max-width: 640px) {
+  .gn-brand-name,
   .gn-location-time {
     display: none;
   }

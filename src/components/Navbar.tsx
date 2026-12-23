@@ -6,9 +6,9 @@ import { useEffect, useState } from "react";
 import { SITE } from "@/data/portfolio";
 
 const NAV_ITEMS = [
-  { href: "/", label: "Home", num: "1" },
-  { href: "/projects", label: "Projects", num: "2" },
-  { href: "/about", label: "About", num: "3" },
+  { href: "/", label: "Home" },
+  { href: "/projects", label: "Projects" },
+  { href: "/about", label: "About" },
 ];
 
 export function Navbar() {
@@ -60,8 +60,7 @@ export function Navbar() {
               className={`gn-pill${active ? " is-active" : ""}`}
               aria-current={active ? "page" : undefined}
             >
-              <span className="gn-pill__label">{item.label}</span>
-              <span className="gn-pill__sup">{item.num}</span>
+              {item.label}
             </Link>
           );
         })}
