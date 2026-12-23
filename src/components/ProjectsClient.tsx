@@ -20,93 +20,78 @@ export function ProjectsClient({ projects, shots }: ProjectsClientProps) {
   const showShots = filter === "all" || filter === "shots";
 
   return (
-    <main className="gallery-section" style={{ paddingTop: 120 }}>
-      <div className="section-header">
-        <h1 className="section-heading">
-          A Curated Selection of{" "}
-          <span className="serif">Branding and Digital Projects</span>
-        </h1>
-
-        <div className="filter-bar" role="tablist" aria-label="Filter portfolio work">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={filter === "all"}
-            className={`filter-btn${filter === "all" ? " is-active" : ""}`}
-            onClick={() => setFilter("all")}
-          >
-            <span>All</span>
-            <span className="filter-btn__count">
-              {projects.length + shots.length}
-            </span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={filter === "projects"}
-            className={`filter-btn${filter === "projects" ? " is-active" : ""}`}
-            onClick={() => setFilter("projects")}
-          >
-            <span>Case Studies</span>
-            <span className="filter-btn__count">{projects.length}</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={filter === "shots"}
-            className={`filter-btn${filter === "shots" ? " is-active" : ""}`}
-            onClick={() => setFilter("shots")}
-          >
-            <span>Shots</span>
-            <span className="filter-btn__count">{shots.length}</span>
-          </button>
+    <main className="qb-works">
+      {/* Split intro header matching quentinbrivet.fr/work/ */}
+      <header className="qb-works__intro">
+        <div>
+          <h1 className="qb-works__title">Selected work</h1>
+          <div className="filter-bar" role="tablist" aria-label="Filter portfolio work" style={{ marginTop: 18 }}>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={filter === "all"}
+              className={`filter-btn${filter === "all" ? " is-active" : ""}`}
+              onClick={() => setFilter("all")}
+            >
+              <span>All</span>
+              <span className="filter-btn__count">
+                {projects.length + shots.length}
+              </span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={filter === "projects"}
+              className={`filter-btn${filter === "projects" ? " is-active" : ""}`}
+              onClick={() => setFilter("projects")}
+            >
+              <span>Case Studies</span>
+              <span className="filter-btn__count">{projects.length}</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={filter === "shots"}
+              className={`filter-btn${filter === "shots" ? " is-active" : ""}`}
+              onClick={() => setFilter("shots")}
+            >
+              <span>Shots</span>
+              <span className="filter-btn__count">{shots.length}</span>
+            </button>
+          </div>
         </div>
-      </div>
+        <p className="qb-works__lede">
+          Work I designed, shaped, and shipped. Different scales, different kinds of problems — across web, product, and brand.
+        </p>
+      </header>
 
       {showProjects && (
-        <div>
-          <div className="subsection-bar">
-            <div className="subsection-bar__title">
-              <span>Selected Case Studies</span>
-              <span className="serif" style={{ fontSize: 15, color: "var(--ink-secondary)" }}>
-                Featured Work
-              </span>
-            </div>
-            <span className="subsection-bar__meta">01 — 0{projects.length}</span>
-          </div>
-
-          <div className="projects-grid">
-            {projects.map((project) => (
-              <Link
-                key={project.slug}
-                href={`/projects/${project.slug}`}
-                className="project-card"
-              >
-                <div className="project-card__media">
-                  <img
-                    src={project.cover}
-                    alt={`${project.title} cover preview`}
-                    className="project-card__img"
-                  />
-                  <span className="project-card__index">{project.index}</span>
-                </div>
-                <div className="project-card__info">
-                  <div className="project-card__row">
-                    <h2 className="project-card__title">{project.title}</h2>
-                    <span className="project-card__discipline">
-                      {project.discipline}
-                    </span>
-                  </div>
-                  <p className="project-card__desc">{project.shortDescription}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
+        <section className="qb-works__grid" aria-label="Case studies">
+          {projects.map((project) => (
+            <Link
+              key={project.slug}
+              href={`/projects/${project.slug}`}
+              className="qb-work"
+            >
+              <div className="qb-work__media">
+                <img
+                  src={project.cover}
+                  alt={`${project.title} preview`}
+                  className="qb-work__img"
+                />
+              </div>
+              <div className="qb-work__meta">
+                <b>{project.title}</b>
+                <em>{project.year}</em>
+                <span className="qb-work__role">{project.discipline}</span>
+              </div>
+            </Link>
+          ))}
+        </section>
       )}
 
       {showShots && (
-        <div>
+        <section style={{ marginTop: showProjects ? 84 : 0 }} aria-label="Visual shots">
           <div className="subsection-bar">
             <div className="subsection-bar__title">
               <span>Visual Shots</span>
@@ -154,7 +139,7 @@ export function ProjectsClient({ projects, shots }: ProjectsClientProps) {
               </button>
             ))}
           </div>
-        </div>
+        </section>
       )}
 
       <Lightbox
