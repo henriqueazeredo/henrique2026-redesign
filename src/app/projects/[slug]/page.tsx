@@ -32,123 +32,181 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const project = PROJECTS[currentIndex];
   const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
 
+  // Pair middle gallery images into Kura-style 2-up split grids when there are enough frames
+  const firstFrame = project.gallery[0];
+  const splitPair =
+    project.gallery.length >= 3 ? project.gallery.slice(1, 3) : [];
+  const restFrames =
+    project.gallery.length >= 3
+      ? project.gallery.slice(3)
+      : project.gallery.slice(1);
+
   return (
-    <main className="case-study">
-      <Link href="/#work" className="case-back">
-        <span aria-hidden="true">←</span>
-        <span>Back to Creative Space</span>
-      </Link>
-
-      <header className="case-hero">
-        <div className="case-hero__top">
-          <div>
-            <p className="creative-space__eyebrow" style={{ marginBottom: 12 }}>
-              Case Study {project.index} · {project.year}
-            </p>
-            <h1 className="case-title">
-              {project.title}
-            </h1>
-            <p className="case-tagline">{project.shortDescription}</p>
+    <main className="kura-page">
+      {/* HERO */}
+      <header className="kura-hero">
+        <div className="kura-hero__head">
+          <div className="kura-hero__top-row">
+            <span className="kura-tag">
+              <span className="kura-tag__idx">{project.index}</span>
+              <span>{project.title}</span>
+            </span>
+            <Link href="/projects" className="kura-back-link">
+              ← All projects
+            </Link>
           </div>
-
-          <div className="case-meta-grid">
-            <div>
-              <div className="case-meta__label">Discipline</div>
-              <div className="case-meta__value">{project.discipline}</div>
-            </div>
-            <div>
-              <div className="case-meta__label">Year</div>
-              <div className="case-meta__value">{project.year}</div>
-            </div>
-            <div>
-              <div className="case-meta__label">Role</div>
-              <div className="case-meta__value">{project.role}</div>
-            </div>
-            <div>
-              <div className="case-meta__label">Team</div>
-              <div className="case-meta__value">{project.team}</div>
-            </div>
-          </div>
+          <h1 className="kura-title">{project.shortDescription}</h1>
         </div>
 
-        <div className="case-cover">
-          <img src={project.cover} alt={`${project.title} hero visual`} />
-        </div>
+        <p className="kura-lede">{project.overview[0]}</p>
+
+        <dl className="kura-facts">
+          <div className="kura-fact">
+            <dt>Role</dt>
+            <dd>{project.role}</dd>
+          </div>
+          <div className="kura-fact">
+            <dt>Team</dt>
+            <dd>{project.team}</dd>
+          </div>
+          <div className="kura-fact">
+            <dt>Year</dt>
+            <dd className="kura-num">{project.year}</dd>
+          </div>
+          <div className="kura-fact">
+            <dt>Discipline</dt>
+            <dd>{project.discipline}</dd>
+          </div>
+        </dl>
       </header>
 
-      <section className="case-body">
-        <div className="case-body__label">Overview</div>
-        <div className="case-body__text">
-          {project.overview.map((paragraph, idx) => (
-            <p key={idx}>{paragraph}</p>
-          ))}
-        </div>
-      </section>
+      {/* HERO COVER */}
+      <div className="kura-cover">
+        <img src={project.cover} alt={`${project.title} cover`} />
+      </div>
 
-      {project.highlights && project.highlights.length > 0 && (
-        <section className="case-highlights" aria-label="Project highlights">
-          {project.highlights.map((item) => (
-            <div key={item.label} className="highlight-card">
-              <div className="highlight-card__value">{item.value}</div>
-              <div className="highlight-card__label">{item.label}</div>
+      {/* EDITORIAL BODY */}
+      <article className="kura-body">
+        {/* 1. CONTEXT */}
+        <section className="kura-section">
+          <div className="kura-text kura-text--lead">
+            <div className="kura-chapter">
+              <span className="kura-chapter__eyebrow">Context</span>
+              <h2 className="kura-chapter__title">
+                About {project.title}
+              </h2>
             </div>
-          ))}
+            {project.overview.map((paragraph, idx) => (
+              <p key={idx}>{paragraph}</p>
+            ))}
+          </div>
         </section>
-      )}
 
-      {(project.problem || project.outcome) && (
-        <section className="case-two-col">
-          {project.problem && (
-            <div>
-              <h3>Problem</h3>
-              <p>{project.problem}</p>
+        {/* 2. PROBLEM (Kura gray callout card) */}
+        {project.problem && (
+          <section className="kura-section">
+            <div className="kura-text kura-text--lead">
+              <div className="kura-chapter">
+                <span className="kura-chapter__eyebrow">Problem</span>
+                <h2 className="kura-chapter__title">
+                  The challenge we set out to solve
+                </h2>
+              </div>
+              <div className="kura-quote">
+                <p>{project.problem}</p>
+              </div>
             </div>
-          )}
+          </section>
+        )}
+
+        {/* 3. SOLUTION / VISUALS */}
+        <section className="kura-section">
           {project.outcome && (
-            <div>
-              <h3>Outcome</h3>
+            <div className="kura-text kura-text--lead">
+              <div className="kura-chapter">
+                <span className="kura-chapter__eyebrow">Outcome</span>
+                <h2 className="kura-chapter__title">
+                  Design direction &amp; result
+                </h2>
+              </div>
               <p>{project.outcome}</p>
             </div>
           )}
-        </section>
-      )}
 
-      <section className="case-gallery" aria-label={`${project.title} visuals`}>
-        {project.gallery.map((src, idx) => (
-          <div key={src} className="case-gallery__item">
+          {firstFrame && (
+            <figure className="kura-asset">
+              <div className="kura-asset__frame">
+                <img src={firstFrame} alt={`${project.title} screen 1`} />
+              </div>
+            </figure>
+          )}
+
+          {splitPair.length === 2 && (
+            <figure className="kura-asset">
+              <div className="kura-asset__grid">
+                {splitPair.map((src, idx) => (
+                  <div key={src} className="kura-asset__cell">
+                    <img
+                      src={src}
+                      alt={`${project.title} detail ${idx + 2}`}
+                    />
+                  </div>
+                ))}
+              </div>
+            </figure>
+          )}
+
+          {restFrames.map((src, idx) => (
+            <figure key={src} className="kura-asset">
+              <div className="kura-asset__frame">
+                <img
+                  src={src}
+                  alt={`${project.title} screen ${idx + (splitPair.length === 2 ? 4 : 2)}`}
+                />
+              </div>
+            </figure>
+          ))}
+        </section>
+
+        {/* 4. IMPACT LEDGER */}
+        {project.highlights && project.highlights.length > 0 && (
+          <section className="kura-section">
+            <div className="kura-text kura-text--lead">
+              <div className="kura-chapter">
+                <span className="kura-chapter__eyebrow">Impact</span>
+                <h2 className="kura-chapter__title">Key takeaways</h2>
+              </div>
+              <ul className="kura-ledger">
+                {project.highlights.map((item) => (
+                  <li key={item.label}>
+                    <b>{item.value}</b>
+                    <span>{item.label}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+      </article>
+
+      {/* NEXT CASE STUDY CARD */}
+      <nav className="kura-next-wrap" aria-label="Next case study">
+        <span className="kura-next-wrap__label">Next case study</span>
+        <Link href={`/projects/${nextProject.slug}`} className="qb-work kura-next">
+          <div className="qb-work__media">
             <img
-              src={src}
-              alt={`${project.title} screen ${idx + 1}`}
+              src={nextProject.cover}
+              alt={nextProject.title}
+              className="qb-work__img"
             />
           </div>
-        ))}
-      </section>
-
-      <Link href={`/projects/${nextProject.slug}`} className="next-project">
-        <div>
-          <div className="next-project__label">
-            Next Case Study · {nextProject.index}
+          <div className="qb-work__meta">
+            <b>{nextProject.title}</b>
+            <em>{nextProject.year}</em>
+            <span className="qb-work__role">{nextProject.discipline}</span>
           </div>
-          <div className="next-project__title">
-            {nextProject.title}{" "}
-            <span className="serif" style={{ color: "var(--ink-secondary)" }}>
-              →
-            </span>
-          </div>
-          <p
-            style={{
-              fontSize: 13.5,
-              color: "var(--ink-secondary)",
-              marginTop: 6,
-            }}
-          >
-            {nextProject.shortDescription}
-          </p>
-        </div>
-        <div className="next-project__thumb">
-          <img src={nextProject.cover} alt={nextProject.title} />
-        </div>
-      </Link>
+        </Link>
+      </nav>
     </main>
   );
 }

@@ -1892,3 +1892,352 @@ body.is-creative-space {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================
+   KURA-INSPIRED CASE STUDY PAGE (LIGHT MODE)
+   ========================================= */
+.kura-page {
+  min-height: 100svh;
+  background: var(--bg);
+  padding: 0 0 120px;
+}
+
+.kura-hero,
+.kura-cover,
+.kura-body,
+.kura-next-wrap {
+  width: min(1100px, calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+}
+
+.kura-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 48px 64px;
+  padding: 136px 0 48px;
+}
+
+.kura-hero__top-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.kura-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px 0 6px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.kura-tag__idx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.kura-back-link {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition: color 0.2s ease;
+}
+
+.kura-back-link:hover {
+  color: var(--ink);
+}
+
+.kura-title {
+  margin-top: 24px;
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.kura-lede {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  max-width: 400px;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.kura-facts {
+  grid-column: 1 / -1;
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.kura-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 24px;
+}
+
+.kura-fact:first-child {
+  padding-left: 0;
+}
+
+.kura-fact + .kura-fact {
+  border-left: 1px solid var(--border);
+}
+
+.kura-fact dt {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--ink-secondary);
+}
+
+.kura-fact dd {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.kura-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.kura-cover {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fafafa;
+}
+
+.kura-cover img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.kura-body {
+  margin-top: clamp(96px, 10.5vw, 152px);
+}
+
+.kura-section + .kura-section {
+  margin-top: clamp(96px, 10.5vw, 152px);
+}
+
+.kura-section > * + * {
+  margin-top: clamp(44px, 5vw, 68px);
+}
+
+.kura-section > .kura-asset + .kura-asset {
+  margin-top: clamp(28px, 3vw, 44px);
+}
+
+.kura-text {
+  width: min(440px, 100%);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.kura-text--lead {
+  --label-w: 112px;
+  --label-gap: clamp(48px, 6.8vw, 96px);
+  position: relative;
+  left: calc((var(--label-w) + var(--label-gap)) / 2);
+}
+
+.kura-text p {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.kura-chapter {
+  position: relative;
+}
+
+.kura-chapter__eyebrow {
+  position: absolute;
+  top: 4px;
+  right: calc(100% + var(--label-gap));
+  width: var(--label-w);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.kura-chapter__title {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.kura-quote {
+  margin-top: 16px;
+  padding: 32px;
+  border-radius: 16px;
+  background: var(--bg-subtle);
+}
+
+.kura-quote p {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.kura-asset__frame {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fafafa;
+}
+
+.kura-asset__frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.kura-asset__grid {
+  border-radius: 16px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.kura-asset__cell {
+  background: #fafafa;
+  overflow: hidden;
+}
+
+.kura-asset__cell img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.kura-ledger {
+  list-style: none;
+  margin-top: 12px;
+}
+
+.kura-ledger li {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  align-items: baseline;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.kura-ledger li:first-child {
+  padding-top: 0;
+}
+
+.kura-ledger li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.kura-ledger b {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.kura-ledger span {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.kura-next-wrap {
+  margin-top: clamp(96px, 10.5vw, 152px);
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+}
+
+.kura-next-wrap__label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.kura-next {
+  width: min(540px, 100%);
+  margin-bottom: 0;
+}
+
+@media (max-width: 960px) {
+  .kura-text--lead {
+    left: 0;
+  }
+
+  .kura-chapter__eyebrow {
+    position: static;
+    display: block;
+    width: auto;
+    margin-bottom: 8px;
+    color: var(--ink-secondary);
+  }
+
+  .kura-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .kura-fact,
+  .kura-fact:first-child {
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--bg-subtle);
+    border-left: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .kura-hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 96px;
+  }
+
+  .kura-asset__grid {
+    grid-template-columns: 1fr;
+  }
+}
