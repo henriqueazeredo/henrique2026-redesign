@@ -3,7 +3,6 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { Preloader } from "@/components/Preloader";
 import { SITE } from "@/data/portfolio";
 
 const geist = Geist({
@@ -36,7 +35,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={geist.variable}>
       <body>
-        <Preloader />
         <Navbar />
         {children}
         <Footer />

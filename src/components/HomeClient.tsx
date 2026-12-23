@@ -147,9 +147,48 @@ export function HomeClient({ projects, shots }: HomeClientProps) {
     return () => window.removeEventListener("keydown", onKey);
   }, [selectedId, showOverview]);
 
-  // Main 3D spherical cloud animation loop
+  // Main 3D spherical cloud animation loop with center-cluster load expansion
   useEffect(() => {
     let raf = 0;
+    let expand = 0;
+    let isReady = false;
+    let expandDelay: ReturnType<typeof setTimeout> | undefined;
+
+    const triggerExpand = () => {
+      if (isReady) return;
+      // Short beat so the user clearly sees the tight cluster before it blooms outward
+      expandDelay = setTimeout(() => {
+        isReady = true;
+        rotRef.current.velYaw = 0.016;
+      }, 220);
+    };
+
+    const imgs = cardRefs.current
+      .map((el) => el?.querySelector("img"))
+      .filter((img): img is HTMLImageElement => Boolean(img));
+
+    const checkImages = () => {
+      if (imgs.length === 0 || imgs.every((img) => img.complete)) {
+        triggerExpand();
+      }
+    };
+
+    if (document.readyState === "complete") {
+      checkImages();
+    } else {
+      window.addEventListener("load", checkImages, { once: true });
+    }
+
+    const onImgLoad = () => checkImages();
+    imgs.forEach((img) => {
+      if (!img.complete) {
+        img.addEventListener("load", onImgLoad, { once: true });
+        img.addEventListener("error", onImgLoad, { once: true });
+      }
+    });
+
+    // Safety fallback so slow networks never stall expansion
+    const fallbackTimer = setTimeout(triggerExpand, 1400);
 
     const animate = () => {
       const r = rotRef.current;
@@ -158,10 +197,18 @@ export function HomeClient({ projects, shots }: HomeClientProps) {
       const h = stage?.clientHeight ?? window.innerHeight;
       const minDim = Math.min(w, h);
 
+      if (isReady && expand < 1) {
+        expand += (1 - expand) * 0.055;
+        if (expand > 0.998) expand = 1;
+      }
+
+      // 0.045 keeps all cards tightly clustered at center until loaded, then blooms to 1.0
+      const spread = 0.045 + 0.955 * expand;
+
       // Radius scales nicely across desktop/laptop/mobile
-      const rx = Math.min(w * 0.36, 440);
-      const ry = Math.min(h * 0.32, 275);
-      const rz = Math.min(minDim * 0.42, 340);
+      const rx = Math.min(w * 0.36, 440) * spread;
+      const ry = Math.min(h * 0.32, 275) * spread;
+      const rz = Math.min(minDim * 0.42, 340) * spread;
 
       // Gentle cursor tilt easing
       r.mouseX += (r.targetMouseX - r.mouseX) * 0.06;
@@ -178,8 +225,8 @@ export function HomeClient({ projects, shots }: HomeClientProps) {
         r.pitch = Math.max(-0.55, Math.min(0.55, r.pitch));
       }
 
-      const yaw = r.yaw + r.mouseX * 0.18;
-      const pitch = r.pitch - r.mouseY * 0.14;
+      const yaw = r.yaw + r.mouseX * 0.18 * expand;
+      const pitch = r.pitch - r.mouseY * 0.14 * expand;
       const cosY = Math.cos(yaw);
       const sinY = Math.sin(yaw);
       const cosP = Math.cos(pitch);
@@ -211,7 +258,9 @@ export function HomeClient({ projects, shots }: HomeClientProps) {
         const py = y2 * ry * perspective;
 
         const isHovered = hoveredRef.current === item.id;
-        const scale = (0.58 + depth * 0.56) * (isHovered ? 1.18 : 1);
+        const scale =
+          (0.82 * (1 - expand) + (0.58 + depth * 0.56) * expand) *
+          (isHovered ? 1.18 : 1);
 
         const opacity = selectedRef.current ? 0 : 1;
 
@@ -224,7 +273,16 @@ export function HomeClient({ projects, shots }: HomeClientProps) {
     };
 
     raf = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      if (expandDelay) clearTimeout(expandDelay);
+      clearTimeout(fallbackTimer);
+      window.removeEventListener("load", checkImages);
+      imgs.forEach((img) => {
+        img.removeEventListener("load", onImgLoad);
+        img.removeEventListener("error", onImgLoad);
+      });
+    };
   }, [items]);
 
   // Wheel orbits the 3D cloud with inertia

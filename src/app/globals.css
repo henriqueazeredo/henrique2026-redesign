@@ -307,6 +307,7 @@ body.is-creative-space {
   position: absolute;
   top: 50%;
   left: 50%;
+  transform: translate3d(-50%, -50%, 0) scale(0.82);
   padding: 0;
   margin: 0;
   border: none;
