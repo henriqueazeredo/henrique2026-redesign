@@ -155,8 +155,9 @@ img {
   gap: 2px;
   padding: 4px;
   border-radius: 16px;
-  background: #2c2c2c;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 6px 20px rgba(0, 0, 0, 0.12);
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
 }
 
 .gn-pill {
@@ -167,7 +168,7 @@ img {
   padding: 0 14px;
   border-radius: 12px;
   background: transparent;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(13, 13, 13, 0.62);
   font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 500;
@@ -178,14 +179,14 @@ img {
 }
 
 .gn-pill:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
+  color: #0d0d0d;
+  background: rgba(13, 13, 13, 0.06);
 }
 
 .gn-pill.is-active {
-  background: #ffffff;
-  color: #0d0d0d;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  background: #2c2c2c;
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
 }
 
 .gn-location-time {
