@@ -1915,7 +1915,7 @@ body.is-creative-space {
   grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
   align-items: end;
   gap: 48px 64px;
-  padding: 136px 0 48px;
+  padding: 160px 0 48px;
 }
 
 .kura-hero__top-row {
@@ -1927,8 +1927,8 @@ body.is-creative-space {
 
 .kura-close {
   position: fixed;
-  top: 52px;
-  left: var(--gutter);
+  top: 20px;
+  left: 20px;
   z-index: 130;
   width: 40px;
   height: 40px;
@@ -2266,7 +2266,7 @@ body.is-creative-space {
   .kura-hero {
     grid-template-columns: 1fr;
     gap: 24px;
-    padding-top: 96px;
+    padding-top: 112px;
   }
 
   .kura-asset__grid {

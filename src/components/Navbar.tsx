@@ -40,6 +40,10 @@ export function Navbar() {
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
+  if (pathname.startsWith("/projects/")) {
+    return null;
+  }
+
   return (
     <header className="gn-header">
       <Link href="/" className="gn-brand-name">
