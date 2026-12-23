@@ -47,7 +47,7 @@ export const PROJECTS: Project[] = [
     slug: "snapmeal",
     index: "01",
     title: "SnapMeal",
-    discipline: "Product Design · UX/UI",
+    discipline: "Product Design, UX/UI",
     category: "Product Design",
     year: "2025",
     shortDescription:
@@ -87,7 +87,7 @@ export const PROJECTS: Project[] = [
     slug: "pingodoce",
     index: "02",
     title: "Pingo Doce",
-    discipline: "Brand Strategy · Digital Experience",
+    discipline: "Brand Strategy, Digital Experience",
     category: "Brand Strategy",
     year: "2026",
     shortDescription:
@@ -97,7 +97,7 @@ export const PROJECTS: Project[] = [
     coverHeight: 1668,
     accent: "#14532D",
     role: "Digital Designer",
-    team: "1 Project Manager · 4 Designers · 4 Digital Marketeers",
+    team: "1 Project Manager, 4 Designers, 4 Digital Marketeers",
     overview: [
       "Pingo Doce, Portugal’s oldest modern retail chain, reached its 45th anniversary facing increasing competitive pressure. With over 460 stores and a private label representing 40% of total sales, the brand needed to strengthen its emotional connection with consumers — especially within the Indulgence category, where decisions are driven more by impulse than rational planning.",
       "We worked on a new strategy for Pingo Doce’s indulgent product line, aiming to reshape how customers discover and buy items like ice cream, cookies, chocolates, and snacks. The approach focused on emotional and social relevance by introducing themed packs for specific moments and moods, such as “Movie Night,” “Game Day,” and “Chill at Home.” This helped reposition the category around shared experiences rather than isolated products.",
@@ -125,7 +125,7 @@ export const PROJECTS: Project[] = [
     slug: "arqolo",
     index: "03",
     title: "Arqolo",
-    discipline: "Visual Identity · Design System",
+    discipline: "Visual Identity, Design System",
     category: "Visual Identity",
     year: "2025",
     shortDescription:
@@ -159,7 +159,7 @@ export const PROJECTS: Project[] = [
     slug: "dotmoovs",
     index: "04",
     title: "Dotmoovs",
-    discipline: "Web Design · Landing Page",
+    discipline: "Web Design, Landing Page",
     category: "Web Design",
     year: "2025",
     shortDescription:
