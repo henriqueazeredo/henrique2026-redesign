@@ -1579,23 +1579,17 @@ body.is-creative-space {
 .qb-work {
   display: block;
   break-inside: avoid;
-  margin-bottom: 24px;
-  padding: 8px;
-  border-radius: 20px;
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.04);
-  box-shadow: 0 6px 20px 0 rgba(0, 0, 0, 0.06);
-  transition: transform 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out);
-}
-
-.qb-work:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px 0 rgba(0, 0, 0, 0.09);
+  margin-bottom: 32px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .qb-work__media {
   width: 100%;
-  border-radius: 12px;
+  border-radius: 0;
   overflow: hidden;
   background: transparent;
 }
@@ -1604,10 +1598,15 @@ body.is-creative-space {
   width: 100%;
   height: auto;
   display: block;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.qb-work:hover .qb-work__img {
+  transform: scale(1.025);
 }
 
 .qb-work__meta {
-  padding: 16px 8px 8px;
+  padding: 12px 0 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: 16px;
