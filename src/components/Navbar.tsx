@@ -14,7 +14,6 @@ const NAV_ITEMS = [
 export function Navbar() {
   const pathname = usePathname();
   const [time, setTime] = useState<string>("--:--");
-  const [showTime, setShowTime] = useState(false);
 
   useEffect(() => {
     const updateClock = () => {
@@ -43,42 +42,30 @@ export function Navbar() {
 
   return (
     <header className="gn-header">
-      <div className="gn-header__center">
-        <Link href="/" className="gn-wordmark" aria-label={`${SITE.name} — home`}>
-          <span>{SITE.monogram}</span>
-          <span className="gn-wordmark__dot">.D</span>
-        </Link>
+      <Link href="/" className="gn-brand-name">
+        {SITE.name}
+      </Link>
 
-        <nav className="gn-nav" aria-label="Main navigation">
-          {NAV_ITEMS.map((item) => {
-            const active = isActive(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`gn-pill${active ? " is-active" : ""}`}
-                aria-current={active ? "page" : undefined}
-              >
-                <span className="gn-pill__label">{item.label}</span>
-                <span className="gn-pill__sup">{item.num}</span>
-              </Link>
-            );
-          })}
-        </nav>
+      <nav className="gn-nav" aria-label="Main navigation">
+        {NAV_ITEMS.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`gn-pill${active ? " is-active" : ""}`}
+              aria-current={active ? "page" : undefined}
+            >
+              <span className="gn-pill__label">{item.label}</span>
+              <span className="gn-pill__sup">{item.num}</span>
+            </Link>
+          );
+        })}
+      </nav>
+
+      <div className="gn-location-time" aria-label={`Porto local time: ${time}`}>
+        Porto · {time}
       </div>
-
-      <button
-        type="button"
-        className={`gn-dot-btn${showTime ? " is-open" : ""}`}
-        onClick={() => setShowTime((v) => !v)}
-        onMouseEnter={() => setShowTime(true)}
-        onMouseLeave={() => setShowTime(false)}
-        aria-label={`Porto local time: ${time}`}
-        title={`Porto, PT · ${time}`}
-      >
-        <span className="gn-dot-btn__time">Porto · {time}</span>
-        <span className="gn-dot-btn__dot" aria-hidden="true" />
-      </button>
     </header>
   );
 }

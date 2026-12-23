@@ -111,7 +111,7 @@ img {
 }
 
 /* =========================================
-   EXACT GIONATAN-STYLE HEADER (top: 8px)
+   MINIMAL 3-COLUMN HEADER (top: 8px)
    ========================================= */
 .gn-header {
   position: fixed;
@@ -119,42 +119,35 @@ img {
   left: 0;
   right: 0;
   z-index: 120;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: center;
   pointer-events: none;
-  padding: 0 8px;
+  padding: 0 var(--gutter);
 }
 
-.gn-header__center {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
+.gn-header > * {
   pointer-events: auto;
 }
 
-.gn-wordmark {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 2px;
+.gn-brand-name {
+  justify-self: start;
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: -0.02em;
+  line-height: 1;
+  letter-spacing: -0.01em;
   color: var(--ink);
+  white-space: nowrap;
   transition: opacity 0.2s ease;
 }
 
-.gn-wordmark:hover {
+.gn-brand-name:hover {
   opacity: 0.6;
 }
 
-.gn-wordmark__dot {
-  font-family: var(--font-serif);
-  font-size: 15px;
-}
-
 .gn-nav {
+  justify-self: center;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -215,55 +208,31 @@ img {
   color: var(--ink-secondary);
 }
 
-.gn-dot-btn {
-  position: fixed;
-  top: 8px;
-  right: 8px;
-  pointer-events: auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  min-width: 28px;
-  height: 24px;
-  padding: 0 10px;
-  border-radius: 3px;
-  background: rgba(237, 237, 237, 0.56);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  transition: background 0.2s ease, gap 0.25s ease;
-}
-
-.gn-dot-btn:hover {
-  background: rgba(237, 237, 237, 0.85);
-}
-
-.gn-dot-btn__dot {
-  width: 4px;
-  height: 4px;
-  border-radius: 999px;
-  background: var(--ink);
-  flex-shrink: 0;
-}
-
-.gn-dot-btn__time {
-  font-family: var(--font-mono);
-  font-size: 10px;
+.gn-location-time {
+  justify-self: end;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
   color: var(--ink-secondary);
-  max-width: 0;
-  overflow: hidden;
-  opacity: 0;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  transition: max-width 0.3s var(--ease-spring), opacity 0.2s ease;
 }
 
-.gn-dot-btn.is-open {
-  gap: 7px;
-}
+@media (max-width: 640px) {
+  .gn-header {
+    grid-template-columns: auto 1fr;
+    gap: 8px;
+  }
 
-.gn-dot-btn.is-open .gn-dot-btn__time {
-  max-width: 110px;
-  opacity: 1;
+  .gn-nav {
+    justify-self: end;
+  }
+
+  .gn-location-time {
+    display: none;
+  }
 }
 
 /* =========================================
