@@ -43,17 +43,45 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <main className="kura-page">
+      {/* Kura-style fixed close button returning to /projects */}
+      <Link
+        href="/projects"
+        className="kura-close"
+        aria-label="Back to projects"
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+        <span className="kura-close__tip" aria-hidden="true">
+          Back to projects
+        </span>
+      </Link>
+
       {/* HERO */}
       <header className="kura-hero">
         <div className="kura-hero__head">
           <div className="kura-hero__top-row">
             <span className="kura-tag">
-              <span className="kura-tag__idx">{project.index}</span>
+              <img
+                src={project.cover}
+                alt=""
+                className="kura-tag__icon"
+                width={20}
+                height={20}
+              />
               <span>{project.title}</span>
             </span>
-            <Link href="/projects" className="kura-back-link">
-              ← All projects
-            </Link>
           </div>
           <h1 className="kura-title">{project.shortDescription}</h1>
         </div>
