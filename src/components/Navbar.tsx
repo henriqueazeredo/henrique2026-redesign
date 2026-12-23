@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { SITE } from "@/data/portfolio";
 
 const NAV_ITEMS = [
-  { href: "/", label: "Creative Space", num: "1" },
+  { href: "/", label: "Home", num: "1" },
   { href: "/projects", label: "Projects", num: "2" },
   { href: "/about", label: "About", num: "3" },
 ];
