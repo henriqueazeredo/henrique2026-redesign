@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PROJECTS, SITE } from "@/data/portfolio";
+import { PadelScrollRally } from "./PadelScrollRally";
 
 interface ToolItem {
   name: string;
@@ -63,6 +64,7 @@ export function AboutClient() {
 
   return (
     <main className="qb2-page">
+      <PadelScrollRally />
       <div className="qb2-about">
         {/* A. INTRO (Quentin Brivet hero layout from reference image, light mode) */}
         <section className="qb2-intro">

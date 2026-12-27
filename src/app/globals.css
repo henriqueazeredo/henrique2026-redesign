@@ -2265,6 +2265,8 @@ body.is-creative-space {
 }
 
 .qb2-about {
+  position: relative;
+  z-index: 5;
   width: 565px;
   margin-left: calc(50% - 365px);
   padding-top: 120px;
@@ -2952,4 +2954,74 @@ body.is-creative-space {
     inset 0 -2px 6px rgba(0, 48, 140, 0.22),
     0 10px 26px rgba(20, 120, 255, 0.42);
 }
+
+/* =========================================
+   PADEL SCROLL RALLY (ABOUT PAGE)
+   ========================================= */
+.padel-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.padel-racket {
+  position: fixed;
+  top: 0;
+  width: 68px;
+  height: 136px;
+  transform-origin: center 75%;
+  will-change: transform;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.08));
+}
+
+.padel-racket--left {
+  left: 28px;
+}
+
+.padel-racket--right {
+  right: 28px;
+}
+
+.padel-impact {
+  position: absolute;
+  top: 22px;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 2px solid #d8f538;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.padel-impact--left {
+  right: -12px;
+}
+
+.padel-impact--right {
+  left: -12px;
+}
+
+.padel-ball {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  will-change: transform;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.14));
+}
+
+.padel-ball svg {
+  display: block;
+}
+
+@media (max-width: 980px) {
+  .padel-layer {
+    display: none;
+  }
+}
+
 
