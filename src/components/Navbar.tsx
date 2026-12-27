@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { SITE } from "@/data/portfolio";
+import { PROJECTS, SHOTS, SITE } from "@/data/portfolio";
 
 const NAV_ITEMS = [
   { href: "/", label: "Home" },
-  { href: "/projects", label: "Projects" },
-  { href: "/shots", label: "Shots" },
+  { href: "/projects", label: "Projects", count: PROJECTS.length },
+  { href: "/shots", label: "Shots", count: SHOTS.length },
   { href: "/about", label: "About" },
 ];
 
@@ -61,7 +61,10 @@ export function Navbar() {
               className={`gn-pill${active ? " is-active" : ""}`}
               aria-current={active ? "page" : undefined}
             >
-              {item.label}
+              <span>{item.label}</span>
+              {typeof item.count === "number" && (
+                <span className="gn-pill__count">{item.count}</span>
+              )}
             </Link>
           );
         })}

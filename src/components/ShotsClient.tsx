@@ -14,7 +14,9 @@ export function ShotsClient({ shots }: ShotsClientProps) {
   return (
     <main className="qb-works">
       <header className="qb-works__intro">
-        <h1 className="qb-works__title">Shots</h1>
+        <h1 className="qb-works__title">
+          Shots <span className="qb-works__count">{shots.length}</span>
+        </h1>
         <p className="qb-works__lede">
           A collection of visual explorations, interface details, and design
           studies across web, mobile, and brand.

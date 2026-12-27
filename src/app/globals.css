@@ -166,6 +166,7 @@ img {
   justify-content: center;
   height: 32px;
   padding: 0 10px;
+  gap: 5px;
   border-radius: 12px;
   background: transparent;
   color: rgba(13, 13, 13, 0.62);
@@ -178,15 +179,30 @@ img {
   transition: background 0.24s var(--ease-out), color 0.2s ease;
 }
 
+.gn-pill__count {
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(13, 13, 13, 0.38);
+  font-variant-numeric: tabular-nums;
+}
+
 .gn-pill:hover {
   color: #0d0d0d;
   background: rgba(13, 13, 13, 0.06);
+}
+
+.gn-pill:hover .gn-pill__count {
+  color: rgba(13, 13, 13, 0.52);
 }
 
 .gn-pill.is-active {
   background: #2c2c2c;
   color: #ffffff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+
+.gn-pill.is-active .gn-pill__count {
+  color: rgba(255, 255, 255, 0.58);
 }
 
 .gn-location-time {
@@ -1562,6 +1578,16 @@ body.is-creative-space {
   line-height: 1.25;
   letter-spacing: -0.02em;
   color: var(--ink);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.qb-works__count {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .qb-works__lede {
