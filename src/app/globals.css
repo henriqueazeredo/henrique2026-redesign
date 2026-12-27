@@ -65,6 +65,27 @@ img {
   height: auto;
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.qb-works__lede,
+.qb2-hero-claim,
+.kura-lede,
+.kura-quote p {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd,
+figcaption,
+blockquote {
+  text-wrap: pretty;
+}
+
 ::selection {
   background: var(--ink);
   color: var(--bg);
