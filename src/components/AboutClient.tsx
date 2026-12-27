@@ -26,6 +26,21 @@ const TOOLKIT: ToolItem[] = [
   { name: "Notion", abbr: "N", bg: "#ffffff", fg: "#0d0d0d", x: 168, y: -12, r: 14, delay: 180 },
 ];
 
+const EDUCATION = [
+  {
+    abbr: "01",
+    school: "Your University / School",
+    degree: "Degree / Program — replace with yours",
+    years: "2022–25",
+  },
+  {
+    abbr: "02",
+    school: "Additional Course / School",
+    degree: "Specialization or Exchange — replace with yours",
+    years: "2024",
+  },
+];
+
 export function AboutClient() {
   const [time, setTime] = useState<string>("--:--");
   const [copied, setCopied] = useState(false);
@@ -243,7 +258,27 @@ export function AboutClient() {
           </div>
         </section>
 
-        {/* E. CAPABILITIES */}
+        {/* E. EDUCATION (Quentin 2-track compact Experience row anatomy) */}
+        <section className="qb2-row">
+          <h2 className="qb2-label">Education</h2>
+          <div className="qb2-col">
+            <ol className="qb2-xp">
+              {EDUCATION.map((item) => (
+                <li key={item.school} className="qb2-xp__item qb2-edu__item">
+                  <span className="qb2-edu__logo" aria-hidden="true">
+                    {item.abbr}
+                  </span>
+                  <span className="qb2-xp__co">{item.school}</span>
+                  <i className="qb2-xp__line" aria-hidden="true" />
+                  <span className="qb2-xp__years">{item.years}</span>
+                  <span className="qb2-xp__role">{item.degree}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* F. CAPABILITIES */}
         <section className="qb2-row">
           <h2 className="qb2-label">Capabilities</h2>
           <div className="qb2-col">

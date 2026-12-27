@@ -2745,6 +2745,25 @@ body.is-creative-space {
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
 }
 
+.qb2-edu__item:hover {
+  opacity: 1;
+}
+
+.qb2-edu__logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 10px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
 .qb2-xp__co {
   font-size: 16px;
   font-weight: 400;
