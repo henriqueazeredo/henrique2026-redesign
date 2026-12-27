@@ -187,7 +187,6 @@ blockquote {
   justify-content: center;
   height: 32px;
   padding: 0 10px;
-  gap: 5px;
   border-radius: 12px;
   background: transparent;
   color: rgba(13, 13, 13, 0.62);
@@ -201,18 +200,35 @@ blockquote {
 }
 
 .gn-pill__count {
+  display: inline-block;
   font-size: 11px;
   font-weight: 400;
   color: rgba(13, 13, 13, 0.38);
   font-variant-numeric: tabular-nums;
+  max-width: 0;
+  opacity: 0;
+  margin-left: 0;
+  overflow: hidden;
+  transition: max-width 0.28s var(--ease-out), opacity 0.2s ease,
+    margin-left 0.28s var(--ease-out), color 0.2s ease;
 }
 
-.gn-pill:hover {
+.gn-pill:hover,
+.gn-pill:focus-visible {
   color: #0d0d0d;
   background: rgba(13, 13, 13, 0.06);
 }
 
-.gn-pill:hover .gn-pill__count {
+.gn-pill:hover .gn-pill__count,
+.gn-pill:focus-visible .gn-pill__count,
+.gn-pill.is-active .gn-pill__count {
+  max-width: 28px;
+  opacity: 1;
+  margin-left: 5px;
+}
+
+.gn-pill:hover .gn-pill__count,
+.gn-pill:focus-visible .gn-pill__count {
   color: rgba(13, 13, 13, 0.52);
 }
 
@@ -223,7 +239,7 @@ blockquote {
 }
 
 .gn-pill.is-active .gn-pill__count {
-  color: rgba(255, 255, 255, 0.58);
+  color: rgba(255, 255, 255, 0.62);
 }
 
 .gn-location-time {
