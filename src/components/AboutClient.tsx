@@ -64,49 +64,64 @@ export function AboutClient() {
   return (
     <main className="qb2-page">
       <div className="qb2-about">
-        {/* A. INTRO (165px empty spacer + 400px right column dead-center) */}
+        {/* A. INTRO (Quentin Brivet hero layout from reference image, light mode) */}
         <section className="qb2-intro">
           <div className="qb2-intro__spacer" aria-hidden="true" />
           <div className="qb2-col">
             <img
               src={SITE.avatar}
               alt={SITE.name}
-              className="qb2-avatar"
-              width={40}
-              height={40}
+              className="qb2-avatar qb2-avatar--lg"
+              width={48}
+              height={48}
             />
-            <h1 className="qb2-chip">About</h1>
-            <p className="qb2-claim">
-              Digital Designer{" "}
-              <span
-                className="qb2-hdash"
-                tabIndex={0}
-                data-tip="Human double dash"
+
+            <h1 className="qb2-name-row">
+              <span>I’m</span>
+              <span className="qb2-select-box">
+                <span>{SITE.name}</span>
+                <i className="qb2-handle qb2-handle--tl" aria-hidden="true" />
+                <i className="qb2-handle qb2-handle--tr" aria-hidden="true" />
+                <i className="qb2-handle qb2-handle--bl" aria-hidden="true" />
+                <i className="qb2-handle qb2-handle--br" aria-hidden="true" />
+              </span>
+            </h1>
+
+            <div className="qb2-currently">
+              <span>Currently at</span>
+              <span className="qb2-currently__pill">
+                <span className="qb2-currently__dot" aria-hidden="true" />
+                <span>Freelance · Porto</span>
+              </span>
+            </div>
+
+            <p className="qb2-hero-claim">
+              I design products, websites
+              <br />
+              and brand systems.
+            </p>
+
+            <p className="qb2-lede">
+              Digital designer based in Porto, Portugal. Working across product
+              design, web experiences, and visual identity.
+            </p>
+            <p className="qb2-lede">
+              From end-to-end apps like SnapMeal to brand systems like Arqolo
+              and retail strategy for Pingo Doce.
+            </p>
+
+            <div className="qb2-hero-actions">
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="qb2-btn qb2-btn--light"
               >
-                —
-              </span>{" "}
-              Web &amp; Product.
-            </p>
-            <p className="qb2-lede">
-              I’m Henrique Azeredo, a digital designer based in Porto, Portugal.
-              I work at the intersection of product design, web experiences, and
-              visual identity — turning complex problems into clear, memorable
-              interfaces.
-            </p>
-            <p className="qb2-lede">
-              Whether shaping an end-to-end mobile app like SnapMeal, rethinking
-              retail storytelling for Pingo Doce, building a scalable identity
-              system for Arqolo, or designing conversion-focused landing pages
-              like Dotmoovs, my focus stays the same: clarity, craft, and
-              purposeful detail.
-            </p>
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              className="qb2-glossy-email"
-            >
-              {copied ? "Copied to clipboard" : SITE.email}
-            </button>
+                {copied ? "Copied ✓" : "Get in touch"}
+              </button>
+              <Link href="/projects" className="qb2-btn qb2-btn--blue">
+                Projects
+              </Link>
+            </div>
           </div>
         </section>
 

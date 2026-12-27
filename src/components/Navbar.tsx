@@ -8,6 +8,7 @@ import { SITE } from "@/data/portfolio";
 const NAV_ITEMS = [
   { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
+  { href: "/shots", label: "Shots" },
   { href: "/about", label: "About" },
 ];
 
