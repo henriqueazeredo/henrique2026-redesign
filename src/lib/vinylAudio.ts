@@ -8,8 +8,8 @@ interface VinylEngine {
   ctx: AudioContext;
   master: GainNode;
   crackleSource: AudioBufferSourceNode;
-  loopTimer: number;
-  stopTimeout?: number;
+  loopTimer?: number;
+  startTimeout?: number;
 }
 
 let engine: VinylEngine | null = null;
@@ -121,6 +121,115 @@ function createCrackleBuffer(ctx: AudioContext): AudioBuffer {
   return buffer;
 }
 
+function playNeedleDropAndSpinUp(ctx: AudioContext, dest: AudioNode, start: number) {
+  // 1. Soft tonearm click / stylus contact
+  const clickLen = Math.floor(0.022 * ctx.sampleRate);
+  const clickBuf = ctx.createBuffer(1, clickLen, ctx.sampleRate);
+  const clickData = clickBuf.getChannelData(0);
+  for (let i = 0; i < clickLen; i++) {
+    clickData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (0.003 * ctx.sampleRate));
+  }
+  const clickSrc = ctx.createBufferSource();
+  clickSrc.buffer = clickBuf;
+  const clickBp = ctx.createBiquadFilter();
+  clickBp.type = "bandpass";
+  clickBp.frequency.setValueAtTime(2100, start);
+  clickBp.Q.setValueAtTime(1.8, start);
+  const clickGain = ctx.createGain();
+  clickGain.gain.setValueAtTime(0.45, start);
+  clickGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.024);
+  clickSrc.connect(clickBp).connect(clickGain).connect(dest);
+  clickSrc.start(start);
+  clickSrc.stop(start + 0.026);
+
+  // 2. Low platter thump when stylus lands on vinyl
+  const thump = ctx.createOscillator();
+  thump.type = "sine";
+  thump.frequency.setValueAtTime(98, start + 0.006);
+  thump.frequency.exponentialRampToValueAtTime(34, start + 0.14);
+  const thumpGain = ctx.createGain();
+  thumpGain.gain.setValueAtTime(0.0001, start);
+  thumpGain.gain.linearRampToValueAtTime(0.55, start + 0.01);
+  thumpGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.16);
+  thump.connect(thumpGain).connect(dest);
+  thump.start(start);
+  thump.stop(start + 0.18);
+
+  // 3. Lead-in groove needle skim / scratchy hiss sweeping up as platter accelerates
+  const skimLen = Math.floor(0.75 * ctx.sampleRate);
+  const skimBuf = ctx.createBuffer(1, skimLen, ctx.sampleRate);
+  const skimData = skimBuf.getChannelData(0);
+  for (let i = 0; i < skimLen; i++) {
+    const t = i / skimLen;
+    const pop = Math.random() > 0.996 ? (Math.random() * 2 - 1) * 0.65 : 0;
+    const grain = (Math.random() * 2 - 1) * 0.14 * Math.sin(t * Math.PI);
+    skimData[i] = grain + pop;
+  }
+  const skimSrc = ctx.createBufferSource();
+  skimSrc.buffer = skimBuf;
+  const skimBp = ctx.createBiquadFilter();
+  skimBp.type = "bandpass";
+  skimBp.frequency.setValueAtTime(1100, start + 0.05);
+  skimBp.frequency.exponentialRampToValueAtTime(3600, start + 0.72);
+  skimBp.Q.setValueAtTime(1.1, start + 0.05);
+  const skimGain = ctx.createGain();
+  skimGain.gain.setValueAtTime(0.0001, start + 0.04);
+  skimGain.gain.linearRampToValueAtTime(0.32, start + 0.16);
+  skimGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.78);
+  skimSrc.connect(skimBp).connect(skimGain).connect(dest);
+  skimSrc.start(start + 0.04);
+  skimSrc.stop(start + 0.8);
+
+  // 4. Subtle turntable motor spin-up hum gliding up to 33 1/3 RPM
+  const motor = ctx.createOscillator();
+  motor.type = "triangle";
+  motor.frequency.setValueAtTime(48, start + 0.06);
+  motor.frequency.exponentialRampToValueAtTime(116, start + 0.72);
+  const motorLp = ctx.createBiquadFilter();
+  motorLp.type = "lowpass";
+  motorLp.frequency.setValueAtTime(220, start + 0.06);
+  const motorGain = ctx.createGain();
+  motorGain.gain.setValueAtTime(0.0001, start + 0.05);
+  motorGain.gain.linearRampToValueAtTime(0.085, start + 0.25);
+  motorGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.85);
+  motor.connect(motorLp).connect(motorGain).connect(dest);
+  motor.start(start + 0.05);
+  motor.stop(start + 0.88);
+}
+
+function playNeedleLift(ctx: AudioContext, dest: AudioNode, start: number) {
+  // Quick stylus lift tick + brief downward motor wind-down
+  const tickLen = Math.floor(0.018 * ctx.sampleRate);
+  const tickBuf = ctx.createBuffer(1, tickLen, ctx.sampleRate);
+  const tickData = tickBuf.getChannelData(0);
+  for (let i = 0; i < tickLen; i++) {
+    tickData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (0.0025 * ctx.sampleRate));
+  }
+  const tickSrc = ctx.createBufferSource();
+  tickSrc.buffer = tickBuf;
+  const tickBp = ctx.createBiquadFilter();
+  tickBp.type = "bandpass";
+  tickBp.frequency.setValueAtTime(2800, start);
+  tickBp.Q.setValueAtTime(2.0, start);
+  const tickGain = ctx.createGain();
+  tickGain.gain.setValueAtTime(0.32, start);
+  tickGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.02);
+  tickSrc.connect(tickBp).connect(tickGain).connect(dest);
+  tickSrc.start(start);
+  tickSrc.stop(start + 0.022);
+
+  const motor = ctx.createOscillator();
+  motor.type = "triangle";
+  motor.frequency.setValueAtTime(108, start);
+  motor.frequency.exponentialRampToValueAtTime(38, start + 0.34);
+  const motorGain = ctx.createGain();
+  motorGain.gain.setValueAtTime(0.075, start);
+  motorGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.35);
+  motor.connect(motorGain).connect(dest);
+  motor.start(start);
+  motor.stop(start + 0.37);
+}
+
 export function startVinylMusic(): void {
   if (typeof window === "undefined") return;
   if (engine) return;
@@ -136,12 +245,15 @@ export function startVinylMusic(): void {
     void ctx.resume();
   }
 
+  const now = ctx.currentTime;
   const master = ctx.createGain();
-  master.gain.setValueAtTime(0.0001, ctx.currentTime);
-  master.gain.linearRampToValueAtTime(0.32, ctx.currentTime + 0.35);
+  master.gain.setValueAtTime(0.36, now);
   master.connect(ctx.destination);
 
-  // Continuous subtle vinyl crackle
+  // Immediate tactile needle drop + platter spin-up sound
+  playNeedleDropAndSpinUp(ctx, master, now);
+
+  // Continuous subtle vinyl crackle fading in as the needle lands
   const crackleSource = ctx.createBufferSource();
   crackleSource.buffer = createCrackleBuffer(ctx);
   crackleSource.loop = true;
@@ -152,43 +264,48 @@ export function startVinylMusic(): void {
   crackleFilter.Q.value = 0.7;
 
   const crackleGain = ctx.createGain();
-  crackleGain.gain.value = 0.55;
+  crackleGain.gain.setValueAtTime(0.0001, now);
+  crackleGain.gain.linearRampToValueAtTime(0.65, now + 0.25);
 
   crackleSource.connect(crackleFilter).connect(crackleGain).connect(master);
-  crackleSource.start();
+  crackleSource.start(now + 0.05);
 
   let barIndex = 0;
   const scheduleBar = () => {
     if (!engine || engine.ctx !== ctx) return;
-    const now = ctx.currentTime + 0.04;
+    const t = ctx.currentTime + 0.04;
     const chord = CHORDS[barIndex % CHORDS.length];
     const bass = BASS[barIndex % BASS.length];
 
-    playWarmChord(ctx, master, chord, now, BAR * 0.96);
-    playBass(ctx, master, bass, now, BEAT * 1.9);
-    playBass(ctx, master, bass * 1.5, now + BEAT * 2.5, BEAT * 1.1);
+    playWarmChord(ctx, master, chord, t, BAR * 0.96);
+    playBass(ctx, master, bass, t, BEAT * 1.9);
+    playBass(ctx, master, bass * 1.5, t + BEAT * 2.5, BEAT * 1.1);
 
     // Gentle lo-fi kick pattern
-    playKick(ctx, master, now);
-    playKick(ctx, master, now + BEAT * 2.5);
+    playKick(ctx, master, t);
+    playKick(ctx, master, t + BEAT * 2.5);
 
     // Soft swung hi-hats
     for (let i = 0; i < 4; i++) {
-      playHat(ctx, master, now + BEAT * i, i % 2 === 1);
-      playHat(ctx, master, now + BEAT * i + BEAT * 0.54, false);
+      playHat(ctx, master, t + BEAT * i, i % 2 === 1);
+      playHat(ctx, master, t + BEAT * i + BEAT * 0.54, false);
     }
 
     barIndex++;
   };
 
-  scheduleBar();
-  const loopTimer = window.setInterval(scheduleBar, BAR * 1000);
+  // Begin lo-fi track right as the platter finishes spinning up
+  const startTimeout = window.setTimeout(() => {
+    if (!engine || engine.ctx !== ctx) return;
+    scheduleBar();
+    engine.loopTimer = window.setInterval(scheduleBar, BAR * 1000);
+  }, 780);
 
   engine = {
     ctx,
     master,
     crackleSource,
-    loopTimer,
+    startTimeout,
   };
 }
 
@@ -197,12 +314,19 @@ export function stopVinylMusic(): void {
   const current = engine;
   engine = null;
 
-  window.clearInterval(current.loopTimer);
+  if (current.startTimeout !== undefined) {
+    window.clearTimeout(current.startTimeout);
+  }
+  if (current.loopTimer !== undefined) {
+    window.clearInterval(current.loopTimer);
+  }
 
   const now = current.ctx.currentTime;
+  playNeedleLift(current.ctx, current.master, now);
+
   current.master.gain.cancelScheduledValues(now);
   current.master.gain.setValueAtTime(Math.max(current.master.gain.value, 0.0001), now);
-  current.master.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+  current.master.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
 
   window.setTimeout(() => {
     try {
@@ -211,5 +335,5 @@ export function stopVinylMusic(): void {
       // already stopped
     }
     void current.ctx.close().catch(() => {});
-  }, 300);
+  }, 430);
 }
