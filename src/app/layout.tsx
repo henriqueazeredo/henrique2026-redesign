@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CornerBar } from "@/components/CornerBar";
+import { InteractionSounds } from "@/components/InteractionSounds";
 import { SITE } from "@/data/portfolio";
 
 const geist = Geist({
@@ -40,6 +41,7 @@ export default function RootLayout({
         {children}
         <Footer />
         <CornerBar />
+        <InteractionSounds />
       </body>
     </html>
   );
