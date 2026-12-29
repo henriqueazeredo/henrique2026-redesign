@@ -2,12 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import { playVinylDropSfx, playVinylRemoveSfx } from "@/lib/vinylAudio";
-import { playHelmetChant } from "@/lib/helmetAudio";
 import { playPadelBounceSfx, playPadelHitSfx } from "@/lib/padelAudio";
 
 const YOUTUBE_VIDEO_ID = "ygdVEIrVnIk";
 const YOUTUBE_WATCH_URL = `https://www.youtube.com/watch?v=${YOUTUBE_VIDEO_ID}`;
 const YOUTUBE_EMBED_URL = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
+
+const MAX_YOUTUBE_VIDEO_ID = "z2WLO-Akud4";
+const MAX_YOUTUBE_WATCH_URL = `https://www.youtube.com/watch?v=${MAX_YOUTUBE_VIDEO_ID}`;
+const MAX_YOUTUBE_EMBED_URL = `https://www.youtube.com/embed/${MAX_YOUTUBE_VIDEO_ID}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
 
 export interface CollageItem {
   id: string;
@@ -188,6 +191,7 @@ export function PlayableCollage() {
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [isOverPlayer, setIsOverPlayer] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isHelmetPlaying, setIsHelmetPlaying] = useState(false);
   const [ballActive, setBallActive] = useState(false);
 
   const racketTrackRef = useRef<{ x: number; y: number; t: number; vx: number; vy: number } | null>(null);
@@ -545,6 +549,7 @@ export function PlayableCollage() {
   };
 
   const playerItem = items.find((it) => it.id === "player");
+  const helmetItem = items.find((it) => it.id === "helmet-f1");
 
   return (
     <section
@@ -598,6 +603,46 @@ export function PlayableCollage() {
           </div>
         )}
 
+        {isHelmetPlaying && helmetItem && (
+          <div
+            className="vinyl-yt-dock"
+            style={{
+              left: `${helmetItem.xPct + helmetItem.widthPct * 0.5}%`,
+              top: `${Math.max(helmetItem.yPct - 2, 2)}%`,
+            }}
+          >
+            <div className="vinyl-now-playing">
+              <span className="vinyl-now-playing__dot" aria-hidden="true" />
+              <span>Tu tu tu du · Max Verstappen</span>
+              <a
+                href={MAX_YOUTUBE_WATCH_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="vinyl-now-playing__link"
+                aria-label="Open Max Verstappen song on YouTube"
+              >
+                YouTube ↗
+              </a>
+              <button
+                type="button"
+                onClick={() => setIsHelmetPlaying(false)}
+                className="vinyl-now-playing__stop"
+                aria-label="Close Max Verstappen player"
+              >
+                ×
+              </button>
+            </div>
+            <div className="vinyl-yt-frame">
+              <iframe
+                src={MAX_YOUTUBE_EMBED_URL}
+                title="Max Verstappen song"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        )}
+
         {items.map((item) => {
           const isDragging = draggingId === item.id;
           const isVinyl = item.id === "vinyl";
@@ -640,13 +685,13 @@ export function PlayableCollage() {
                   borderRadius: item.radius,
                 } as React.CSSProperties
               }
-              onPointerEnter={isHelmet ? () => playHelmetChant() : undefined}
+              onPointerEnter={isHelmet ? () => setIsHelmetPlaying(true) : undefined}
               onPointerDown={(e) => {
-                if (isHelmet) playHelmetChant();
+                if (isHelmet) setIsHelmetPlaying(true);
                 handlePointerDown(e, item);
               }}
             >
-              {isHelmet && (
+              {isHelmet && !isHelmetPlaying && (
                 <span className="helmet-chant-pill" aria-hidden="true">
                   Tu tu tu du · Max Verstappen
                 </span>
