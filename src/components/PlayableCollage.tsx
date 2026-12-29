@@ -60,12 +60,12 @@ const INITIAL_ITEMS: CollageItem[] = [
   },
   {
     id: "vinyl",
-    src: "/images/collage/vinyl.png",
-    alt: "Vinyl record (drag onto player to play music)",
+    src: "/images/collage/vinyl_black.png",
+    alt: "Black vinyl record (drag onto player to play music)",
     xPct: 6,
-    yPct: 50,
+    yPct: 58,
     widthPct: 18,
-    rotateDeg: -8,
+    rotateDeg: -6,
     hoverTiltDeg: 4,
     zIndex: 6,
     frame: "none",
@@ -135,7 +135,7 @@ const INITIAL_ITEMS: CollageItem[] = [
   },
 ];
 
-const VINYL_HOME = { xPct: 6, yPct: 50 };
+const VINYL_HOME = { xPct: 6, yPct: 58 };
 
 function isVinylNearPlayer(list: CollageItem[]): boolean {
   const vinyl = list.find((it) => it.id === "vinyl");
@@ -143,12 +143,12 @@ function isVinylNearPlayer(list: CollageItem[]): boolean {
   if (!vinyl || !player) return false;
 
   const vCx = vinyl.xPct + vinyl.widthPct * 0.5;
-  const vCy = vinyl.yPct + vinyl.widthPct * 0.5;
+  const vCy = vinyl.yPct + vinyl.widthPct * 0.3;
   const pCx = player.xPct + player.widthPct * 0.5;
-  const pCy = player.yPct + player.widthPct * 0.5;
+  const pCy = player.yPct + player.widthPct * 0.45;
 
   const dist = Math.hypot(vCx - pCx, vCy - pCy);
-  return dist < 16;
+  return dist < 17;
 }
 
 export function PlayableCollage() {
@@ -224,23 +224,7 @@ export function PlayableCollage() {
       );
 
       if (state.id === "vinyl") {
-        const near = isVinylNearPlayer(next);
-        setIsOverPlayer(near);
-        if (!near && isPlaying) {
-          stopVinylMusic();
-          setIsPlaying(false);
-        }
-      } else if (state.id === "player" && isPlaying) {
-        const vinyl = next.find((it) => it.id === "vinyl");
-        const player = next.find((it) => it.id === "player");
-        if (vinyl && player) {
-          // Keep docked vinyl travelling with the player
-          return next.map((it) =>
-            it.id === "vinyl"
-              ? { ...it, xPct: player.xPct + 4, yPct: player.yPct - 2 }
-              : it
-          );
-        }
+        setIsOverPlayer(isVinylNearPlayer(next));
       }
 
       return next;
@@ -259,23 +243,9 @@ export function PlayableCollage() {
 
     if (state.id === "vinyl") {
       setItems((prev) => {
-        const near = isVinylNearPlayer(prev);
-        if (near) {
-          const player = prev.find((it) => it.id === "player");
-          if (player) {
-            startVinylMusic();
-            setIsPlaying(true);
-            setIsOverPlayer(false);
-            return prev.map((it) =>
-              it.id === "vinyl"
-                ? {
-                    ...it,
-                    xPct: player.xPct + 4,
-                    yPct: player.yPct - 2,
-                  }
-                : it
-            );
-          }
+        if (isVinylNearPlayer(prev)) {
+          startVinylMusic();
+          setIsPlaying(true);
         }
         setIsOverPlayer(false);
         return prev;
@@ -320,6 +290,14 @@ export function PlayableCollage() {
           const isVinyl = item.id === "vinyl";
           const isPlayer = item.id === "player";
 
+          // Hide standalone vinyl once it's loaded into the turntable player
+          if (isVinyl && isPlaying) return null;
+
+          const imgSrc =
+            isPlayer && isPlaying
+              ? "/images/collage/player_with_vinyl.png"
+              : item.src;
+
           return (
             <div
               key={item.id}
@@ -328,7 +306,6 @@ export function PlayableCollage() {
                 item.frame === "polaroid" ? "is-polaroid" : "",
                 isDragging ? "is-dragging" : "",
                 isVinyl ? "is-vinyl" : "",
-                isVinyl && isPlaying ? "is-docked-vinyl" : "",
                 isPlayer && isOverPlayer ? "is-drop-target" : "",
                 isPlayer && isPlaying ? "is-player-playing" : "",
               ]
@@ -339,11 +316,7 @@ export function PlayableCollage() {
                   left: `${item.xPct}%`,
                   top: `${item.yPct}%`,
                   width: `${item.widthPct}%`,
-                  zIndex: isDragging
-                    ? 999
-                    : isVinyl && isPlaying
-                    ? 7
-                    : item.zIndex,
+                  zIndex: isDragging ? 999 : item.zIndex,
                   "--base-rot": `${item.rotateDeg}deg`,
                   "--tilt": `${item.hoverTiltDeg}deg`,
                   borderRadius: item.radius,
@@ -355,14 +328,23 @@ export function PlayableCollage() {
               onPointerCancel={handlePointerUp}
             >
               <img
-                src={item.src}
+                src={imgSrc}
                 alt={item.alt}
                 draggable={false}
-                className={isVinyl && isPlaying ? "is-spinning-disc" : undefined}
+                className={isPlayer && isPlaying ? "is-player-groove" : undefined}
                 style={{
                   borderRadius: item.frame === "polaroid" ? "4px" : item.radius,
                 }}
               />
+
+              {isPlayer && isPlaying && (
+                <>
+                  <span className="turntable-sheen" aria-hidden="true" />
+                  <span className="music-note music-note--1" aria-hidden="true">♪</span>
+                  <span className="music-note music-note--2" aria-hidden="true">♫</span>
+                  <span className="music-note music-note--3" aria-hidden="true">♪</span>
+                </>
+              )}
             </div>
           );
         })}

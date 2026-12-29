@@ -3394,20 +3394,106 @@ body.is-creative-space {
   }
 }
 
-.collage-item.is-docked-vinyl {
-  transform: rotate(0deg) scale(0.76);
+.is-player-groove {
+  animation: playerGroove 0.79s ease-in-out infinite;
+  transform-origin: 50% 80%;
 }
 
-.is-spinning-disc {
-  animation: vinylSpin 4.2s linear infinite;
+@keyframes playerGroove {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-2.5px) scale(1.012);
+  }
 }
 
-@keyframes vinylSpin {
+.turntable-sheen {
+  position: absolute;
+  left: 16%;
+  top: 17%;
+  width: 56%;
+  height: 36%;
+  border-radius: 50%;
+  pointer-events: none;
+  overflow: hidden;
+  transform: rotate(-10deg);
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.22) 32deg,
+    transparent 78deg,
+    transparent 180deg,
+    rgba(255, 255, 255, 0.14) 212deg,
+    transparent 258deg
+  );
+  mix-blend-mode: screen;
+  opacity: 0.65;
+  animation: platterSheen 1.8s linear infinite;
+}
+
+@keyframes platterSheen {
   from {
-    transform: rotate(0deg);
+    filter: hue-rotate(0deg);
+    transform: rotate(-10deg) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.78;
+    transform: rotate(-10deg) scale(1.02);
   }
   to {
-    transform: rotate(360deg);
+    filter: hue-rotate(0deg);
+    transform: rotate(-10deg) scale(1);
+    opacity: 0.45;
+  }
+}
+
+.music-note {
+  position: absolute;
+  pointer-events: none;
+  font-size: 16px;
+  font-weight: 500;
+  color: #1c1c1c;
+  opacity: 0;
+  animation: noteFloat 2.4s ease-out infinite;
+}
+
+.music-note--1 {
+  left: 24%;
+  top: 14%;
+  animation-delay: 0s;
+}
+
+.music-note--2 {
+  left: 56%;
+  top: 8%;
+  font-size: 14px;
+  color: #ff6b2b;
+  animation-delay: 0.8s;
+}
+
+.music-note--3 {
+  left: 72%;
+  top: 20%;
+  font-size: 13px;
+  animation-delay: 1.6s;
+}
+
+@keyframes noteFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) translateX(0) scale(0.7) rotate(-8deg);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-48px) translateX(10px) scale(1.1) rotate(12deg);
   }
 }
 
