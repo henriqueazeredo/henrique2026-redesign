@@ -13,19 +13,22 @@ const YOUTUBE_EMBED_URL = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?aut
 
 const MAX_YOUTUBE_VIDEO_ID = "z2WLO-Akud4";
 const MAX_YOUTUBE_WATCH_URL = `https://www.youtube.com/watch?v=${MAX_YOUTUBE_VIDEO_ID}`;
-const MAX_YOUTUBE_EMBED_URL = `https://www.youtube.com/embed/${MAX_YOUTUBE_VIDEO_ID}?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1`;
+const MAX_YOUTUBE_EMBED_URL = `https://www.youtube.com/embed/${MAX_YOUTUBE_VIDEO_ID}?autoplay=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1`;
+
+function sendYouTubeCommand(
+  iframe: HTMLIFrameElement | null,
+  func: string,
+  args: unknown[] = []
+) {
+  const win = iframe?.contentWindow;
+  if (!win) return;
+  win.postMessage(JSON.stringify({ event: "listening" }), "*");
+  win.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+}
 
 function applyYouTubeVolume(iframe: HTMLIFrameElement | null, volume = YOUTUBE_VOLUME) {
   if (!iframe) return;
-  const send = () => {
-    const win = iframe.contentWindow;
-    if (!win) return;
-    win.postMessage(JSON.stringify({ event: "listening" }), "*");
-    win.postMessage(
-      JSON.stringify({ event: "command", func: "setVolume", args: [volume] }),
-      "*"
-    );
-  };
+  const send = () => sendYouTubeCommand(iframe, "setVolume", [volume]);
   send();
   [150, 500, 1100, 2000].forEach((delay) => window.setTimeout(send, delay));
 }
@@ -205,6 +208,7 @@ function isVinylNearPlayer(list: CollageItem[]): boolean {
 export function PlayableCollage() {
   const boardRef = useRef<HTMLDivElement | null>(null);
   const liveBallRef = useRef<HTMLImageElement | null>(null);
+  const helmetIframeRef = useRef<HTMLIFrameElement | null>(null);
   const [items, setItems] = useState<CollageItem[]>(INITIAL_ITEMS);
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [isOverPlayer, setIsOverPlayer] = useState(false);
@@ -630,13 +634,14 @@ export function PlayableCollage() {
           </div>
         )}
 
-        {isHelmetPlaying && helmetItem && (
+        {helmetItem && (
           <div
-            className="vinyl-yt-dock"
+            className={`vinyl-yt-dock${isHelmetPlaying ? "" : " is-hidden"}`}
             style={{
               left: `${helmetItem.xPct + helmetItem.widthPct * 0.5}%`,
               top: `${Math.max(helmetItem.yPct - 2, 2)}%`,
             }}
+            aria-hidden={!isHelmetPlaying}
           >
             <div className="vinyl-now-playing">
               <span className="vinyl-now-playing__dot" aria-hidden="true" />
@@ -652,7 +657,10 @@ export function PlayableCollage() {
               </a>
               <button
                 type="button"
-                onClick={() => setIsHelmetPlaying(false)}
+                onClick={() => {
+                  setIsHelmetPlaying(false);
+                  sendYouTubeCommand(helmetIframeRef.current, "pauseVideo");
+                }}
                 className="vinyl-now-playing__stop"
                 aria-label="Close Max Verstappen player"
               >
@@ -661,13 +669,14 @@ export function PlayableCollage() {
             </div>
             <div className="vinyl-yt-frame">
               <iframe
+                ref={helmetIframeRef}
                 src={MAX_YOUTUBE_EMBED_URL}
                 title="Max Verstappen song"
                 allow="autoplay; encrypted-media; picture-in-picture"
                 allowFullScreen
-                onLoad={(e) =>
-                  applyYouTubeVolume(e.currentTarget, MAX_YOUTUBE_VOLUME)
-                }
+                onLoad={(e) => {
+                  applyYouTubeVolume(e.currentTarget, MAX_YOUTUBE_VOLUME);
+                }}
               />
             </div>
           </div>
@@ -715,9 +724,35 @@ export function PlayableCollage() {
                   borderRadius: item.radius,
                 } as React.CSSProperties
               }
-              onPointerEnter={isHelmet ? () => setIsHelmetPlaying(true) : undefined}
-              onPointerLeave={isHelmet ? () => setIsHelmetPlaying(false) : undefined}
+              onPointerEnter={
+                isHelmet
+                  ? () => {
+                      setIsHelmetPlaying(true);
+                      sendYouTubeCommand(helmetIframeRef.current, "unMute");
+                      sendYouTubeCommand(helmetIframeRef.current, "setVolume", [
+                        MAX_YOUTUBE_VOLUME,
+                      ]);
+                      sendYouTubeCommand(helmetIframeRef.current, "playVideo");
+                    }
+                  : undefined
+              }
+              onPointerLeave={
+                isHelmet
+                  ? () => {
+                      setIsHelmetPlaying(false);
+                      sendYouTubeCommand(helmetIframeRef.current, "pauseVideo");
+                    }
+                  : undefined
+              }
               onPointerDown={(e) => {
+                if (isHelmet) {
+                  setIsHelmetPlaying(true);
+                  sendYouTubeCommand(helmetIframeRef.current, "unMute");
+                  sendYouTubeCommand(helmetIframeRef.current, "setVolume", [
+                    MAX_YOUTUBE_VOLUME,
+                  ]);
+                  sendYouTubeCommand(helmetIframeRef.current, "playVideo");
+                }
                 handlePointerDown(e, item);
               }}
             >

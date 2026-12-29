@@ -3535,6 +3535,13 @@ body.is-creative-space {
   align-items: center;
   gap: 8px;
   pointer-events: auto;
+  transition: opacity 0.16s ease, visibility 0.16s ease;
+}
+
+.vinyl-yt-dock.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .vinyl-now-playing {
