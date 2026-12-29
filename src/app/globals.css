@@ -3246,4 +3246,92 @@ body.is-creative-space {
   }
 }
 
+/* =========================================
+   OFF THE CLOCK (QUENTIN STYLE)
+   ========================================= */
+.qb2-offc__text {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 2;
+  color: var(--ink-secondary);
+}
+
+.qb2-offc__word {
+  text-decoration: underline dotted #b5b5b5;
+  text-underline-offset: 4px;
+  color: var(--ink);
+}
+
+/* =========================================
+   PLAYABLE COLLAGE CANVAS (SHEDSGNS STYLE)
+   ========================================= */
+.collage-banner {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  max-width: 1320px;
+  margin: clamp(96px, 12vh, 140px) auto 0;
+  padding: 24px var(--gutter) 48px;
+}
+
+.collage-board {
+  position: relative;
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto;
+  aspect-ratio: 880 / 480;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  isolation: isolate;
+}
+
+.collage-item {
+  position: absolute;
+  cursor: grab;
+  touch-action: none;
+  transform: rotate(var(--base-rot, 0deg));
+  transition: transform 0.28s var(--ease-out), filter 0.2s ease;
+  will-change: transform, left, top;
+}
+
+.collage-item:hover {
+  transform: rotate(calc(var(--base-rot, 0deg) + var(--tilt, 3deg)));
+}
+
+.collage-item:active {
+  cursor: grabbing;
+}
+
+.collage-item.is-dragging {
+  transform: rotate(var(--base-rot, 0deg)) scale(1.025);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.1));
+  transition: filter 0.15s ease;
+}
+
+.collage-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+}
+
+.collage-item.is-polaroid {
+  padding: 6px 6px 22px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 6px;
+}
+
+@media (max-width: 720px) {
+  .collage-banner {
+    margin-top: 64px;
+    padding-bottom: 24px;
+  }
+
+  .collage-board {
+    aspect-ratio: 1 / 1.05;
+  }
+}
+
 

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SITE } from "@/data/portfolio";
 import { PadelScrollRally } from "./PadelScrollRally";
+import { PlayableCollage } from "./PlayableCollage";
 
 interface ToolItem {
   name: string;
@@ -351,36 +352,24 @@ export function AboutClient() {
           </div>
         </section>
 
-        {/* F. CAPABILITIES */}
+        {/* F. OFF THE CLOCK (Quentin text) */}
         <section className="qb2-row">
-          <h2 className="qb2-label">Capabilities</h2>
+          <h2 className="qb2-label">Off the clock</h2>
           <div className="qb2-col">
-            <div className="qb2-caps">
-              <div>
-                <h3 className="qb2-cap__title">Digital Design</h3>
-                <p className="qb2-cap__desc">
-                  Websites, landing pages, interactive portfolios, and design
-                  systems.
-                </p>
-              </div>
-              <div>
-                <h3 className="qb2-cap__title">Product &amp; UX/UI</h3>
-                <p className="qb2-cap__desc">
-                  Mobile applications, user flows, prototyping, and visual
-                  direction.
-                </p>
-              </div>
-              <div>
-                <h3 className="qb2-cap__title">Brand &amp; Visual</h3>
-                <p className="qb2-cap__desc">
-                  Visual identity, art direction, typography, and design
-                  strategy.
-                </p>
-              </div>
-            </div>
+            <p className="qb2-offc__text">
+              Outside work, I{" "}
+              <span className="qb2-offc__word">ride</span> long loops west of
+              Paris, <span className="qb2-offc__word">run</span> the 20k to
+              Saint-Germain at dawn, and{" "}
+              <span className="qb2-offc__word">cook</span> for friends —
+              slightly Bear-coded.
+            </p>
           </div>
         </section>
       </div>
+
+      {/* Interactive draggable collage canvas inspired by shedsgns.me */}
+      <PlayableCollage />
     </main>
   );
 }
