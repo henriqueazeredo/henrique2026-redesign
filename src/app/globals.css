@@ -16,7 +16,7 @@
 
   --fw-regular: 400;
   --fw-medium: 500;
-  --gutter: 24px;
+  --gutter: 64px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -136,7 +136,7 @@ blockquote {
    ========================================= */
 .gn-header {
   position: fixed;
-  top: 12px;
+  top: 52px;
   left: 0;
   right: 0;
   z-index: 120;
@@ -1964,6 +1964,12 @@ body.is-creative-space {
   color: var(--ink-secondary);
 }
 
+@media (max-width: 1024px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
 @media (max-width: 760px) {
   :root {
     --gutter: 16px;
@@ -3218,7 +3224,7 @@ body.is-creative-space {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 20px;
+  bottom: 28px;
   z-index: 110;
   padding: 0 var(--gutter);
   display: flex;
