@@ -2387,7 +2387,7 @@ body.is-creative-space {
 }
 
 .qb2-row {
-  margin-top: 120px;
+  margin-top: 72px;
 }
 
 .qb2-col {
@@ -3322,8 +3322,8 @@ body.is-creative-space {
   z-index: 6;
   width: 100%;
   max-width: 1320px;
-  margin: clamp(96px, 12vh, 140px) auto 0;
-  padding: 24px var(--gutter) 48px;
+  margin: 72px auto 0;
+  padding: 0 var(--gutter) 48px;
 }
 
 .collage-board {
@@ -3392,7 +3392,7 @@ body.is-creative-space {
 .qb2-char-toolkit {
   position: relative;
   width: 360px;
-  height: 380px;
+  height: 340px;
   margin-inline: auto;
   display: flex;
   align-items: center;

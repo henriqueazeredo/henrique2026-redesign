@@ -14,13 +14,13 @@ interface ToolItem {
 }
 
 const TOOLKIT: ToolItem[] = [
-  { name: "Figma", icon: "/images/toolkit/figma.png", x: -165, y: -120, r: -14, delay: 0 },
-  { name: "Claude", icon: "/images/toolkit/claude.png", x: 0, y: -225, r: -4, delay: 40 },
-  { name: "Gemini", icon: "/images/toolkit/gemini.png", x: 165, y: -120, r: 12, delay: 80 },
-  { name: "ChatGPT", icon: "/images/toolkit/chatgpt.png", x: 210, y: 0, r: 11, delay: 120 },
-  { name: "Vercel", icon: "/images/toolkit/vercel.png", x: 165, y: 122, r: 9, delay: 160 },
-  { name: "Creative Cloud", icon: "/images/toolkit/creative-cloud.png", x: -165, y: 124, r: -8, delay: 200 },
-  { name: "Notion", icon: "/images/toolkit/notion.png", x: -210, y: 0, r: -10, delay: 240 },
+  { name: "Figma", icon: "/images/toolkit/figma.png", x: -172, y: -104, r: -12, delay: 0 },
+  { name: "Notion", icon: "/images/toolkit/notion.png", x: -210, y: 0, r: -6, delay: 40 },
+  { name: "Creative Cloud", icon: "/images/toolkit/creative-cloud.png", x: -172, y: 104, r: -10, delay: 80 },
+  { name: "Claude", icon: "/images/toolkit/claude.png", x: 166, y: -136, r: 10, delay: 120 },
+  { name: "Gemini", icon: "/images/toolkit/gemini.png", x: 212, y: -45, r: 8, delay: 160 },
+  { name: "ChatGPT", icon: "/images/toolkit/chatgpt.png", x: 212, y: 46, r: 6, delay: 200 },
+  { name: "Vercel", icon: "/images/toolkit/vercel.png", x: 166, y: 136, r: -8, delay: 240 },
 ];
 
 const EDUCATION = [
