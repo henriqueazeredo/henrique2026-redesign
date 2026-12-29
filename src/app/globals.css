@@ -156,9 +156,9 @@ blockquote {
   flex-direction: column;
   align-items: flex-start;
   font-family: var(--font-sans);
-  font-size: 10px;
-  line-height: 1.55;
-  letter-spacing: 0.02em;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
   white-space: nowrap;
 }
 
@@ -173,33 +173,20 @@ blockquote {
 }
 
 .bg-identity__role {
-  font-weight: 500;
-  color: #888888;
+  font-weight: 400;
+  color: var(--ink-secondary);
 }
 
 .bg-identity__email {
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   color: var(--ink);
-  background: linear-gradient(
-    90deg,
-    #0d0d0d 0%,
-    #777777 35%,
-    #b8b8b8 50%,
-    #555555 65%,
-    #0d0d0d 100%
-  );
-  background-size: 300% 100%;
-  background-position: 0% 0%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  transition: background-position 0.65s var(--ease-out);
+  transition: opacity 0.2s ease;
   cursor: pointer;
 }
 
 .bg-identity__email:hover {
-  background-position: 100% 0%;
+  opacity: 0.55;
 }
 
 .gn-brand-name {
@@ -219,8 +206,9 @@ blockquote {
 
 .gn-nav {
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  inset-inline: 0;
+  margin-inline: auto;
+  width: fit-content;
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -3238,9 +3226,9 @@ body.is-creative-space {
   align-items: center;
   gap: 18px;
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   line-height: 1.5;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
@@ -3253,33 +3241,20 @@ body.is-creative-space {
   gap: 6px;
   pointer-events: auto;
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   line-height: 1.5;
   white-space: nowrap;
 }
 
 .bg-socials__link {
   color: var(--ink);
-  background: linear-gradient(
-    90deg,
-    #0d0d0d 0%,
-    #777777 35%,
-    #b8b8b8 50%,
-    #555555 65%,
-    #0d0d0d 100%
-  );
-  background-size: 300% 100%;
-  background-position: 0% 0%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  transition: background-position 0.65s var(--ease-out);
+  transition: opacity 0.2s ease;
 }
 
 .bg-socials__link:hover {
-  background-position: 100% 0%;
+  opacity: 0.55;
 }
 
 .bg-socials__sep {
@@ -3295,11 +3270,11 @@ body.is-creative-space {
 
   .bg-geo {
     gap: 10px;
-    font-size: 9.5px;
+    font-size: 10.5px;
   }
 
   .bg-socials {
-    font-size: 9.5px;
+    font-size: 10.5px;
   }
 }
 
