@@ -3643,6 +3643,18 @@ body.is-creative-space {
     rotate(calc((var(--base-rot, 0deg) + var(--tilt, 5deg)) * -1));
 }
 
+.padel-live-ball {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+  object-fit: contain;
+}
+
 @media (max-width: 720px) {
   .collage-banner {
     margin-top: 64px;

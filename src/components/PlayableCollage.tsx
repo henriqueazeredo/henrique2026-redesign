@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { playVinylDropSfx, playVinylRemoveSfx } from "@/lib/vinylAudio";
 import { playHelmetChant } from "@/lib/helmetAudio";
+import { playPadelBounceSfx, playPadelHitSfx } from "@/lib/padelAudio";
 
 const YOUTUBE_VIDEO_ID = "ygdVEIrVnIk";
 const YOUTUBE_WATCH_URL = `https://www.youtube.com/watch?v=${YOUTUBE_VIDEO_ID}`;
@@ -182,10 +183,39 @@ function isVinylNearPlayer(list: CollageItem[]): boolean {
 
 export function PlayableCollage() {
   const boardRef = useRef<HTMLDivElement | null>(null);
+  const liveBallRef = useRef<HTMLImageElement | null>(null);
   const [items, setItems] = useState<CollageItem[]>(INITIAL_ITEMS);
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [isOverPlayer, setIsOverPlayer] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [ballActive, setBallActive] = useState(false);
+
+  const racketTrackRef = useRef<{ x: number; y: number; t: number; vx: number; vy: number } | null>(null);
+  const ballPhysicsRef = useRef<{
+    active: boolean;
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    size: number;
+    rot: number;
+    rafId: number;
+    lastTime: number;
+    startedAt: number;
+    lastHitAt: number;
+  }>({
+    active: false,
+    x: 0,
+    y: 0,
+    vx: 0,
+    vy: 0,
+    size: 44,
+    rot: 0,
+    rafId: 0,
+    lastTime: 0,
+    startedAt: 0,
+    lastHitAt: 0,
+  });
 
   const dragStateRef = useRef<{
     id: string;
@@ -199,9 +229,126 @@ export function PlayableCollage() {
     hasLeftPlayer?: boolean;
   } | null>(null);
 
+  const stopBall = () => {
+    const bp = ballPhysicsRef.current;
+    if (bp.rafId) {
+      cancelAnimationFrame(bp.rafId);
+      bp.rafId = 0;
+    }
+    bp.active = false;
+    setBallActive(false);
+  };
+
+  const startBallLoop = () => {
+    const bp = ballPhysicsRef.current;
+    if (bp.rafId) cancelAnimationFrame(bp.rafId);
+    bp.lastTime = performance.now();
+
+    const tick = (now: number) => {
+      if (!bp.active) return;
+      const dt = Math.min((now - bp.lastTime) / 1000, 0.04);
+      bp.lastTime = now;
+
+      // Gravity + light air resistance
+      bp.vy += 1480 * dt;
+      bp.vx *= Math.pow(0.992, dt * 60);
+      bp.vy *= Math.pow(0.997, dt * 60);
+
+      bp.x += bp.vx * dt;
+      bp.y += bp.vy * dt;
+      bp.rot += bp.vx * dt * 0.48;
+
+      const maxX = window.innerWidth - bp.size;
+      const maxY = window.innerHeight - bp.size;
+
+      // Bounce off all 4 screen edges
+      if (bp.x <= 0) {
+        bp.x = 0;
+        bp.vx = Math.abs(bp.vx) * 0.82;
+        playPadelBounceSfx(Math.abs(bp.vx) / 950);
+      } else if (bp.x >= maxX) {
+        bp.x = maxX;
+        bp.vx = -Math.abs(bp.vx) * 0.82;
+        playPadelBounceSfx(Math.abs(bp.vx) / 950);
+      }
+
+      if (bp.y <= 0) {
+        bp.y = 0;
+        bp.vy = Math.abs(bp.vy) * 0.8;
+        playPadelBounceSfx(Math.abs(bp.vy) / 950);
+      } else if (bp.y >= maxY) {
+        bp.y = maxY;
+        const speed = Math.abs(bp.vy);
+        bp.vy = -speed * 0.78;
+        bp.vx *= 0.94;
+        if (speed > 90) {
+          playPadelBounceSfx(speed / 950);
+        }
+      }
+
+      if (liveBallRef.current) {
+        liveBallRef.current.style.transform = `translate3d(${bp.x}px, ${bp.y}px, 0) rotate(${bp.rot}deg)`;
+        liveBallRef.current.style.width = `${bp.size}px`;
+        liveBallRef.current.style.height = `${bp.size}px`;
+      }
+
+      const elapsed = now - bp.startedAt;
+      const nearBottom = bp.y >= maxY - 2;
+      const settled = nearBottom && Math.hypot(bp.vx, bp.vy) < 85 && elapsed > 1200;
+
+      if (settled || elapsed > 7000) {
+        stopBall();
+        return;
+      }
+
+      bp.rafId = requestAnimationFrame(tick);
+    };
+
+    bp.rafId = requestAnimationFrame(tick);
+  };
+
+  const strikeBall = (
+    startX: number,
+    startY: number,
+    size: number,
+    racketVx: number,
+    racketVy: number
+  ) => {
+    const bp = ballPhysicsRef.current;
+    const now = performance.now();
+    if (now - bp.lastHitAt < 220) return;
+    bp.lastHitAt = now;
+
+    // Ensure lively bounce even on a gentle nudge
+    let vx = racketVx * 0.85;
+    let vy = racketVy * 0.85 - 420;
+    const speed = Math.hypot(vx, vy);
+    if (speed < 620) {
+      const dirX = Math.abs(vx) > 40 ? Math.sign(vx) : Math.random() > 0.5 ? 1 : -1;
+      vx = dirX * (520 + Math.random() * 280);
+      vy = -(640 + Math.random() * 260);
+    } else if (speed > 1750) {
+      const s = 1750 / speed;
+      vx *= s;
+      vy *= s;
+    }
+
+    bp.active = true;
+    bp.x = startX;
+    bp.y = startY;
+    bp.vx = vx;
+    bp.vy = vy;
+    bp.size = size;
+    bp.startedAt = now;
+
+    playPadelHitSfx();
+    setBallActive(true);
+    startBallLoop();
+  };
+
   useEffect(() => {
     return () => {
-      // Unmounting automatically stops the YouTube iframe
+      stopBall();
     };
   }, []);
 
@@ -271,6 +418,16 @@ export function PlayableCollage() {
     e.currentTarget.setPointerCapture(e.pointerId);
     setDraggingId(item.id);
 
+    if (item.id === "padel-racket") {
+      racketTrackRef.current = {
+        x: e.clientX,
+        y: e.clientY,
+        t: performance.now(),
+        vx: 0,
+        vy: 0,
+      };
+    }
+
     dragStateRef.current = {
       id: item.id,
       startX: e.clientX,
@@ -289,6 +446,38 @@ export function PlayableCollage() {
     const dxPct = ((e.clientX - state.startX) / state.rectW) * 100;
     const dyPct = ((e.clientY - state.startY) / state.rectH) * 100;
 
+    if (state.id === "padel-racket") {
+      const now = performance.now();
+      const rt = racketTrackRef.current;
+      let vx = 0;
+      let vy = 0;
+      if (rt) {
+        const dt = Math.max((now - rt.t) / 1000, 0.008);
+        vx = (e.clientX - rt.x) / dt;
+        vy = (e.clientY - rt.y) / dt;
+      }
+      racketTrackRef.current = { x: e.clientX, y: e.clientY, t: now, vx, vy };
+
+      // Check collision against live flying ball (mid-air volley!)
+      const board = boardRef.current;
+      const bp = ballPhysicsRef.current;
+      if (board && bp.active) {
+        const rect = board.getBoundingClientRect();
+        const rItem = items.find((it) => it.id === "padel-racket");
+        if (rItem) {
+          const rx = rect.left + ((state.origXPct + dxPct) / 100) * rect.width;
+          const ry = rect.top + ((state.origYPct + dyPct) / 100) * rect.height;
+          const rw = (rItem.widthPct / 100) * rect.width;
+          const rh = rw * 1.04;
+          const bCx = bp.x + bp.size * 0.5;
+          const bCy = bp.y + bp.size * 0.5;
+          if (bCx >= rx && bCx <= rx + rw && bCy >= ry && bCy <= ry + rh * 0.85) {
+            strikeBall(bp.x, bp.y, bp.size, vx, vy);
+          }
+        }
+      }
+    }
+
     setItems((prev) => {
       const next = prev.map((it) =>
         it.id === state.id
@@ -302,6 +491,27 @@ export function PlayableCollage() {
           state.hasLeftPlayer = true;
         }
         setIsOverPlayer(near && (!state.ejectedFromPlayer || !!state.hasLeftPlayer));
+      }
+
+      if (state.id === "padel-racket" && !ballPhysicsRef.current.active) {
+        const board = boardRef.current;
+        const racket = next.find((it) => it.id === "padel-racket");
+        const ball = next.find((it) => it.id === "padel-ball");
+        if (board && racket && ball) {
+          const rCx = racket.xPct + racket.widthPct * 0.5;
+          const rCy = racket.yPct + racket.widthPct * 0.42;
+          const bCx = ball.xPct + ball.widthPct * 0.5;
+          const bCy = ball.yPct + ball.widthPct * 0.5;
+          const hitDist = racket.widthPct * 0.46 + ball.widthPct * 0.5;
+          if (Math.hypot(rCx - bCx, rCy - bCy) < hitDist) {
+            const rect = board.getBoundingClientRect();
+            const size = (ball.widthPct / 100) * rect.width;
+            const startX = rect.left + (ball.xPct / 100) * rect.width;
+            const startY = rect.top + (ball.yPct / 100) * rect.height;
+            const rt = racketTrackRef.current;
+            strikeBall(startX, startY, size, rt?.vx ?? 0, rt?.vy ?? -300);
+          }
+        }
       }
 
       return next;
@@ -393,9 +603,12 @@ export function PlayableCollage() {
           const isVinyl = item.id === "vinyl";
           const isPlayer = item.id === "player";
           const isHelmet = item.id === "helmet-f1";
+          const isBall = item.id === "padel-ball";
 
           // Hide standalone vinyl once it's loaded into the turntable player
           if (isVinyl && isPlaying) return null;
+          // Hide static ball while it is bouncing around the screen
+          if (isBall && ballActive) return null;
 
           const imgSrc =
             isPlayer && isPlaying
@@ -505,6 +718,17 @@ export function PlayableCollage() {
           );
         })}
       </div>
+
+      {ballActive && (
+        <img
+          ref={liveBallRef}
+          src="/images/padel-ball-3d.png"
+          alt=""
+          aria-hidden="true"
+          className="padel-live-ball"
+          draggable={false}
+        />
+      )}
     </section>
   );
 }
