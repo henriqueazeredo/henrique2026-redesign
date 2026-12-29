@@ -3460,6 +3460,24 @@ body.is-creative-space {
   pointer-events: none;
 }
 
+/* Interactive hit-area over the spinning vinyl platter to drag it off */
+.turntable-eject-zone {
+  position: absolute;
+  left: 44.24%;
+  top: 32.80%;
+  width: 52%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%) scaleY(0.534);
+  border-radius: 50%;
+  cursor: grab;
+  z-index: 8;
+  touch-action: none;
+}
+
+.turntable-eject-zone:active {
+  cursor: grabbing;
+}
+
 .music-note {
   position: absolute;
   pointer-events: none;

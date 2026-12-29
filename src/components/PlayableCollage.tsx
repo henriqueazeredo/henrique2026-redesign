@@ -95,6 +95,18 @@ const INITIAL_ITEMS: CollageItem[] = [
     frame: "none",
   },
   {
+    id: "lapras",
+    src: "/images/collage/lapras.png",
+    alt: "Lapras 3D figurine",
+    xPct: 78,
+    yPct: 6,
+    widthPct: 14,
+    rotateDeg: 4,
+    hoverTiltDeg: -4,
+    zIndex: 4,
+    frame: "none",
+  },
+  {
     id: "shot-01",
     src: "/images/shots/01.png",
     alt: "Design exploration",
@@ -166,6 +178,8 @@ export function PlayableCollage() {
     origYPct: number;
     rectW: number;
     rectH: number;
+    ejectedFromPlayer?: boolean;
+    hasLeftPlayer?: boolean;
   } | null>(null);
 
   useEffect(() => {
@@ -185,6 +199,48 @@ export function PlayableCollage() {
           : it
       )
     );
+  };
+
+  const handlePlatterPointerDown = (
+    e: React.PointerEvent<HTMLDivElement>,
+    player: CollageItem
+  ) => {
+    e.stopPropagation();
+    const board = boardRef.current;
+    if (!board) return;
+    const rect = board.getBoundingClientRect();
+
+    // Capture on board so move/up keep firing seamlessly as vinyl mounts
+    board.setPointerCapture(e.pointerId);
+
+    const startXPct = ((e.clientX - rect.left) / rect.width) * 100 - 9;
+    const startYPct = ((e.clientY - rect.top) / rect.height) * 100 - 5.4;
+
+    // Play crisp needle-lift + vinyl slide-off + motor wind-down sound
+    stopVinylMusic();
+    setIsPlaying(false);
+    setIsOverPlayer(false);
+    setDraggingId("vinyl");
+
+    setItems((prev) =>
+      prev.map((it) =>
+        it.id === "vinyl"
+          ? { ...it, xPct: startXPct, yPct: startYPct }
+          : it
+      )
+    );
+
+    dragStateRef.current = {
+      id: "vinyl",
+      startX: e.clientX,
+      startY: e.clientY,
+      origXPct: startXPct,
+      origYPct: startYPct,
+      rectW: rect.width,
+      rectH: rect.height,
+      ejectedFromPlayer: true,
+      hasLeftPlayer: !player,
+    };
   };
 
   const handlePointerDown = (
@@ -224,7 +280,11 @@ export function PlayableCollage() {
       );
 
       if (state.id === "vinyl") {
-        setIsOverPlayer(isVinylNearPlayer(next));
+        const near = isVinylNearPlayer(next);
+        if (state.ejectedFromPlayer && !near) {
+          state.hasLeftPlayer = true;
+        }
+        setIsOverPlayer(near && (!state.ejectedFromPlayer || !!state.hasLeftPlayer));
       }
 
       return next;
@@ -243,7 +303,8 @@ export function PlayableCollage() {
 
     if (state.id === "vinyl") {
       setItems((prev) => {
-        if (isVinylNearPlayer(prev)) {
+        const canSnap = !state.ejectedFromPlayer || !!state.hasLeftPlayer;
+        if (canSnap && isVinylNearPlayer(prev)) {
           startVinylMusic();
           setIsPlaying(true);
         }
@@ -263,7 +324,13 @@ export function PlayableCollage() {
       className="collage-banner"
       aria-label="Interactive playground collage"
     >
-      <div ref={boardRef} className="collage-board">
+      <div
+        ref={boardRef}
+        className="collage-board"
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+      >
         {isPlaying && playerItem && (
           <div
             className="vinyl-now-playing"
@@ -323,9 +390,6 @@ export function PlayableCollage() {
                 } as React.CSSProperties
               }
               onPointerDown={(e) => handlePointerDown(e, item)}
-              onPointerMove={handlePointerMove}
-              onPointerUp={handlePointerUp}
-              onPointerCancel={handlePointerUp}
             >
               <img
                 src={imgSrc}
@@ -375,6 +439,15 @@ export function PlayableCollage() {
 
                   {/* Stationary chrome center spindle pin */}
                   <span className="turntable-spindle" aria-hidden="true" />
+
+                  {/* Interactive drag-off hit zone over the vinyl platter */}
+                  <div
+                    className="turntable-eject-zone"
+                    role="button"
+                    aria-label="Drag vinyl off player to stop music"
+                    title="Drag to remove vinyl"
+                    onPointerDown={(e) => handlePlatterPointerDown(e, item)}
+                  />
 
                   <span className="music-note music-note--1" aria-hidden="true">♪</span>
                   <span className="music-note music-note--2" aria-hidden="true">♫</span>

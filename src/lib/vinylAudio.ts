@@ -198,36 +198,65 @@ function playNeedleDropAndSpinUp(ctx: AudioContext, dest: AudioNode, start: numb
 }
 
 function playNeedleLift(ctx: AudioContext, dest: AudioNode, start: number) {
-  // Quick stylus lift tick + brief downward motor wind-down
-  const tickLen = Math.floor(0.018 * ctx.sampleRate);
+  // 1. Crisp tonearm / stylus lift click
+  const tickLen = Math.floor(0.024 * ctx.sampleRate);
   const tickBuf = ctx.createBuffer(1, tickLen, ctx.sampleRate);
   const tickData = tickBuf.getChannelData(0);
   for (let i = 0; i < tickLen; i++) {
-    tickData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (0.0025 * ctx.sampleRate));
+    tickData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (0.003 * ctx.sampleRate));
   }
   const tickSrc = ctx.createBufferSource();
   tickSrc.buffer = tickBuf;
   const tickBp = ctx.createBiquadFilter();
   tickBp.type = "bandpass";
   tickBp.frequency.setValueAtTime(2800, start);
-  tickBp.Q.setValueAtTime(2.0, start);
+  tickBp.Q.setValueAtTime(1.8, start);
   const tickGain = ctx.createGain();
-  tickGain.gain.setValueAtTime(0.32, start);
-  tickGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.02);
+  tickGain.gain.setValueAtTime(0.48, start);
+  tickGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.026);
   tickSrc.connect(tickBp).connect(tickGain).connect(dest);
   tickSrc.start(start);
-  tickSrc.stop(start + 0.022);
+  tickSrc.stop(start + 0.028);
 
+  // 2. Quick vinyl slide-off / scratch zip as record lifts away
+  const zipLen = Math.floor(0.28 * ctx.sampleRate);
+  const zipBuf = ctx.createBuffer(1, zipLen, ctx.sampleRate);
+  const zipData = zipBuf.getChannelData(0);
+  for (let i = 0; i < zipLen; i++) {
+    const t = i / zipLen;
+    const pop = Math.random() > 0.996 ? (Math.random() * 2 - 1) * 0.5 : 0;
+    const grain = (Math.random() * 2 - 1) * 0.16 * Math.sin(t * Math.PI);
+    zipData[i] = grain + pop;
+  }
+  const zipSrc = ctx.createBufferSource();
+  zipSrc.buffer = zipBuf;
+  const zipBp = ctx.createBiquadFilter();
+  zipBp.type = "bandpass";
+  zipBp.frequency.setValueAtTime(3400, start + 0.01);
+  zipBp.frequency.exponentialRampToValueAtTime(750, start + 0.27);
+  zipBp.Q.setValueAtTime(1.2, start + 0.01);
+  const zipGain = ctx.createGain();
+  zipGain.gain.setValueAtTime(0.0001, start);
+  zipGain.gain.linearRampToValueAtTime(0.32, start + 0.04);
+  zipGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.29);
+  zipSrc.connect(zipBp).connect(zipGain).connect(dest);
+  zipSrc.start(start);
+  zipSrc.stop(start + 0.3);
+
+  // 3. Downward turntable motor wind-down
   const motor = ctx.createOscillator();
   motor.type = "triangle";
-  motor.frequency.setValueAtTime(108, start);
-  motor.frequency.exponentialRampToValueAtTime(38, start + 0.34);
+  motor.frequency.setValueAtTime(114, start);
+  motor.frequency.exponentialRampToValueAtTime(36, start + 0.42);
+  const motorLp = ctx.createBiquadFilter();
+  motorLp.type = "lowpass";
+  motorLp.frequency.setValueAtTime(240, start);
   const motorGain = ctx.createGain();
-  motorGain.gain.setValueAtTime(0.075, start);
-  motorGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.35);
-  motor.connect(motorGain).connect(dest);
+  motorGain.gain.setValueAtTime(0.11, start);
+  motorGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.44);
+  motor.connect(motorLp).connect(motorGain).connect(dest);
   motor.start(start);
-  motor.stop(start + 0.37);
+  motor.stop(start + 0.46);
 }
 
 export function startVinylMusic(): void {
@@ -322,11 +351,14 @@ export function stopVinylMusic(): void {
   }
 
   const now = current.ctx.currentTime;
-  playNeedleLift(current.ctx, current.master, now);
+  const sfxBus = current.ctx.createGain();
+  sfxBus.gain.setValueAtTime(0.38, now);
+  sfxBus.connect(current.ctx.destination);
+  playNeedleLift(current.ctx, sfxBus, now);
 
   current.master.gain.cancelScheduledValues(now);
   current.master.gain.setValueAtTime(Math.max(current.master.gain.value, 0.0001), now);
-  current.master.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
+  current.master.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
 
   window.setTimeout(() => {
     try {
@@ -335,5 +367,5 @@ export function stopVinylMusic(): void {
       // already stopped
     }
     void current.ctx.close().catch(() => {});
-  }, 430);
+  }, 540);
 }
