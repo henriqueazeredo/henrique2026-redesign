@@ -45,7 +45,7 @@ export function PadelScrollRally() {
 
       if (leftEl && rightEl && ballEl) {
         const racketW = vw >= 1280 ? 116 : 92;
-        const racketH = Math.round(racketW * (560 / 307));
+        const racketH = Math.round(racketW * (600 / 291));
         const ballSize = 34;
 
         // Horizontal bounds between inner edges of both rackets
