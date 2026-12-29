@@ -331,7 +331,6 @@ export function PlayableCollage() {
                 src={imgSrc}
                 alt={item.alt}
                 draggable={false}
-                className={isPlayer && isPlaying ? "is-player-groove" : undefined}
                 style={{
                   borderRadius: item.frame === "polaroid" ? "4px" : item.radius,
                 }}
@@ -339,7 +338,44 @@ export function PlayableCollage() {
 
               {isPlayer && isPlaying && (
                 <>
-                  <span className="turntable-sheen" aria-hidden="true" />
+                  {/* Isometric spinning vinyl groove sheen (under label, over black disc) */}
+                  <span className="turntable-disc-iso" aria-hidden="true">
+                    <span className="turntable-disc-spin" />
+                  </span>
+
+                  {/* Isometric spinning red smiley label */}
+                  <span className="turntable-label-iso" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 100 100"
+                      className="turntable-label-spin"
+                    >
+                      <circle cx="50" cy="50" r="49" fill="#d9402c" />
+                      <circle
+                        cx="50"
+                        cy="50"
+                        r="44.5"
+                        fill="none"
+                        stroke="#231c1a"
+                        strokeWidth="1.6"
+                        opacity="0.82"
+                      />
+                      {/* Eyes */}
+                      <ellipse cx="38" cy="39" rx="5.2" ry="6.8" fill="#231c1a" />
+                      <ellipse cx="62" cy="39" rx="5.2" ry="6.8" fill="#231c1a" />
+                      {/* Smile */}
+                      <path
+                        d="M 27 57 Q 50 81 73 57"
+                        fill="none"
+                        stroke="#231c1a"
+                        strokeWidth="4.6"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </span>
+
+                  {/* Stationary chrome center spindle pin */}
+                  <span className="turntable-spindle" aria-hidden="true" />
+
                   <span className="music-note music-note--1" aria-hidden="true">♪</span>
                   <span className="music-note music-note--2" aria-hidden="true">♫</span>
                   <span className="music-note music-note--3" aria-hidden="true">♪</span>
