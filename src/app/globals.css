@@ -2700,6 +2700,8 @@ body.is-creative-space {
   position: absolute;
   top: 0;
   left: 0;
+  width: 72px;
+  height: 72px;
   margin: 0;
   transform: translate(calc(-50% + var(--x) * 0.36), 12px) rotate(var(--r));
   filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.08));
@@ -2709,6 +2711,7 @@ body.is-creative-space {
 .qb2-tool-icon {
   width: 72px;
   height: 72px;
+  max-width: none;
   display: block;
   object-fit: contain;
   user-select: none;
