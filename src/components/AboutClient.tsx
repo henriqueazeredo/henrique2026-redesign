@@ -8,9 +8,7 @@ import { PlayableCollage } from "./PlayableCollage";
 
 interface ToolItem {
   name: string;
-  abbr: string;
-  bg: string;
-  fg: string;
+  icon: string;
   x: number;
   y: number;
   r: number;
@@ -18,13 +16,13 @@ interface ToolItem {
 }
 
 const TOOLKIT: ToolItem[] = [
-  { name: "Figma", abbr: "Fg", bg: "#1e1e1e", fg: "#ffffff", x: -168, y: -12, r: -14, delay: 0 },
-  { name: "Framer", abbr: "Fr", bg: "#0055ff", fg: "#ffffff", x: -112, y: -28, r: -9, delay: 30 },
-  { name: "Next.js", abbr: "Nx", bg: "#0d0d0d", fg: "#ffffff", x: -56, y: -40, r: -4, delay: 60 },
-  { name: "After Effects", abbr: "Ae", bg: "#00005b", fg: "#9999ff", x: 0, y: -46, r: 0, delay: 90 },
-  { name: "Illustrator", abbr: "Ai", bg: "#330000", fg: "#ff9a00", x: 56, y: -40, r: 4, delay: 120 },
-  { name: "Photoshop", abbr: "Ps", bg: "#001e36", fg: "#31a8ff", x: 112, y: -28, r: 9, delay: 150 },
-  { name: "Notion", abbr: "N", bg: "#ffffff", fg: "#0d0d0d", x: 168, y: -12, r: 14, delay: 180 },
+  { name: "Figma", icon: "/images/toolkit/figma.png", x: -168, y: -12, r: -14, delay: 0 },
+  { name: "Claude", icon: "/images/toolkit/claude.png", x: -112, y: -28, r: -9, delay: 30 },
+  { name: "Gemini", icon: "/images/toolkit/gemini.png", x: -56, y: -40, r: -4, delay: 60 },
+  { name: "ChatGPT", icon: "/images/toolkit/chatgpt.png", x: 0, y: -46, r: 0, delay: 90 },
+  { name: "Vercel", icon: "/images/toolkit/vercel.png", x: 56, y: -40, r: 4, delay: 120 },
+  { name: "Notion", icon: "/images/toolkit/notion.png", x: 112, y: -28, r: 9, delay: 150 },
+  { name: "Creative Cloud", icon: "/images/toolkit/creative-cloud.png", x: 168, y: -12, r: 14, delay: 180 },
 ];
 
 const EDUCATION = [
@@ -277,12 +275,14 @@ export function AboutClient() {
                       } as React.CSSProperties
                     }
                   >
-                    <div
+                    <img
+                      src={tool.icon}
+                      alt={tool.name}
                       className="qb2-tool-icon"
-                      style={{ background: tool.bg, color: tool.fg }}
-                    >
-                      {tool.abbr}
-                    </div>
+                      width={72}
+                      height={72}
+                      draggable={false}
+                    />
                     <figcaption>{tool.name}</figcaption>
                   </figure>
                 ))}
