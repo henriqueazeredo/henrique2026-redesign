@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { startVinylMusic, stopVinylMusic } from "@/lib/vinylAudio";
+import { playVinylDropSfx, playVinylRemoveSfx } from "@/lib/vinylAudio";
+
+const YOUTUBE_VIDEO_ID = "ygdVEIrVnIk";
+const YOUTUBE_WATCH_URL = `https://www.youtube.com/watch?v=${YOUTUBE_VIDEO_ID}`;
+const YOUTUBE_EMBED_URL = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
 
 export interface CollageItem {
   id: string;
@@ -184,12 +188,12 @@ export function PlayableCollage() {
 
   useEffect(() => {
     return () => {
-      stopVinylMusic();
+      // Unmounting automatically stops the YouTube iframe
     };
   }, []);
 
   const ejectVinyl = () => {
-    stopVinylMusic();
+    playVinylRemoveSfx();
     setIsPlaying(false);
     setIsOverPlayer(false);
     setItems((prev) =>
@@ -217,7 +221,7 @@ export function PlayableCollage() {
     const startYPct = ((e.clientY - rect.top) / rect.height) * 100 - 5.4;
 
     // Play crisp needle-lift + vinyl slide-off + motor wind-down sound
-    stopVinylMusic();
+    playVinylRemoveSfx();
     setIsPlaying(false);
     setIsOverPlayer(false);
     setDraggingId("vinyl");
@@ -305,7 +309,7 @@ export function PlayableCollage() {
       setItems((prev) => {
         const canSnap = !state.ejectedFromPlayer || !!state.hasLeftPlayer;
         if (canSnap && isVinylNearPlayer(prev)) {
-          startVinylMusic();
+          playVinylDropSfx();
           setIsPlaying(true);
         }
         setIsOverPlayer(false);
@@ -333,22 +337,41 @@ export function PlayableCollage() {
       >
         {isPlaying && playerItem && (
           <div
-            className="vinyl-now-playing"
+            className="vinyl-yt-dock"
             style={{
               left: `${playerItem.xPct + playerItem.widthPct * 0.5}%`,
-              top: `${Math.max(playerItem.yPct - 8, 2)}%`,
+              top: `${Math.max(playerItem.yPct - 4, 2)}%`,
             }}
           >
-            <span className="vinyl-now-playing__dot" aria-hidden="true" />
-            <span>Now playing · Lo-fi groove</span>
-            <button
-              type="button"
-              onClick={ejectVinyl}
-              className="vinyl-now-playing__stop"
-              aria-label="Stop and eject vinyl"
-            >
-              ×
-            </button>
+            <div className="vinyl-now-playing">
+              <span className="vinyl-now-playing__dot" aria-hidden="true" />
+              <span>Weight of Love · The Black Keys</span>
+              <a
+                href={YOUTUBE_WATCH_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="vinyl-now-playing__link"
+                aria-label="Open Weight of Love on YouTube"
+              >
+                YouTube ↗
+              </a>
+              <button
+                type="button"
+                onClick={ejectVinyl}
+                className="vinyl-now-playing__stop"
+                aria-label="Stop and eject vinyl"
+              >
+                ×
+              </button>
+            </div>
+            <div className="vinyl-yt-frame">
+              <iframe
+                src={YOUTUBE_EMBED_URL}
+                title="The Black Keys - Weight of Love (Official Audio)"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
           </div>
         )}
 

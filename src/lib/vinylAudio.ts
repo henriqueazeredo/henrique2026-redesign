@@ -369,3 +369,51 @@ export function stopVinylMusic(): void {
     void current.ctx.close().catch(() => {});
   }, 540);
 }
+
+/** One-shot tactile needle drop + platter spin-up SFX (used with YouTube embed). */
+export function playVinylDropSfx(): void {
+  if (typeof window === "undefined") return;
+  const AudioCtx =
+    window.AudioContext ||
+    (window as typeof window & { webkitAudioContext?: typeof AudioContext })
+      .webkitAudioContext;
+  if (!AudioCtx) return;
+
+  const ctx = new AudioCtx();
+  if (ctx.state === "suspended") {
+    void ctx.resume();
+  }
+  const now = ctx.currentTime;
+  const sfxBus = ctx.createGain();
+  sfxBus.gain.setValueAtTime(0.42, now);
+  sfxBus.connect(ctx.destination);
+  playNeedleDropAndSpinUp(ctx, sfxBus, now);
+
+  window.setTimeout(() => {
+    void ctx.close().catch(() => {});
+  }, 1100);
+}
+
+/** One-shot tactile needle lift + vinyl slide-off + wind-down SFX. */
+export function playVinylRemoveSfx(): void {
+  if (typeof window === "undefined") return;
+  const AudioCtx =
+    window.AudioContext ||
+    (window as typeof window & { webkitAudioContext?: typeof AudioContext })
+      .webkitAudioContext;
+  if (!AudioCtx) return;
+
+  const ctx = new AudioCtx();
+  if (ctx.state === "suspended") {
+    void ctx.resume();
+  }
+  const now = ctx.currentTime;
+  const sfxBus = ctx.createGain();
+  sfxBus.gain.setValueAtTime(0.42, now);
+  sfxBus.connect(ctx.destination);
+  playNeedleLift(ctx, sfxBus, now);
+
+  window.setTimeout(() => {
+    void ctx.close().catch(() => {});
+  }, 600);
+}
