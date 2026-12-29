@@ -323,20 +323,24 @@ export function PlayableCollage() {
     if (now - bp.lastHitAt < 220) return;
     bp.lastHitAt = now;
 
-    // Pass normalized swing speed (0..1) so gentle taps sound light and fast swings SMASH
+    // Dramatic speed curve: gentle tap = soft lob, fast swing = rocket SMASH
     const rawSpeed = Math.hypot(racketVx, racketVy);
-    const hitIntensity = Math.max(0.12, Math.min(1, rawSpeed / 1600));
+    const hitIntensity = Math.max(0.1, Math.min(1, rawSpeed / 1500));
 
-    // Ensure lively bounce even on a gentle nudge
-    let vx = racketVx * 0.85;
-    let vy = racketVy * 0.85 - 420;
+    // Scale transfer multiplier smoothly from 0.75x (tap) up to 1.65x (smash)
+    const powerScale = 0.75 + hitIntensity * 0.9;
+    let vx = racketVx * powerScale;
+    let vy = racketVy * powerScale - (240 + hitIntensity * 260);
     const speed = Math.hypot(vx, vy);
-    if (speed < 620) {
-      const dirX = Math.abs(vx) > 40 ? Math.sign(vx) : Math.random() > 0.5 ? 1 : -1;
-      vx = dirX * (520 + Math.random() * 280);
-      vy = -(640 + Math.random() * 260);
-    } else if (speed > 1750) {
-      const s = 1750 / speed;
+    const minSpeed = 340;
+    const maxSpeed = 3200;
+
+    if (speed < minSpeed) {
+      const dirX = Math.abs(vx) > 25 ? Math.sign(vx) : Math.random() > 0.5 ? 1 : -1;
+      vx = dirX * (280 + Math.random() * 120);
+      vy = -(360 + Math.random() * 120);
+    } else if (speed > maxSpeed) {
+      const s = maxSpeed / speed;
       vx *= s;
       vy *= s;
     }
