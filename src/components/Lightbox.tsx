@@ -51,16 +51,29 @@ export function Lightbox({
     >
       <button
         type="button"
-        className="lightbox__close"
+        className="kura-close"
         onClick={(e) => {
           e.stopPropagation();
           onClose();
         }}
         aria-label="Close shot preview"
       >
-        <span>Close</span>
-        <span className="mono" style={{ fontSize: 10, opacity: 0.6 }}>
-          ESC
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+        <span className="kura-close__tip" aria-hidden="true">
+          Close
         </span>
       </button>
 
