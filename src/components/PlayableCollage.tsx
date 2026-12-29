@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { playVinylDropSfx, playVinylRemoveSfx } from "@/lib/vinylAudio";
+import { playHelmetChant } from "@/lib/helmetAudio";
 
 const YOUTUBE_VIDEO_ID = "ygdVEIrVnIk";
 const YOUTUBE_WATCH_URL = `https://www.youtube.com/watch?v=${YOUTUBE_VIDEO_ID}`;
@@ -108,6 +109,18 @@ const INITIAL_ITEMS: CollageItem[] = [
     rotateDeg: 4,
     hoverTiltDeg: -4,
     zIndex: 4,
+    frame: "none",
+  },
+  {
+    id: "helmet-f1",
+    src: "/images/collage/helmet_f1.png",
+    alt: "Max Verstappen F1 helmet (hover to play chant)",
+    xPct: 60,
+    yPct: 6,
+    widthPct: 13.5,
+    rotateDeg: -6,
+    hoverTiltDeg: 5,
+    zIndex: 5,
     frame: "none",
   },
   {
@@ -379,6 +392,7 @@ export function PlayableCollage() {
           const isDragging = draggingId === item.id;
           const isVinyl = item.id === "vinyl";
           const isPlayer = item.id === "player";
+          const isHelmet = item.id === "helmet-f1";
 
           // Hide standalone vinyl once it's loaded into the turntable player
           if (isVinyl && isPlaying) return null;
@@ -396,6 +410,7 @@ export function PlayableCollage() {
                 item.frame === "polaroid" ? "is-polaroid" : "",
                 isDragging ? "is-dragging" : "",
                 isVinyl ? "is-vinyl" : "",
+                isHelmet ? "is-helmet" : "",
                 isPlayer && isOverPlayer ? "is-drop-target" : "",
                 isPlayer && isPlaying ? "is-player-playing" : "",
               ]
@@ -412,8 +427,17 @@ export function PlayableCollage() {
                   borderRadius: item.radius,
                 } as React.CSSProperties
               }
-              onPointerDown={(e) => handlePointerDown(e, item)}
+              onPointerEnter={isHelmet ? () => playHelmetChant() : undefined}
+              onPointerDown={(e) => {
+                if (isHelmet) playHelmetChant();
+                handlePointerDown(e, item);
+              }}
             >
+              {isHelmet && (
+                <span className="helmet-chant-pill" aria-hidden="true">
+                  Tu tu tu du · Max Verstappen
+                </span>
+              )}
               <img
                 src={imgSrc}
                 alt={item.alt}

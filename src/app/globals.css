@@ -3618,6 +3618,31 @@ body.is-creative-space {
   background: rgba(255, 255, 255, 0.28);
 }
 
+.helmet-chant-pill {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%) translateY(4px) rotate(calc(var(--base-rot, 0deg) * -1));
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #1c1c1c;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  transition: opacity 0.2s ease, transform 0.22s var(--ease-out);
+}
+
+.collage-item.is-helmet:hover .helmet-chant-pill {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0)
+    rotate(calc((var(--base-rot, 0deg) + var(--tilt, 5deg)) * -1));
+}
+
 @media (max-width: 720px) {
   .collage-banner {
     margin-top: 64px;
