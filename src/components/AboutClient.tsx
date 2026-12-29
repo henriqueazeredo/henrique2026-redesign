@@ -16,13 +16,13 @@ interface ToolItem {
 }
 
 const TOOLKIT: ToolItem[] = [
-  { name: "Figma", icon: "/images/toolkit/figma.png", x: -168, y: -12, r: -14, delay: 0 },
-  { name: "Claude", icon: "/images/toolkit/claude.png", x: -112, y: -28, r: -9, delay: 30 },
-  { name: "Gemini", icon: "/images/toolkit/gemini.png", x: -56, y: -40, r: -4, delay: 60 },
-  { name: "ChatGPT", icon: "/images/toolkit/chatgpt.png", x: 0, y: -46, r: 0, delay: 90 },
-  { name: "Vercel", icon: "/images/toolkit/vercel.png", x: 56, y: -40, r: 4, delay: 120 },
-  { name: "Notion", icon: "/images/toolkit/notion.png", x: 112, y: -28, r: 9, delay: 150 },
-  { name: "Creative Cloud", icon: "/images/toolkit/creative-cloud.png", x: 168, y: -12, r: 14, delay: 180 },
+  { name: "Figma", icon: "/images/toolkit/figma.png", x: -134, y: -116, r: -14, delay: 0 },
+  { name: "Claude", icon: "/images/toolkit/claude.png", x: 0, y: -158, r: -4, delay: 40 },
+  { name: "Gemini", icon: "/images/toolkit/gemini.png", x: 132, y: -116, r: 12, delay: 80 },
+  { name: "ChatGPT", icon: "/images/toolkit/chatgpt.png", x: 186, y: -4, r: 11, delay: 120 },
+  { name: "Vercel", icon: "/images/toolkit/vercel.png", x: 146, y: 108, r: 9, delay: 160 },
+  { name: "Creative Cloud", icon: "/images/toolkit/creative-cloud.png", x: -146, y: 112, r: -8, delay: 200 },
+  { name: "Notion", icon: "/images/toolkit/notion.png", x: -188, y: 0, r: -10, delay: 240 },
 ];
 
 const EDUCATION = [
@@ -242,15 +242,15 @@ export function AboutClient() {
           </div>
         </section>
 
-        {/* C. MY TOOLKIT (Interactive macOS-style blue 3D folder) */}
+        {/* C. MY TOOLKIT (Floating 3D character; hovering reveals orbiting 3D app icons) */}
         <section className="qb2-row qb2-row--toolkit">
           <h2 className="qb2-label">My toolkit</h2>
           <div className="qb2-col">
             <div
-              className={`qb2-folder${folderOpen ? " is-open" : ""}`}
+              className={`qb2-char-toolkit${folderOpen ? " is-open" : ""}`}
               role="button"
               tabIndex={0}
-              aria-label="Toggle toolkit folder"
+              aria-label="Toggle toolkit apps around character"
               aria-expanded={folderOpen}
               onClick={() => setFolderOpen((v) => !v)}
               onKeyDown={(e) => {
@@ -260,12 +260,11 @@ export function AboutClient() {
                 }
               }}
             >
-              <div className="qb2-folder__back" aria-hidden="true" />
-              <div className="qb2-folder__items">
-                {TOOLKIT.map((tool, i) => (
+              <div className="qb2-char-toolkit__items" aria-hidden={!folderOpen}>
+                {TOOLKIT.map((tool) => (
                   <figure
                     key={tool.name}
-                    className={`qb2-folder__item${i % 2 === 1 ? " is-alt" : ""}`}
+                    className="qb2-char-toolkit__item"
                     style={
                       {
                         "--x": `${tool.x}px`,
@@ -278,21 +277,23 @@ export function AboutClient() {
                     <img
                       src={tool.icon}
                       alt={tool.name}
-                      className="qb2-tool-icon"
-                      width={72}
-                      height={72}
+                      className="qb2-char-toolkit__icon"
+                      width={64}
+                      height={64}
                       draggable={false}
                     />
                     <figcaption>{tool.name}</figcaption>
                   </figure>
                 ))}
               </div>
-              <div className="qb2-folder__front">
-                <span className="qb2-folder__name">Toolkit</span>
-                <span className="qb2-folder__count">
-                  {TOOLKIT.length} items
-                </span>
-              </div>
+              <img
+                src="/images/toolkit-character.png"
+                alt="3D character of Henrique Azeredo"
+                className="qb2-char-toolkit__figure"
+                width={260}
+                height={260}
+                draggable={false}
+              />
             </div>
           </div>
         </section>

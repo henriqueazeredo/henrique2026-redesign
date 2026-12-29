@@ -3386,4 +3386,136 @@ body.is-creative-space {
   }
 }
 
+/* =========================================
+   FLOATING 3D CHARACTER TOOLKIT (ABOUT)
+   ========================================= */
+.qb2-char-toolkit {
+  position: relative;
+  width: 280px;
+  height: 300px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
 
+.qb2-char-toolkit__figure {
+  position: relative;
+  z-index: 2;
+  width: 260px;
+  height: 260px;
+  max-width: none;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  animation: qb2CharFloat 4.2s ease-in-out infinite;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes qb2CharFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+.qb2-char-toolkit__items {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.qb2-char-toolkit__item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 64px;
+  height: 64px;
+  margin: 0;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.25) rotate(0deg);
+  transition:
+    transform 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d),
+    opacity 0.28s ease var(--d);
+}
+
+.qb2-char-toolkit__icon {
+  width: 64px;
+  height: 64px;
+  max-width: none;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.qb2-char-toolkit__item figcaption {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 6px);
+  transform: translateX(-50%) rotate(calc(var(--r) * -1));
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #2c2c2c;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease calc(var(--d) + 120ms);
+}
+
+.qb2-char-toolkit:hover .qb2-char-toolkit__figure,
+.qb2-char-toolkit:focus-visible .qb2-char-toolkit__figure,
+.qb2-char-toolkit.is-open .qb2-char-toolkit__figure {
+  animation-play-state: paused;
+  transform: translateY(-6px) scale(1.04) rotate(2deg);
+}
+
+.qb2-char-toolkit:hover .qb2-char-toolkit__item,
+.qb2-char-toolkit:focus-visible .qb2-char-toolkit__item,
+.qb2-char-toolkit.is-open .qb2-char-toolkit__item {
+  opacity: 1;
+  transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y)))
+    scale(1) rotate(var(--r));
+}
+
+.qb2-char-toolkit:hover .qb2-char-toolkit__item figcaption,
+.qb2-char-toolkit:focus-visible .qb2-char-toolkit__item figcaption,
+.qb2-char-toolkit.is-open .qb2-char-toolkit__item figcaption {
+  opacity: 1;
+}
+
+@media (max-width: 600px) {
+  .qb2-char-toolkit {
+    width: 240px;
+    height: 260px;
+  }
+
+  .qb2-char-toolkit__figure {
+    width: 210px;
+    height: 210px;
+  }
+
+  .qb2-char-toolkit:hover .qb2-char-toolkit__item,
+  .qb2-char-toolkit:focus-visible .qb2-char-toolkit__item,
+  .qb2-char-toolkit.is-open .qb2-char-toolkit__item {
+    transform: translate(
+        calc(-50% + var(--x) * 0.68),
+        calc(-50% + var(--y) * 0.68)
+      )
+      scale(0.8) rotate(var(--r));
+  }
+}
