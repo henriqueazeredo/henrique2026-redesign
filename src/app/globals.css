@@ -2375,16 +2375,16 @@ body.is-creative-space {
 .qb2-about {
   position: relative;
   z-index: 5;
-  width: 565px;
-  margin-left: calc(50% - 365px);
+  width: min(760px, calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
   padding-top: 120px;
 }
 
 .qb2-intro,
 .qb2-row {
   display: grid;
-  grid-template-columns: 165px 1fr;
-  column-gap: 0;
+  grid-template-columns: 165px minmax(0, 1fr);
+  column-gap: 32px;
 }
 
 .qb2-row {
@@ -2396,8 +2396,8 @@ body.is-creative-space {
 }
 
 .qb2-col {
-  max-width: 400px;
   width: 100%;
+  min-width: 0;
 }
 
 .qb2-label {
@@ -2632,7 +2632,7 @@ body.is-creative-space {
   position: relative;
   width: 300px;
   height: 220px;
-  margin-left: 40px;
+  margin-inline: auto;
   perspective: 800px;
   cursor: pointer;
   outline: none;
@@ -2774,11 +2774,6 @@ body.is-creative-space {
   align-items: center;
   column-gap: 12px;
   row-gap: 6px;
-  transition: opacity 0.2s ease;
-}
-
-.qb2-xp__item:hover {
-  opacity: 0.72;
 }
 
 .qb2-xp__logo {
@@ -2787,10 +2782,6 @@ body.is-creative-space {
   border-radius: 6px;
   object-fit: cover;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
-}
-
-.qb2-edu__item:hover {
-  opacity: 1;
 }
 
 .qb2-edu__logo-img {
