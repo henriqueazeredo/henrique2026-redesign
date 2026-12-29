@@ -3427,12 +3427,12 @@ body.is-creative-space {
 
 .qb2-char-toolkit__figure--default {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translateY(0) scale(1.16);
 }
 
 .qb2-char-toolkit__figure--hover {
   opacity: 0;
-  transform: translateY(10px) scale(0.94);
+  transform: translateY(10px) scale(0.84);
 }
 
 .qb2-char-toolkit__items {
@@ -3491,14 +3491,14 @@ body.is-creative-space {
 .qb2-char-toolkit:focus-visible .qb2-char-toolkit__figure--default,
 .qb2-char-toolkit.is-open .qb2-char-toolkit__figure--default {
   opacity: 0;
-  transform: translateY(-6px) scale(0.96);
+  transform: translateY(-6px) scale(1.1);
 }
 
 .qb2-char-toolkit:hover .qb2-char-toolkit__figure--hover,
 .qb2-char-toolkit:focus-visible .qb2-char-toolkit__figure--hover,
 .qb2-char-toolkit.is-open .qb2-char-toolkit__figure--hover {
   opacity: 1;
-  transform: translateY(-8px) scale(1.04);
+  transform: translateY(-6px) scale(0.9);
 }
 
 .qb2-char-toolkit:hover .qb2-char-toolkit__item,
