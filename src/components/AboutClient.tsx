@@ -82,7 +82,7 @@ const EXPERIENCE = [
     ],
   },
   {
-    icon: "/images/avatar.png",
+    icon: "/images/experience/self-employed.png",
     company: "Self-Employed",
     role: "Visual & Brand Designer (Freelance)",
     years: "Nov 2017 – Dec 2023",
