@@ -4,13 +4,30 @@ import { useEffect, useRef, useState } from "react";
 import { playVinylDropSfx, playVinylRemoveSfx } from "@/lib/vinylAudio";
 import { playPadelBounceSfx, playPadelHitSfx } from "@/lib/padelAudio";
 
+const YOUTUBE_VOLUME = 18;
+
 const YOUTUBE_VIDEO_ID = "ygdVEIrVnIk";
 const YOUTUBE_WATCH_URL = `https://www.youtube.com/watch?v=${YOUTUBE_VIDEO_ID}`;
-const YOUTUBE_EMBED_URL = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
+const YOUTUBE_EMBED_URL = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1`;
 
 const MAX_YOUTUBE_VIDEO_ID = "z2WLO-Akud4";
 const MAX_YOUTUBE_WATCH_URL = `https://www.youtube.com/watch?v=${MAX_YOUTUBE_VIDEO_ID}`;
-const MAX_YOUTUBE_EMBED_URL = `https://www.youtube.com/embed/${MAX_YOUTUBE_VIDEO_ID}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
+const MAX_YOUTUBE_EMBED_URL = `https://www.youtube.com/embed/${MAX_YOUTUBE_VIDEO_ID}?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1`;
+
+function applyYouTubeVolume(iframe: HTMLIFrameElement | null, volume = YOUTUBE_VOLUME) {
+  if (!iframe) return;
+  const send = () => {
+    const win = iframe.contentWindow;
+    if (!win) return;
+    win.postMessage(JSON.stringify({ event: "listening" }), "*");
+    win.postMessage(
+      JSON.stringify({ event: "command", func: "setVolume", args: [volume] }),
+      "*"
+    );
+  };
+  send();
+  [150, 500, 1100, 2000].forEach((delay) => window.setTimeout(send, delay));
+}
 
 export interface CollageItem {
   id: string;
@@ -606,6 +623,7 @@ export function PlayableCollage() {
                 title="The Black Keys - Weight of Love (Official Audio)"
                 allow="autoplay; encrypted-media; picture-in-picture"
                 allowFullScreen
+                onLoad={(e) => applyYouTubeVolume(e.currentTarget)}
               />
             </div>
           </div>
@@ -646,6 +664,7 @@ export function PlayableCollage() {
                 title="Max Verstappen song"
                 allow="autoplay; encrypted-media; picture-in-picture"
                 allowFullScreen
+                onLoad={(e) => applyYouTubeVolume(e.currentTarget)}
               />
             </div>
           </div>
