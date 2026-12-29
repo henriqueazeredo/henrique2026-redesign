@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { SITE } from "@/data/portfolio";
 import { PlayableCollage } from "./PlayableCollage";
 
@@ -102,141 +101,68 @@ const EXPERIENCE = [
 ];
 
 export function AboutClient() {
-  const [time, setTime] = useState<string>("--:--");
-  const [copied, setCopied] = useState(false);
   const [folderOpen, setFolderOpen] = useState(false);
-
-  useEffect(() => {
-    const updateClock = () => {
-      try {
-        const formatted = new Intl.DateTimeFormat("pt-PT", {
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false,
-          timeZone: SITE.timezone,
-        }).format(new Date());
-        setTime(formatted);
-      } catch {
-        setTime("22:20");
-      }
-    };
-
-    updateClock();
-    const id = setInterval(updateClock, 30000);
-    return () => clearInterval(id);
-  }, []);
-
-  const handleCopyEmail = async (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault();
-    try {
-      await navigator.clipboard.writeText(SITE.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      window.location.href = `mailto:${SITE.email}`;
-    }
-  };
 
   return (
     <main className="qb2-page">
       <div className="qb2-about">
-        {/* A. INTRO (Quentin Brivet hero layout from reference image, light mode) */}
+        {/* A. INTRO */}
         <section className="qb2-intro">
-          <div className="qb2-intro__spacer" aria-hidden="true" />
           <div className="qb2-col">
             <img
               src={SITE.avatar}
               alt={SITE.name}
-              className="qb2-avatar qb2-avatar--lg"
+              className="ks-avatar"
               width={48}
               height={48}
             />
 
-            <h1 className="qb2-name-row">
-              <span>I’m</span>
-              <span className="qb2-select-box">
-                <span>{SITE.name}</span>
-                <i className="qb2-handle qb2-handle--tl" aria-hidden="true" />
-                <i className="qb2-handle qb2-handle--tr" aria-hidden="true" />
-                <i className="qb2-handle qb2-handle--bl" aria-hidden="true" />
-                <i className="qb2-handle qb2-handle--br" aria-hidden="true" />
-              </span>
-            </h1>
+            <h1 className="ks-name">{SITE.name}</h1>
 
-            <div className="qb2-currently">
-              <span>Currently at</span>
-              <span className="qb2-currently__pill">
+            <p className="ks-bio">
+              Currently Product, Web &amp; UX/UI Designer at{" "}
+              <a
+                href="https://www.dopastudio.pt/en"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ks-inline-brand"
+              >
                 <img
                   src="/images/experience/dopastudio.png"
                   alt=""
-                  className="qb2-currently__logo"
-                  width={16}
-                  height={16}
+                  width={15}
+                  height={15}
                 />
                 <span>Dopa Studio</span>
-              </span>
-            </div>
-
-            <p className="qb2-hero-claim">
-              I design products, websites
-              <br />
-              and brand systems.
+              </a>{" "}
+              — designing responsive web platforms, landing pages, and digital
+              products while evolving the studio’s design system.
             </p>
 
-            <p className="qb2-lede">
-              Digital designer based in Porto, Portugal. Working across product
-              design, web experiences, and visual identity.
-            </p>
-            <p className="qb2-lede">
-              From end-to-end apps like SnapMeal to brand systems like Arqolo
-              and retail strategy for Pingo Doce.
-            </p>
-
-            <div className="qb2-hero-actions">
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="qb2-btn qb2-btn--light"
+            <p className="ks-bio">
+              Previously 3D Instructor at{" "}
+              <a
+                href="https://cesaedigital.pt/fldrSite/default.aspx"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ks-inline-brand"
               >
-                {copied ? "Copied ✓" : "Get in touch"}
-              </button>
-              <Link href="/projects" className="qb2-btn qb2-btn--blue">
-                Projects
-              </Link>
-            </div>
-          </div>
-        </section>
+                <img
+                  src="/images/experience/cesae.png"
+                  alt=""
+                  width={15}
+                  height={15}
+                />
+                <span>CESAE / ISTEC</span>
+              </a>{" "}
+              and Web Designer at Digital Spirit — plus end-to-end work across
+              SnapMeal, Arqolo, and retail strategy for Pingo Doce.
+            </p>
 
-        {/* B. NOW */}
-        <section className="qb2-row">
-          <h2 className="qb2-label">Now</h2>
-          <div className="qb2-col">
-            <div className="qb2-now-card">
-              <div className="qb2-now-head">
-                <div className="qb2-now-who">
-                  <img
-                    src={SITE.avatar}
-                    alt={SITE.name}
-                    width={28}
-                    height={28}
-                  />
-                  <span className="qb2-now-dot" aria-hidden="true" />
-                </div>
-                <div className="qb2-now-state">
-                  <b>Available</b>
-                  <span>Open to select projects</span>
-                </div>
-                <time className="qb2-now-clock">{time}</time>
-              </div>
-              <div className="qb2-now-body">
-                <p className="qb2-now-where">
-                  <b>Based in Porto</b>, Portugal
-                </p>
-                <p className="qb2-now-sub">
-                  Product design, web experiences, and brand systems.
-                </p>
-              </div>
-            </div>
+            <p className="ks-bio">
+              Based in Porto, Portugal. Always curious about bridging design,
+              3D, and code to ship thoughtful digital experiences.
+            </p>
           </div>
         </section>
 
