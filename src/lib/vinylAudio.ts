@@ -370,50 +370,70 @@ export function stopVinylMusic(): void {
   }, 540);
 }
 
-/** One-shot tactile needle drop + platter spin-up SFX (used with YouTube embed). */
-export function playVinylDropSfx(): void {
-  if (typeof window === "undefined") return;
-  const AudioCtx =
-    window.AudioContext ||
-    (window as typeof window & { webkitAudioContext?: typeof AudioContext })
-      .webkitAudioContext;
-  if (!AudioCtx) return;
+let sfxCtx: AudioContext | null = null;
 
-  const ctx = new AudioCtx();
-  if (ctx.state === "suspended") {
-    void ctx.resume();
+function getSfxCtx(): AudioContext | null {
+  if (typeof window === "undefined") return null;
+  if (!sfxCtx) {
+    const AudioCtx =
+      window.AudioContext ||
+      (window as typeof window & { webkitAudioContext?: typeof AudioContext })
+        .webkitAudioContext;
+    if (!AudioCtx) return null;
+    sfxCtx = new AudioCtx();
   }
-  const now = ctx.currentTime;
-  const sfxBus = ctx.createGain();
-  sfxBus.gain.setValueAtTime(0.42, now);
-  sfxBus.connect(ctx.destination);
-  playNeedleDropAndSpinUp(ctx, sfxBus, now);
-
-  window.setTimeout(() => {
-    void ctx.close().catch(() => {});
-  }, 1100);
+  if (sfxCtx.state === "suspended") {
+    void sfxCtx.resume().catch(() => {});
+  }
+  return sfxCtx;
 }
 
-/** One-shot tactile needle lift + vinyl slide-off + wind-down SFX. */
-export function playVinylRemoveSfx(): void {
-  if (typeof window === "undefined") return;
-  const AudioCtx =
-    window.AudioContext ||
-    (window as typeof window & { webkitAudioContext?: typeof AudioContext })
-      .webkitAudioContext;
-  if (!AudioCtx) return;
+/** One-shot tactile needle drop + platter spin-up SFX (used with YouTube embed). */
+export function playVinylDropSfx(): void {
+  const ctx = getSfxCtx();
+  if (!ctx) return;
 
-  const ctx = new AudioCtx();
-  if (ctx.state === "suspended") {
-    void ctx.resume();
-  }
   const now = ctx.currentTime;
   const sfxBus = ctx.createGain();
-  sfxBus.gain.setValueAtTime(0.42, now);
+  sfxBus.gain.setValueAtTime(0.45, now);
   sfxBus.connect(ctx.destination);
-  playNeedleLift(ctx, sfxBus, now);
+  playNeedleDropAndSpinUp(ctx, sfxBus, now);
+}
 
-  window.setTimeout(() => {
-    void ctx.close().catch(() => {});
-  }, 600);
+/** One-shot crisp click + needle lift + vinyl slide-off + wind-down SFX. */
+export function playVinylRemoveSfx(): void {
+  const ctx = getSfxCtx();
+  if (!ctx) return;
+
+  const now = ctx.currentTime;
+  const sfxBus = ctx.createGain();
+  sfxBus.gain.setValueAtTime(0.65, now);
+  sfxBus.connect(ctx.destination);
+
+  // Tactile mechanical latch "click" when grabbing/removing the vinyl
+  const clickOsc = ctx.createOscillator();
+  clickOsc.type = "triangle";
+  clickOsc.frequency.setValueAtTime(1400, now);
+  clickOsc.frequency.exponentialRampToValueAtTime(280, now + 0.022);
+  const clickGain = ctx.createGain();
+  clickGain.gain.setValueAtTime(0.55, now);
+  clickGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.026);
+  clickOsc.connect(clickGain).connect(sfxBus);
+  clickOsc.start(now);
+  clickOsc.stop(now + 0.03);
+
+  // Secondary pop right as disc detaches from the spindle
+  const popOsc = ctx.createOscillator();
+  popOsc.type = "sine";
+  popOsc.frequency.setValueAtTime(520, now + 0.032);
+  popOsc.frequency.exponentialRampToValueAtTime(140, now + 0.068);
+  const popGain = ctx.createGain();
+  popGain.gain.setValueAtTime(0.0001, now + 0.028);
+  popGain.gain.linearRampToValueAtTime(0.42, now + 0.034);
+  popGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.072);
+  popOsc.connect(popGain).connect(sfxBus);
+  popOsc.start(now + 0.028);
+  popOsc.stop(now + 0.08);
+
+  playNeedleLift(ctx, sfxBus, now);
 }

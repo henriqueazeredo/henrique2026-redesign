@@ -323,6 +323,10 @@ export function PlayableCollage() {
     if (now - bp.lastHitAt < 220) return;
     bp.lastHitAt = now;
 
+    // Pass normalized swing speed (0..1) so gentle taps sound light and fast swings SMASH
+    const rawSpeed = Math.hypot(racketVx, racketVy);
+    const hitIntensity = Math.max(0.12, Math.min(1, rawSpeed / 1600));
+
     // Ensure lively bounce even on a gentle nudge
     let vx = racketVx * 0.85;
     let vy = racketVy * 0.85 - 420;
@@ -345,7 +349,7 @@ export function PlayableCollage() {
     bp.size = size;
     bp.startedAt = now;
 
-    playPadelHitSfx();
+    playPadelHitSfx(hitIntensity);
     setBallActive(true);
     startBallLoop();
   };
@@ -686,8 +690,8 @@ export function PlayableCollage() {
                 } as React.CSSProperties
               }
               onPointerEnter={isHelmet ? () => setIsHelmetPlaying(true) : undefined}
+              onPointerLeave={isHelmet ? () => setIsHelmetPlaying(false) : undefined}
               onPointerDown={(e) => {
-                if (isHelmet) setIsHelmetPlaying(true);
                 handlePointerDown(e, item);
               }}
             >
