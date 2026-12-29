@@ -174,6 +174,9 @@ export function InteractionSounds() {
       const interactive = target.closest("a, button");
       if (!interactive || interactive === lastHovered) return;
 
+      const related = e.relatedTarget as Node | null;
+      if (related && interactive.contains(related)) return;
+
       const now = performance.now();
       if (now - lastHoverTime < 90) {
         lastHovered = interactive;
@@ -191,6 +194,9 @@ export function InteractionSounds() {
     }
 
     function handlePointerOut(e: PointerEvent) {
+      if (!lastHovered) return;
+      const related = e.relatedTarget as Node | null;
+      if (related && lastHovered.contains(related)) return;
       const target = e.target as Element | null;
       if (target && target.closest("a, button") === lastHovered) {
         lastHovered = null;
