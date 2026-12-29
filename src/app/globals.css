@@ -2750,9 +2750,8 @@ body.is-creative-space {
 }
 
 .qb2-edu__logo-img {
-  background: #ffffff;
-  object-fit: contain;
-  padding: 2px;
+  background: #f5f5f5;
+  object-fit: cover;
 }
 
 .qb2-edu__item .qb2-xp__co {
