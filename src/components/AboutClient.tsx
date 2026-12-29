@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { SITE } from "@/data/portfolio";
 import { PlayableCollage } from "./PlayableCollage";
 
@@ -102,6 +102,39 @@ const EXPERIENCE = [
 
 export function AboutClient() {
   const [folderOpen, setFolderOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(SITE.email);
+    } catch {
+      window.location.href = `mailto:${SITE.email}`;
+      return;
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2000);
+  }, []);
+
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.key.toLowerCase() === "c") {
+        void copyEmail();
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [copyEmail]);
 
   return (
     <main className="qb2-page">
@@ -162,6 +195,22 @@ export function AboutClient() {
             <p className="ks-bio">
               Based in Porto, Portugal. Always curious about bridging design,
               3D, and code to ship thoughtful digital experiences.
+            </p>
+
+            <p className="ks-cta">
+              <span>Press</span>
+              <button
+                type="button"
+                onClick={copyEmail}
+                className={`ks-kbd${copied ? " is-copied" : ""}`}
+                aria-label="Copy email address"
+              >
+                {copied ? "✓" : "C"}
+              </button>
+              <span>{copied ? "email copied or" : "to copy my email or"}</span>
+              <a href={`mailto:${SITE.email}`} className="ks-inline-link">
+                send me a message
+              </a>
             </p>
           </div>
         </section>
