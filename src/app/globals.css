@@ -2978,7 +2978,8 @@ body.is-creative-space {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 14px 7px 10px;
+  height: 40px;
+  padding: 0 14px 0 10px;
   border-radius: 12px;
   background: #ffffff;
   border: 1px solid rgba(0, 0, 0, 0.06);
@@ -2992,9 +2993,9 @@ body.is-creative-space {
 }
 
 .qb2-currently__logo {
-  width: 18px;
-  height: 18px;
-  border-radius: 5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
   object-fit: cover;
   display: block;
 }
