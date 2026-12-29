@@ -2979,7 +2979,7 @@ body.is-creative-space {
   align-items: center;
   gap: 8px;
   padding: 7px 14px 7px 10px;
-  border-radius: 999px;
+  border-radius: 12px;
   background: #ffffff;
   border: 1px solid rgba(0, 0, 0, 0.06);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
