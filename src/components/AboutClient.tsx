@@ -15,7 +15,7 @@ interface ToolItem {
 
 const TOOLKIT: ToolItem[] = [
   { name: "Figma", icon: "/images/toolkit/figma.png", x: -165, y: -120, r: -14, delay: 0 },
-  { name: "Claude", icon: "/images/toolkit/claude.png", x: 0, y: -185, r: -4, delay: 40 },
+  { name: "Claude", icon: "/images/toolkit/claude.png", x: 0, y: -225, r: -4, delay: 40 },
   { name: "Gemini", icon: "/images/toolkit/gemini.png", x: 165, y: -120, r: 12, delay: 80 },
   { name: "ChatGPT", icon: "/images/toolkit/chatgpt.png", x: 210, y: 0, r: 11, delay: 120 },
   { name: "Vercel", icon: "/images/toolkit/vercel.png", x: 165, y: 122, r: 9, delay: 160 },
