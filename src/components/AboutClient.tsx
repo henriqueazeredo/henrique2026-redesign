@@ -198,21 +198,24 @@ export function AboutClient() {
             </p>
 
             <p className="ks-cta">
-              <span>Press</span>
-              <button
-                type="button"
-                onClick={copyEmail}
-                className={`ks-kbd${copied ? " is-copied" : ""}`}
-                aria-label="Copy email address"
-              >
-                {copied ? "✓" : "C"}
-              </button>
-              <span>{copied ? "email copied or" : "to copy my email or"}</span>
+              <span className="ks-cta__row">
+                <span>Press</span>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className={`ks-kbd${copied ? " is-copied" : ""}`}
+                  aria-label="Copy email address"
+                >
+                  {copied ? "✓" : "C"}
+                </button>
+                <span>{copied ? "email copied or" : "to copy my email or"}</span>
+              </span>
               <a
                 href={`mailto:${SITE.email}`}
                 className="ks-inline-link"
                 title={SITE.email}
               >
+                <span>send me a message</span>
                 <span className="ks-mail-icon" aria-hidden="true">
                   <svg
                     width="15"
@@ -228,7 +231,6 @@ export function AboutClient() {
                     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                   </svg>
                 </span>
-                <span>send me a message</span>
               </a>
             </p>
           </div>
