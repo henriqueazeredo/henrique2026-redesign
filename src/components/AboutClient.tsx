@@ -284,14 +284,24 @@ export function AboutClient() {
                   </figure>
                 ))}
               </div>
-              <img
-                src="/images/toolkit-character.png"
-                alt="3D character of Henrique Azeredo"
-                className="qb2-char-toolkit__figure"
-                width={260}
-                height={260}
-                draggable={false}
-              />
+              <div className="qb2-char-toolkit__stage">
+                <img
+                  src="/images/toolkit-character-default.png"
+                  alt="3D character of Henrique Azeredo standing with arms crossed"
+                  className="qb2-char-toolkit__figure qb2-char-toolkit__figure--default"
+                  width={260}
+                  height={260}
+                  draggable={false}
+                />
+                <img
+                  src="/images/toolkit-character-hover.png"
+                  alt="3D character of Henrique Azeredo jumping"
+                  className="qb2-char-toolkit__figure qb2-char-toolkit__figure--hover"
+                  width={260}
+                  height={260}
+                  draggable={false}
+                />
+              </div>
             </div>
           </div>
         </section>
