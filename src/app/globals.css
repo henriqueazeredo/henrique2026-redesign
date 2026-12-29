@@ -2795,7 +2795,7 @@ body.is-creative-space {
 }
 
 .qb2-xp__years {
-  font-size: 14px;
+  font-size: 12.5px;
   font-weight: 400;
   line-height: 1;
   color: var(--ink);
@@ -2805,9 +2805,9 @@ body.is-creative-space {
 
 .qb2-xp__role {
   grid-column: 2 / -1;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 400;
-  line-height: 1.25;
+  line-height: 1.3;
   color: var(--ink-secondary);
 }
 
@@ -2818,6 +2818,15 @@ body.is-creative-space {
   font-weight: 400;
   line-height: 1.5;
   color: var(--ink-secondary);
+}
+
+.qb2-xp__body p + p {
+  margin-top: 8px;
+}
+
+.qb2-xp__logo--contain {
+  background: #ffffff;
+  object-fit: contain;
 }
 
 /* Capabilities */
@@ -2970,7 +2979,7 @@ body.is-creative-space {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 12px;
+  padding: 6px 12px 6px 8px;
   border-radius: 10px;
   background: #f4f4f5;
   border: 1px solid rgba(0, 0, 0, 0.05);
@@ -2978,6 +2987,14 @@ body.is-creative-space {
   font-weight: 500;
   color: var(--ink);
   line-height: 1;
+}
+
+.qb2-currently__logo {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  object-fit: cover;
+  display: block;
 }
 
 .qb2-currently__dot {

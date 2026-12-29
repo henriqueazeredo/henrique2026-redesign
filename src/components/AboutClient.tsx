@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { PROJECTS, SITE } from "@/data/portfolio";
+import { SITE } from "@/data/portfolio";
 import { PadelScrollRally } from "./PadelScrollRally";
 
 interface ToolItem {
@@ -44,6 +44,62 @@ const EDUCATION = [
     school: "ISTEC",
     degree: "CTeSP in Development of Multimedia Products",
     years: "Oct 2015 – Jul 2017",
+  },
+];
+
+const EXPERIENCE = [
+  {
+    icon: "/images/experience/dopastudio.png",
+    company: "Dopa Studio",
+    role: "Product, Web & UX/UI Designer",
+    years: "Feb 2026 – Present",
+    location: "Paredes, Portugal",
+    highlights: [
+      "Designed responsive web platforms, landing pages, and digital product experiences, translating requirements into wireframes, UX audits, component libraries, and high-fidelity UI in Figma, Figma Make, and Claude Code.",
+      "Collaborated closely with developers and marketing teams to evolve the studio's design system, streamline developer handoff, and improve usability across client launches.",
+    ],
+  },
+  {
+    icon: "/images/experience/cesae.png",
+    company: "CESAE / ISTEC",
+    role: "3D Instructor",
+    years: "Jan 2023 – Dec 2025",
+    location: "Porto, Portugal",
+    highlights: [
+      "Taught 3D modeling, digital sculpting, animation, and real-time rendering workflows through hands-on instruction, helping students build technical precision, structured problem-solving, and clear visual communication across multimedia projects.",
+      "Integrated storyboarding, research methods, and structured ideation frameworks to guide narrative-driven multimedia work.",
+    ],
+  },
+  {
+    icon: "/images/experience/digitalspirit.png",
+    company: "Digital Spirit",
+    role: "Web & UX/UI Designer",
+    years: "Jan 2020 – Aug 2022",
+    location: "Portugal",
+    highlights: [
+      "Designed and optimized e-commerce platforms using UX/UI best practices to streamline navigation, checkout flows, and user journeys.",
+      "Created wireframes, style guides, interactive prototypes, and cross-platform brand guidelines to support smooth developer handoff and visual consistency.",
+    ],
+  },
+  {
+    icon: "/images/avatar.png",
+    company: "Self-Employed",
+    role: "Visual & Brand Designer (Freelance)",
+    years: "Nov 2017 – Dec 2023",
+    location: "Remote",
+    highlights: [
+      "Delivered brand identities, custom 3D artwork, album and single cover art, motion graphics, and digital visual systems for international artists and independent brands across web and print.",
+    ],
+  },
+  {
+    icon: "/images/experience/covetgroup.png",
+    company: "Covet Group",
+    role: "Graphic Designer",
+    years: "Jan 2017 – Nov 2017",
+    location: "Portugal",
+    highlights: [
+      "Produced multi-channel campaign visuals, newsletters, and international trade fair assets, collaborating with marketing teams to maintain cohesive brand presentation across physical and digital touchpoints.",
+    ],
   },
 ];
 
@@ -113,8 +169,14 @@ export function AboutClient() {
             <div className="qb2-currently">
               <span>Currently at</span>
               <span className="qb2-currently__pill">
-                <span className="qb2-currently__dot" aria-hidden="true" />
-                <span>Freelance · Porto</span>
+                <img
+                  src="/images/experience/dopastudio.png"
+                  alt=""
+                  className="qb2-currently__logo"
+                  width={16}
+                  height={16}
+                />
+                <span>Dopa Studio</span>
               </span>
             </div>
 
@@ -234,30 +296,31 @@ export function AboutClient() {
           </div>
         </section>
 
-        {/* D. SELECTED WORK (Quentin Experience row anatomy) */}
+        {/* D. EXPERIENCE (Quentin Experience row anatomy) */}
         <section className="qb2-row">
-          <h2 className="qb2-label">Selected work</h2>
+          <h2 className="qb2-label">Experience</h2>
           <div className="qb2-col">
             <ol className="qb2-xp">
-              {PROJECTS.map((project) => (
-                <li key={project.slug}>
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    className="qb2-xp__item"
-                  >
-                    <img
-                      src={project.cover}
-                      alt=""
-                      className="qb2-xp__logo"
-                      width={24}
-                      height={24}
-                    />
-                    <span className="qb2-xp__co">{project.title}</span>
-                    <i className="qb2-xp__line" aria-hidden="true" />
-                    <span className="qb2-xp__years">{project.year}</span>
-                    <span className="qb2-xp__role">{project.discipline}</span>
-                    <p className="qb2-xp__body">{project.shortDescription}</p>
-                  </Link>
+              {EXPERIENCE.map((item) => (
+                <li key={`${item.company}-${item.years}`} className="qb2-xp__item">
+                  <img
+                    src={item.icon}
+                    alt={`${item.company} logo`}
+                    className="qb2-xp__logo qb2-xp__logo--contain"
+                    width={24}
+                    height={24}
+                  />
+                  <span className="qb2-xp__co">{item.company}</span>
+                  <i className="qb2-xp__line" aria-hidden="true" />
+                  <span className="qb2-xp__years">{item.years}</span>
+                  <span className="qb2-xp__role">
+                    {item.role} · {item.location}
+                  </span>
+                  <div className="qb2-xp__body">
+                    {item.highlights.map((line, i) => (
+                      <p key={i}>{line}</p>
+                    ))}
+                  </div>
                 </li>
               ))}
             </ol>
