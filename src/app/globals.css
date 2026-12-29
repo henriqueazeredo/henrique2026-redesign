@@ -3667,30 +3667,6 @@ body.is-creative-space {
   opacity: 0.78;
 }
 
-.ks-mail-icon {
-  display: inline-flex;
-  align-items: center;
-  width: 0;
-  opacity: 0;
-  margin-right: 0;
-  overflow: hidden;
-  pointer-events: none;
-  transform: translateX(-4px);
-  transition:
-    width 0.2s var(--ease-out),
-    margin-right 0.2s var(--ease-out),
-    opacity 0.18s ease,
-    transform 0.2s var(--ease-out);
-}
-
-.ks-inline-link:hover .ks-mail-icon,
-.ks-inline-link:focus-visible .ks-mail-icon {
-  width: 15px;
-  opacity: 1;
-  margin-right: 5px;
-  transform: translateX(0);
-}
-
 @media (max-width: 520px) {
   .ks-cta {
     display: flex;
