@@ -9,6 +9,7 @@ export interface Project {
   cover: string;
   coverWidth: number;
   coverHeight: number;
+  logo?: string;
   accent: string;
   role: string;
   team: string;
@@ -55,6 +56,7 @@ export const PROJECTS: Project[] = [
     cover: "/images/covers/snapmeal.png",
     coverWidth: 1926,
     coverHeight: 2760,
+    logo: "/images/logos/snapmeal.svg",
     accent: "#1C1C1A",
     role: "Digital & UX/UI Designer",
     team: "3 Designers",
@@ -95,6 +97,7 @@ export const PROJECTS: Project[] = [
     cover: "/images/covers/pingodoce.png",
     coverWidth: 1250,
     coverHeight: 1668,
+    logo: "/images/logos/pingodoce.png",
     accent: "#14532D",
     role: "Digital Designer",
     team: "1 Project Manager, 4 Designers, 4 Digital Marketeers",

@@ -74,7 +74,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <div className="kura-hero__top-row">
             <span className="kura-tag">
               <img
-                src={project.cover}
+                src={project.logo ?? project.cover}
                 alt=""
                 className="kura-tag__icon"
                 width={20}
