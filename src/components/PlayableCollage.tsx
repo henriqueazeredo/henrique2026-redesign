@@ -30,9 +30,9 @@ const INITIAL_ITEMS: CollageItem[] = [
     id: "avatar-polaroid",
     src: "/images/avatar.png",
     alt: "Henrique Azeredo",
-    xPct: 8,
-    yPct: 16,
-    widthPct: 16,
+    xPct: 6,
+    yPct: 18,
+    widthPct: 13,
     rotateDeg: -6,
     hoverTiltDeg: 3.5,
     zIndex: 3,
@@ -42,9 +42,9 @@ const INITIAL_ITEMS: CollageItem[] = [
     id: "padel-racket",
     src: "/images/collage/padel_racket.png",
     alt: "Padel racket",
-    xPct: 24,
+    xPct: 21,
     yPct: 4,
-    widthPct: 16,
+    widthPct: 19,
     rotateDeg: 14,
     hoverTiltDeg: -4,
     zIndex: 4,
@@ -54,9 +54,9 @@ const INITIAL_ITEMS: CollageItem[] = [
     id: "padel-ball",
     src: "/images/padel-ball-3d.png",
     alt: "Padel ball",
-    xPct: 40,
-    yPct: 22,
-    widthPct: 6.5,
+    xPct: 39,
+    yPct: 26,
+    widthPct: 4.2,
     rotateDeg: -10,
     hoverTiltDeg: 5,
     zIndex: 5,
@@ -66,9 +66,9 @@ const INITIAL_ITEMS: CollageItem[] = [
     id: "vinyl",
     src: "/images/collage/vinyl_black.png",
     alt: "Black vinyl record (drag onto player to play music)",
-    xPct: 6,
-    yPct: 58,
-    widthPct: 18,
+    xPct: 8,
+    yPct: 62,
+    widthPct: 14,
     rotateDeg: -6,
     hoverTiltDeg: 4,
     zIndex: 6,
@@ -79,8 +79,8 @@ const INITIAL_ITEMS: CollageItem[] = [
     src: "/images/collage/player.png",
     alt: "Turntable player",
     xPct: 42,
-    yPct: 44,
-    widthPct: 22,
+    yPct: 42,
+    widthPct: 24,
     rotateDeg: 3,
     hoverTiltDeg: -3,
     zIndex: 5,
@@ -90,9 +90,9 @@ const INITIAL_ITEMS: CollageItem[] = [
     id: "nb-sneaker",
     src: "/images/collage/nb.png",
     alt: "New Balance sneaker",
-    xPct: 72,
-    yPct: 52,
-    widthPct: 20,
+    xPct: 74,
+    yPct: 54,
+    widthPct: 15.5,
     rotateDeg: -6,
     hoverTiltDeg: 4,
     zIndex: 5,
@@ -103,8 +103,8 @@ const INITIAL_ITEMS: CollageItem[] = [
     src: "/images/collage/lapras.png",
     alt: "Lapras 3D figurine",
     xPct: 78,
-    yPct: 6,
-    widthPct: 14,
+    yPct: 8,
+    widthPct: 12,
     rotateDeg: 4,
     hoverTiltDeg: -4,
     zIndex: 4,
@@ -151,7 +151,7 @@ const INITIAL_ITEMS: CollageItem[] = [
   },
 ];
 
-const VINYL_HOME = { xPct: 6, yPct: 58 };
+const VINYL_HOME = { xPct: 8, yPct: 62 };
 
 function isVinylNearPlayer(list: CollageItem[]): boolean {
   const vinyl = list.find((it) => it.id === "vinyl");
@@ -217,8 +217,8 @@ export function PlayableCollage() {
     // Capture on board so move/up keep firing seamlessly as vinyl mounts
     board.setPointerCapture(e.pointerId);
 
-    const startXPct = ((e.clientX - rect.left) / rect.width) * 100 - 9;
-    const startYPct = ((e.clientY - rect.top) / rect.height) * 100 - 5.4;
+    const startXPct = ((e.clientX - rect.left) / rect.width) * 100 - 7;
+    const startYPct = ((e.clientY - rect.top) / rect.height) * 100 - 4.2;
 
     // Play crisp needle-lift + vinyl slide-off + motor wind-down sound
     playVinylRemoveSfx();
