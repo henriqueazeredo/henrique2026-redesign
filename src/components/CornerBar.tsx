@@ -36,7 +36,7 @@ export function CornerBar() {
 
       <nav className="bg-socials" aria-label="Social links">
         <a
-          href="https://x.com"
+          href="https://x.com/henriqueazer"
           target="_blank"
           rel="noopener noreferrer"
           className="bg-socials__link"
@@ -47,7 +47,7 @@ export function CornerBar() {
           |
         </span>
         <a
-          href="https://www.linkedin.com"
+          href="https://www.linkedin.com/in/henriqueazeredo/"
           target="_blank"
           rel="noopener noreferrer"
           className="bg-socials__link"
