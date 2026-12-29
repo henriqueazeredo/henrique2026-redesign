@@ -3562,7 +3562,7 @@ body.is-creative-space {
 }
 
 .ks-bio {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 400;
   line-height: 1.55;
   color: var(--ink-secondary);
@@ -3606,7 +3606,7 @@ body.is-creative-space {
   flex-wrap: wrap;
   gap: 6px;
   margin: 22px 0 0;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 400;
   line-height: 1.5;
   color: var(--ink-secondary);
@@ -3649,6 +3649,8 @@ body.is-creative-space {
 }
 
 .ks-inline-link {
+  display: inline-flex;
+  align-items: center;
   font-weight: 500;
   color: var(--ink);
   border-bottom: 1.5px dotted rgba(13, 13, 13, 0.35);
@@ -3657,7 +3659,31 @@ body.is-creative-space {
   transition: border-color 0.2s ease, opacity 0.2s ease;
 }
 
-.ks-inline-link:hover {
+.ks-inline-link:hover,
+.ks-inline-link:focus-visible {
   border-bottom-color: var(--ink);
   opacity: 0.78;
+}
+
+.ks-mail-icon {
+  display: inline-flex;
+  align-items: center;
+  width: 0;
+  opacity: 0;
+  margin-right: 0;
+  overflow: hidden;
+  transform: translateX(-4px);
+  transition:
+    width 0.22s var(--ease-out),
+    margin-right 0.22s var(--ease-out),
+    opacity 0.18s ease,
+    transform 0.22s var(--ease-out);
+}
+
+.ks-inline-link:hover .ks-mail-icon,
+.ks-inline-link:focus-visible .ks-mail-icon {
+  width: 15px;
+  opacity: 1;
+  margin-right: 5px;
+  transform: translateX(0);
 }
