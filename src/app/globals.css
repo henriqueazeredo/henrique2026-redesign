@@ -2749,6 +2749,22 @@ body.is-creative-space {
   opacity: 1;
 }
 
+.qb2-edu__logo-img {
+  background: #ffffff;
+  object-fit: contain;
+  padding: 2px;
+}
+
+.qb2-edu__item .qb2-xp__co {
+  font-size: 15px;
+  white-space: normal;
+  min-width: 0;
+}
+
+.qb2-edu__item .qb2-xp__years {
+  font-size: 12.5px;
+}
+
 .qb2-edu__logo {
   width: 24px;
   height: 24px;

@@ -28,16 +28,22 @@ const TOOLKIT: ToolItem[] = [
 
 const EDUCATION = [
   {
-    abbr: "01",
-    school: "Your University / School",
-    degree: "Degree / Program — replace with yours",
-    years: "2022–25",
+    icon: "/images/education/edit.png",
+    school: "EDIT. - Disruptive Digital Education",
+    degree: "Postgraduate Specialization in UX/UI Design",
+    years: "Oct 2024 – Feb 2025",
   },
   {
-    abbr: "02",
-    school: "Additional Course / School",
-    degree: "Specialization or Exchange — replace with yours",
-    years: "2024",
+    icon: "/images/education/istec.png",
+    school: "ISTEC",
+    degree: "Bachelor's Degree in Multimedia Engineering",
+    years: "Oct 2017 – Dec 2020",
+  },
+  {
+    icon: "/images/education/istec.png",
+    school: "ISTEC",
+    degree: "CTeSP in Development of Multimedia Products",
+    years: "Oct 2015 – Jul 2017",
   },
 ];
 
@@ -264,10 +270,14 @@ export function AboutClient() {
           <div className="qb2-col">
             <ol className="qb2-xp">
               {EDUCATION.map((item) => (
-                <li key={item.school} className="qb2-xp__item qb2-edu__item">
-                  <span className="qb2-edu__logo" aria-hidden="true">
-                    {item.abbr}
-                  </span>
+                <li key={item.degree} className="qb2-xp__item qb2-edu__item">
+                  <img
+                    src={item.icon}
+                    alt={`${item.school} logo`}
+                    className="qb2-xp__logo qb2-edu__logo-img"
+                    width={24}
+                    height={24}
+                  />
                   <span className="qb2-xp__co">{item.school}</span>
                   <i className="qb2-xp__line" aria-hidden="true" />
                   <span className="qb2-xp__years">{item.years}</span>
