@@ -3281,15 +3281,15 @@ body.is-creative-space {
    OFF THE CLOCK (QUENTIN STYLE)
    ========================================= */
 .qb2-offc__text {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 400;
-  line-height: 2;
+  line-height: 1.5;
   color: var(--ink-secondary);
 }
 
 .qb2-offc__word {
   text-decoration: underline dotted #b5b5b5;
-  text-underline-offset: 4px;
+  text-underline-offset: 3px;
   color: var(--ink);
 }
 
