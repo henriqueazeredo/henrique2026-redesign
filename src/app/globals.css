@@ -140,9 +140,8 @@ blockquote {
   left: 0;
   right: 0;
   z-index: 120;
-  height: 40px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   pointer-events: none;
   padding: 0 var(--gutter);
@@ -150,6 +149,57 @@ blockquote {
 
 .gn-header > * {
   pointer-events: auto;
+}
+
+.bg-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.bg-identity__name {
+  font-weight: 500;
+  color: var(--ink);
+  transition: opacity 0.2s ease;
+}
+
+.bg-identity__name:hover {
+  opacity: 0.65;
+}
+
+.bg-identity__role {
+  font-weight: 500;
+  color: #888888;
+}
+
+.bg-identity__email {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  background: linear-gradient(
+    90deg,
+    #0d0d0d 0%,
+    #777777 35%,
+    #b8b8b8 50%,
+    #555555 65%,
+    #0d0d0d 100%
+  );
+  background-size: 300% 100%;
+  background-position: 0% 0%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: background-position 0.65s var(--ease-out);
+  cursor: pointer;
+}
+
+.bg-identity__email:hover {
+  background-position: 100% 0%;
 }
 
 .gn-brand-name {
@@ -254,6 +304,7 @@ blockquote {
 }
 
 @media (max-width: 640px) {
+  .bg-identity,
   .gn-brand-name,
   .gn-location-time {
     display: none;
