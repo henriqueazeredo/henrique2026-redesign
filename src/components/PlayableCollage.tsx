@@ -5,6 +5,7 @@ import { playVinylDropSfx, playVinylRemoveSfx } from "@/lib/vinylAudio";
 import { playPadelBounceSfx, playPadelHitSfx } from "@/lib/padelAudio";
 
 const YOUTUBE_VOLUME = 18;
+const MAX_YOUTUBE_VOLUME = 8;
 
 const YOUTUBE_VIDEO_ID = "ygdVEIrVnIk";
 const YOUTUBE_WATCH_URL = `https://www.youtube.com/watch?v=${YOUTUBE_VIDEO_ID}`;
@@ -664,7 +665,9 @@ export function PlayableCollage() {
                 title="Max Verstappen song"
                 allow="autoplay; encrypted-media; picture-in-picture"
                 allowFullScreen
-                onLoad={(e) => applyYouTubeVolume(e.currentTarget)}
+                onLoad={(e) =>
+                  applyYouTubeVolume(e.currentTarget, MAX_YOUTUBE_VOLUME)
+                }
               />
             </div>
           </div>
