@@ -1635,9 +1635,9 @@ body.is-creative-space {
    QUENTIN BRIVET-INSPIRED /PROJECTS (WORK)
    ========================================= */
 .qb-works {
-  max-width: 1280px;
+  width: min(1152px, calc(100% - 2 * var(--gutter)));
   margin: 0 auto;
-  padding: clamp(88px, 12vh, 124px) var(--gutter) 96px;
+  padding: clamp(88px, 12vh, 124px) 0 120px;
 }
 
 .qb-works__intro {
@@ -1995,7 +1995,7 @@ body.is-creative-space {
 .kura-cover,
 .kura-body,
 .kura-next-wrap {
-  width: min(1100px, calc(100% - 2 * var(--gutter)));
+  width: min(1152px, calc(100% - 2 * var(--gutter)));
   margin-inline: auto;
 }
 
