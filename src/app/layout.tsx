@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
 import { CornerBar } from "@/components/CornerBar";
 import { InteractionSounds } from "@/components/InteractionSounds";
 import { SITE } from "@/data/portfolio";
@@ -39,7 +38,6 @@ export default function RootLayout({
       <body>
         <Navbar />
         {children}
-        <Footer />
         <CornerBar />
         <InteractionSounds />
       </body>
