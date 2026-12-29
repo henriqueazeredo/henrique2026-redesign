@@ -26,7 +26,7 @@ const TOOLKIT: ToolItem[] = [
 const EDUCATION = [
   {
     icon: "/images/education/edit.png",
-    school: "EDIT. - Disruptive Digital Education",
+    school: "EDIT.",
     degree: "Postgraduate Specialization in UX/UI Design",
     years: "Oct 2024 – Feb 2025",
   },
