@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
 import { PROJECTS, SHOTS, SITE } from "@/data/portfolio";
 
 const NAV_ITEMS = [
@@ -14,27 +13,6 @@ const NAV_ITEMS = [
 
 export function Navbar() {
   const pathname = usePathname();
-  const [time, setTime] = useState<string>("--:--");
-
-  useEffect(() => {
-    const updateClock = () => {
-      try {
-        const formatted = new Intl.DateTimeFormat("pt-PT", {
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false,
-          timeZone: SITE.timezone,
-        }).format(new Date());
-        setTime(formatted);
-      } catch {
-        setTime("15:30");
-      }
-    };
-
-    updateClock();
-    const id = setInterval(updateClock, 30000);
-    return () => clearInterval(id);
-  }, []);
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -70,9 +48,7 @@ export function Navbar() {
         })}
       </nav>
 
-      <div className="gn-location-time" aria-label={`Porto local time: ${time}`}>
-        Porto · {time}
-      </div>
+      <div aria-hidden="true" />
     </header>
   );
 }
