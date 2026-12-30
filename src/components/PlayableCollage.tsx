@@ -9,28 +9,86 @@ const MAX_YOUTUBE_VOLUME = 8;
 
 const YOUTUBE_VIDEO_ID = "ygdVEIrVnIk";
 const YOUTUBE_WATCH_URL = `https://www.youtube.com/watch?v=${YOUTUBE_VIDEO_ID}`;
-const YOUTUBE_EMBED_URL = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1`;
 
 const MAX_YOUTUBE_VIDEO_ID = "z2WLO-Akud4";
 const MAX_YOUTUBE_WATCH_URL = `https://www.youtube.com/watch?v=${MAX_YOUTUBE_VIDEO_ID}`;
-const MAX_YOUTUBE_EMBED_URL = `https://www.youtube.com/embed/${MAX_YOUTUBE_VIDEO_ID}?autoplay=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1`;
 
-function sendYouTubeCommand(
-  iframe: HTMLIFrameElement | null,
-  func: string,
-  args: unknown[] = []
-) {
-  const win = iframe?.contentWindow;
-  if (!win) return;
-  win.postMessage(JSON.stringify({ event: "listening" }), "*");
-  win.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+interface YTPlayer {
+  playVideo: () => void;
+  pauseVideo: () => void;
+  unMute: () => void;
+  mute: () => void;
+  setVolume: (volume: number) => void;
+  seekTo: (seconds: number, allowSeekAhead?: boolean) => void;
+  getIframe?: () => HTMLIFrameElement;
+  destroy: () => void;
 }
 
-function applyYouTubeVolume(iframe: HTMLIFrameElement | null, volume = YOUTUBE_VOLUME) {
+interface YTPlayerOptions {
+  videoId: string;
+  width?: string | number;
+  height?: string | number;
+  playerVars?: Record<string, string | number>;
+  events?: {
+    onReady?: (event: { target: YTPlayer }) => void;
+  };
+}
+
+interface YTNamespace {
+  Player: new (element: HTMLElement, options: YTPlayerOptions) => YTPlayer;
+}
+
+declare global {
+  interface Window {
+    YT?: YTNamespace;
+    onYouTubeIframeAPIReady?: () => void;
+  }
+}
+
+let ytApiPromise: Promise<YTNamespace> | null = null;
+
+function loadYouTubeIframeApi(): Promise<YTNamespace> {
+  if (typeof window === "undefined") {
+    return Promise.reject(new Error("YouTube IFrame API requires a browser"));
+  }
+  if (window.YT?.Player) {
+    return Promise.resolve(window.YT);
+  }
+  if (ytApiPromise) return ytApiPromise;
+
+  ytApiPromise = new Promise<YTNamespace>((resolve) => {
+    const previousReady = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      previousReady?.();
+      if (window.YT?.Player) {
+        resolve(window.YT);
+      }
+    };
+
+    const existingScript = document.querySelector<HTMLScriptElement>(
+      'script[src="https://www.youtube.com/iframe_api"]'
+    );
+    if (!existingScript) {
+      const script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
+      script.async = true;
+      document.head.appendChild(script);
+    }
+  });
+
+  return ytApiPromise;
+}
+
+function configureYouTubeIframe(player: YTPlayer, title: string) {
+  const iframe = player.getIframe?.();
   if (!iframe) return;
-  const send = () => sendYouTubeCommand(iframe, "setVolume", [volume]);
-  send();
-  [150, 500, 1100, 2000].forEach((delay) => window.setTimeout(send, delay));
+  iframe.title = title;
+  iframe.setAttribute(
+    "allow",
+    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  );
+  iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+  iframe.setAttribute("allowfullscreen", "");
 }
 
 export interface CollageItem {
@@ -208,7 +266,14 @@ function isVinylNearPlayer(list: CollageItem[]): boolean {
 export function PlayableCollage() {
   const boardRef = useRef<HTMLDivElement | null>(null);
   const liveBallRef = useRef<HTMLImageElement | null>(null);
-  const helmetIframeRef = useRef<HTMLIFrameElement | null>(null);
+  const vinylFrameRef = useRef<HTMLDivElement | null>(null);
+  const helmetFrameRef = useRef<HTMLDivElement | null>(null);
+  const vinylPlayerRef = useRef<YTPlayer | null>(null);
+  const helmetPlayerRef = useRef<YTPlayer | null>(null);
+  const vinylReadyRef = useRef(false);
+  const helmetReadyRef = useRef(false);
+  const pendingVinylPlayRef = useRef(false);
+  const pendingHelmetPlayRef = useRef(false);
   const [items, setItems] = useState<CollageItem[]>(INITIAL_ITEMS);
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [isOverPlayer, setIsOverPlayer] = useState(false);
@@ -380,13 +445,153 @@ export function PlayableCollage() {
     startBallLoop();
   };
 
+  const playVinylYouTube = () => {
+    pendingVinylPlayRef.current = true;
+    const player = vinylPlayerRef.current;
+    if (!player || !vinylReadyRef.current) return;
+    try {
+      player.unMute();
+      player.setVolume(YOUTUBE_VOLUME);
+      player.playVideo();
+    } catch {
+      // ignore if iframe is still transitioning
+    }
+  };
+
+  const pauseVinylYouTube = () => {
+    pendingVinylPlayRef.current = false;
+    const player = vinylPlayerRef.current;
+    if (!player || !vinylReadyRef.current) return;
+    try {
+      player.pauseVideo();
+    } catch {
+      // ignore if iframe is still transitioning
+    }
+  };
+
+  const playHelmetYouTube = () => {
+    pendingHelmetPlayRef.current = true;
+    const player = helmetPlayerRef.current;
+    if (!player || !helmetReadyRef.current) return;
+    try {
+      player.unMute();
+      player.setVolume(MAX_YOUTUBE_VOLUME);
+      player.playVideo();
+    } catch {
+      // ignore if iframe is still transitioning
+    }
+  };
+
+  const pauseHelmetYouTube = () => {
+    pendingHelmetPlayRef.current = false;
+    const player = helmetPlayerRef.current;
+    if (!player || !helmetReadyRef.current) return;
+    try {
+      player.pauseVideo();
+    } catch {
+      // ignore if iframe is still transitioning
+    }
+  };
+
   useEffect(() => {
+    let cancelled = false;
+
+    const createPlayer = (
+      YT: YTNamespace,
+      container: HTMLDivElement | null,
+      videoId: string,
+      title: string,
+      volume: number,
+      readyRef: React.MutableRefObject<boolean>,
+      pendingRef: React.MutableRefObject<boolean>
+    ): YTPlayer | null => {
+      if (!container) return null;
+      const host = document.createElement("div");
+      container.innerHTML = "";
+      container.appendChild(host);
+
+      const player = new YT.Player(host, {
+        videoId,
+        width: "100%",
+        height: "100%",
+        playerVars: {
+          autoplay: 0,
+          playsinline: 1,
+          rel: 0,
+          modestbranding: 1,
+          origin: window.location.origin,
+        },
+        events: {
+          onReady: ({ target }) => {
+            if (cancelled) return;
+            configureYouTubeIframe(target, title);
+            readyRef.current = true;
+            try {
+              target.setVolume(volume);
+              if (pendingRef.current) {
+                target.unMute();
+                target.setVolume(volume);
+                target.playVideo();
+              }
+            } catch {
+              // ignore transient API errors
+            }
+          },
+        },
+      });
+
+      configureYouTubeIframe(player, title);
+      return player;
+    };
+
+    loadYouTubeIframeApi()
+      .then((YT) => {
+        if (cancelled) return;
+        vinylPlayerRef.current = createPlayer(
+          YT,
+          vinylFrameRef.current,
+          YOUTUBE_VIDEO_ID,
+          "The Black Keys - Weight of Love (Official Audio)",
+          YOUTUBE_VOLUME,
+          vinylReadyRef,
+          pendingVinylPlayRef
+        );
+        helmetPlayerRef.current = createPlayer(
+          YT,
+          helmetFrameRef.current,
+          MAX_YOUTUBE_VIDEO_ID,
+          "Max Verstappen song",
+          MAX_YOUTUBE_VOLUME,
+          helmetReadyRef,
+          pendingHelmetPlayRef
+        );
+      })
+      .catch(() => {
+        // ignore if script fails to load
+      });
+
     return () => {
+      cancelled = true;
       stopBall();
+      vinylReadyRef.current = false;
+      helmetReadyRef.current = false;
+      try {
+        vinylPlayerRef.current?.destroy();
+      } catch {
+        // ignore
+      }
+      try {
+        helmetPlayerRef.current?.destroy();
+      } catch {
+        // ignore
+      }
+      vinylPlayerRef.current = null;
+      helmetPlayerRef.current = null;
     };
   }, []);
 
   const ejectVinyl = () => {
+    pauseVinylYouTube();
     playVinylRemoveSfx();
     setIsPlaying(false);
     setIsOverPlayer(false);
@@ -415,6 +620,7 @@ export function PlayableCollage() {
     const startYPct = ((e.clientY - rect.top) / rect.height) * 100 - 4.2;
 
     // Play crisp needle-lift + vinyl slide-off + motor wind-down sound
+    pauseVinylYouTube();
     playVinylRemoveSfx();
     setIsPlaying(false);
     setIsOverPlayer(false);
@@ -568,6 +774,7 @@ export function PlayableCollage() {
         if (canSnap && isVinylNearPlayer(prev)) {
           playVinylDropSfx();
           setIsPlaying(true);
+          playVinylYouTube();
         }
         setIsOverPlayer(false);
         return prev;
@@ -593,13 +800,14 @@ export function PlayableCollage() {
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
       >
-        {isPlaying && playerItem && (
+        {playerItem && (
           <div
-            className="vinyl-yt-dock"
+            className={`vinyl-yt-dock${isPlaying ? "" : " is-hidden"}`}
             style={{
               left: `${playerItem.xPct + playerItem.widthPct * 0.5}%`,
               top: `${Math.max(playerItem.yPct - 4, 2)}%`,
             }}
+            aria-hidden={!isPlaying}
           >
             <div className="vinyl-now-playing">
               <span className="vinyl-now-playing__dot" aria-hidden="true" />
@@ -622,15 +830,7 @@ export function PlayableCollage() {
                 ×
               </button>
             </div>
-            <div className="vinyl-yt-frame">
-              <iframe
-                src={YOUTUBE_EMBED_URL}
-                title="The Black Keys - Weight of Love (Official Audio)"
-                allow="autoplay; encrypted-media; picture-in-picture"
-                allowFullScreen
-                onLoad={(e) => applyYouTubeVolume(e.currentTarget)}
-              />
-            </div>
+            <div ref={vinylFrameRef} className="vinyl-yt-frame" />
           </div>
         )}
 
@@ -659,7 +859,7 @@ export function PlayableCollage() {
                 type="button"
                 onClick={() => {
                   setIsHelmetPlaying(false);
-                  sendYouTubeCommand(helmetIframeRef.current, "pauseVideo");
+                  pauseHelmetYouTube();
                 }}
                 className="vinyl-now-playing__stop"
                 aria-label="Close Max Verstappen player"
@@ -667,18 +867,7 @@ export function PlayableCollage() {
                 ×
               </button>
             </div>
-            <div className="vinyl-yt-frame">
-              <iframe
-                ref={helmetIframeRef}
-                src={MAX_YOUTUBE_EMBED_URL}
-                title="Max Verstappen song"
-                allow="autoplay; encrypted-media; picture-in-picture"
-                allowFullScreen
-                onLoad={(e) => {
-                  applyYouTubeVolume(e.currentTarget, MAX_YOUTUBE_VOLUME);
-                }}
-              />
-            </div>
+            <div ref={helmetFrameRef} className="vinyl-yt-frame" />
           </div>
         )}
 
@@ -728,11 +917,7 @@ export function PlayableCollage() {
                 isHelmet
                   ? () => {
                       setIsHelmetPlaying(true);
-                      sendYouTubeCommand(helmetIframeRef.current, "unMute");
-                      sendYouTubeCommand(helmetIframeRef.current, "setVolume", [
-                        MAX_YOUTUBE_VOLUME,
-                      ]);
-                      sendYouTubeCommand(helmetIframeRef.current, "playVideo");
+                      playHelmetYouTube();
                     }
                   : undefined
               }
@@ -740,18 +925,14 @@ export function PlayableCollage() {
                 isHelmet
                   ? () => {
                       setIsHelmetPlaying(false);
-                      sendYouTubeCommand(helmetIframeRef.current, "pauseVideo");
+                      pauseHelmetYouTube();
                     }
                   : undefined
               }
               onPointerDown={(e) => {
                 if (isHelmet) {
                   setIsHelmetPlaying(true);
-                  sendYouTubeCommand(helmetIframeRef.current, "unMute");
-                  sendYouTubeCommand(helmetIframeRef.current, "setVolume", [
-                    MAX_YOUTUBE_VOLUME,
-                  ]);
-                  sendYouTubeCommand(helmetIframeRef.current, "playVideo");
+                  playHelmetYouTube();
                 }
                 handlePointerDown(e, item);
               }}
