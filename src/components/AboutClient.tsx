@@ -338,17 +338,17 @@ export function AboutClient() {
           </div>
         </section>
 
-        {/* F. OFF THE CLOCK (Quentin text) */}
+        {/* F. OFF THE CLOCK */}
         <section className="qb2-row">
           <h2 className="qb2-label">Off the clock</h2>
           <div className="qb2-col">
             <p className="qb2-offc__text">
-              Outside work, I{" "}
-              <span className="qb2-offc__word">ride</span> long loops west of
-              Paris, <span className="qb2-offc__word">run</span> the 20k to
-              Saint-Germain at dawn, and{" "}
-              <span className="qb2-offc__word">cook</span> for friends —
-              slightly Bear-coded.
+              Outside work, I’m usually{" "}
+              <span className="qb2-offc__word">playing padel</span> around
+              Porto, going for a <span className="qb2-offc__word">run</span>,{" "}
+              <span className="qb2-offc__word">cooking</span>,{" "}
+              <span className="qb2-offc__word">listening to vinyl</span>, or{" "}
+              <span className="qb2-offc__word">watching Formula 1</span>.
             </p>
           </div>
         </section>
