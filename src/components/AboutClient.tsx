@@ -302,9 +302,7 @@ export function AboutClient() {
                   <span className="qb2-xp__co">{item.company}</span>
                   <i className="qb2-xp__line" aria-hidden="true" />
                   <span className="qb2-xp__years">{item.years}</span>
-                  <span className="qb2-xp__role">
-                    {item.role} · {item.location}
-                  </span>
+                  <span className="qb2-xp__role">{item.role}</span>
                   <div className="qb2-xp__body">
                     {item.highlights.map((line, i) => (
                       <p key={i}>{line}</p>
