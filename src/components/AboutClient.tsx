@@ -169,7 +169,8 @@ export function AboutClient() {
                 <span>Dopa Studio</span>
               </a>{" "}
               — designing responsive web platforms, landing pages, and digital
-              products while evolving the studio’s design system.
+              products while evolving the studio’s design system and
+              streamlining developer handoff.
             </p>
 
             <p className="ks-bio">
@@ -188,13 +189,14 @@ export function AboutClient() {
                 />
                 <span>CESAE / ISTEC</span>
               </a>{" "}
-              and Web Designer at Digital Spirit — plus end-to-end work across
-              SnapMeal, Arqolo, and retail strategy for Pingo Doce.
+              and Web &amp; UX/UI Designer at Digital Spirit — plus end-to-end
+              product and brand work across SnapMeal, Arqolo, and retail
+              strategy for Pingo Doce.
             </p>
 
             <p className="ks-bio">
               Based in Porto, Portugal. Always curious about bridging design,
-              3D, and code to ship thoughtful digital experiences.
+              3D, and AI-assisted code to ship thoughtful digital experiences.
             </p>
 
             <p className="ks-cta">
