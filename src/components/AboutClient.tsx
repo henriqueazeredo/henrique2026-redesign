@@ -50,10 +50,8 @@ const EXPERIENCE = [
     company: "Dopa Studio",
     role: "Product, Web & UX/UI Designer",
     years: "Feb 2026 – Present",
-    location: "Paredes, Portugal",
     highlights: [
-      "Designed responsive web platforms, landing pages, and digital product experiences, translating requirements into wireframes, UX audits, component libraries, and high-fidelity UI in Figma, Figma Make, and Claude Code.",
-      "Collaborated closely with developers and marketing teams to evolve the studio's design system, streamline developer handoff, and improve usability across client launches.",
+      "Designing responsive web platforms, digital products, and the studio’s design system in Figma, Figma Make, and Claude Code.",
     ],
   },
   {
@@ -61,10 +59,8 @@ const EXPERIENCE = [
     company: "CESAE / ISTEC",
     role: "3D Instructor",
     years: "Jan 2023 – Dec 2025",
-    location: "Porto, Portugal",
     highlights: [
-      "Taught 3D modeling, digital sculpting, animation, and real-time rendering workflows through hands-on instruction, helping students build technical precision, structured problem-solving, and clear visual communication across multimedia projects.",
-      "Integrated storyboarding, research methods, and structured ideation frameworks to guide narrative-driven multimedia work.",
+      "Taught 3D modeling, sculpting, animation, and real-time rendering through hands-on, narrative-driven multimedia projects.",
     ],
   },
   {
@@ -72,10 +68,8 @@ const EXPERIENCE = [
     company: "Digital Spirit",
     role: "Web & UX/UI Designer",
     years: "Jan 2020 – Aug 2022",
-    location: "Portugal",
     highlights: [
-      "Designed and optimized e-commerce platforms using UX/UI best practices to streamline navigation, checkout flows, and user journeys.",
-      "Created wireframes, style guides, interactive prototypes, and cross-platform brand guidelines to support smooth developer handoff and visual consistency.",
+      "Designed e-commerce platforms, interactive prototypes, and cross-platform brand guidelines to streamline checkout flows and developer handoff.",
     ],
   },
   {
@@ -83,9 +77,8 @@ const EXPERIENCE = [
     company: "Self-Employed",
     role: "Visual & Brand Designer (Freelance)",
     years: "Nov 2017 – Dec 2023",
-    location: "Remote",
     highlights: [
-      "Delivered brand identities, custom 3D artwork, album and single cover art, motion graphics, and digital visual systems for international artists and independent brands across web and print.",
+      "Created brand identities, custom 3D artwork, cover art, and motion graphics for international artists and independent brands.",
     ],
   },
   {
@@ -93,9 +86,8 @@ const EXPERIENCE = [
     company: "Covet Group",
     role: "Graphic Designer",
     years: "Jan 2017 – Nov 2017",
-    location: "Portugal",
     highlights: [
-      "Produced multi-channel campaign visuals, newsletters, and international trade fair assets, collaborating with marketing teams to maintain cohesive brand presentation across physical and digital touchpoints.",
+      "Produced multi-channel campaign visuals, newsletters, and trade fair assets across physical and digital touchpoints.",
     ],
   },
 ];
