@@ -62,7 +62,7 @@ export const PROJECTS: Project[] = [
     team: "3 Designers",
     overview: [
       "SnapMeal bridges the gap between conscious eating and convenience by connecting users with local chefs who prepare customizable, home-cooked meals. In a market where food delivery apps often lack personalization, transparency, and sustainability, SnapMeal redefines the experience by ensuring every dish aligns with individual tastes, dietary needs, and ingredient preferences.",
-      "We worked on a solution that addresses the core frustrations of modern food delivery — limited meal personalization, unclear ingredient information, and the absence of a real connection with the person preparing the food. With SnapMeal, users can easily discover meals tailored to their lifestyle and even interact with chefs through live preparation streams, creating a more trustworthy and engaging experience.",
+      "We worked on a solution that addresses the core frustrations of modern food delivery: limited meal personalization, unclear ingredient information, and the absence of a real connection with the person preparing the food. With SnapMeal, users can easily discover meals tailored to their lifestyle and even interact with chefs through live preparation streams, creating a more trustworthy and engaging experience.",
     ],
     problem:
       "Food delivery apps lack personalization, transparency, and sustainability. Users struggle to find meals that fit their dietary needs, with limited ingredient information and no connection with the chefs. This results in a less engaging and untrustworthy experience.",
@@ -102,7 +102,7 @@ export const PROJECTS: Project[] = [
     role: "Digital Designer",
     team: "1 Project Manager, 4 Designers, 4 Digital Marketeers",
     overview: [
-      "Pingo Doce, Portugal’s oldest modern retail chain, reached its 45th anniversary facing increasing competitive pressure. With over 460 stores and a private label representing 40% of total sales, the brand needed to strengthen its emotional connection with consumers — especially within the Indulgence category, where decisions are driven more by impulse than rational planning.",
+      "Pingo Doce, Portugal’s oldest modern retail chain, reached its 45th anniversary facing increasing competitive pressure. With over 460 stores and a private label representing 40% of total sales, the brand needed to strengthen its emotional connection with consumers, especially within the Indulgence category, where decisions are driven more by impulse than rational planning.",
       "We worked on a new strategy for Pingo Doce’s indulgent product line, aiming to reshape how customers discover and buy items like ice cream, cookies, chocolates, and snacks. The approach focused on emotional and social relevance by introducing themed packs for specific moments and moods, such as “Movie Night,” “Game Day,” and “Chill at Home.” This helped reposition the category around shared experiences rather than isolated products.",
     ],
     problem:
@@ -175,7 +175,7 @@ export const PROJECTS: Project[] = [
     team: "Independent Design Contribution",
     overview: [
       "Dotmoovs is an AI-powered platform that makes physical activity accessible to anyone, anywhere. By combining real-time video performance analysis with gamified sports challenges, it allows users to compete, track progress, and earn rewards based on skill and consistency. The platform removes physical and geographical barriers, enabling fair, skill-matched competitions and creating new opportunities for people to engage, improve, and even monetize their time and talent.",
-      "I designed a landing page for Dotmoovs to help users better understand the app and increase downloads. The goal was to present the platform’s core features clearly — competition, analysis, and rewards — while building trust and emphasizing accessibility. The final design provides a straightforward introduction to the product, guiding users toward the app and strengthening the overall acquisition funnel.",
+      "I designed a landing page for Dotmoovs to help users better understand the app and increase downloads. The goal was to present the platform’s core features clearly (competition, analysis, and rewards) while building trust and emphasizing accessibility. The final design provides a straightforward introduction to the product, guiding users toward the app and strengthening the overall acquisition funnel.",
     ],
     highlights: [
       { value: "AI", label: "Real-Time Video Analysis" },

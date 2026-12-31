@@ -15,16 +15,16 @@ const geist = Geist({
 
 export const metadata: Metadata = {
   title: `${SITE.name} — ${SITE.role}`,
-  description: `${SITE.name} — Digital Designer based in Porto, Portugal. Building websites, apps, and brand systems.`,
+  description: `${SITE.name}, Digital Designer based in Porto, Portugal. Building websites, apps, and brand systems.`,
   openGraph: {
     title: `${SITE.name} — ${SITE.role}`,
-    description: `${SITE.name} — Digital Designer based in Porto, Portugal.`,
+    description: `${SITE.name}, Digital Designer based in Porto, Portugal.`,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE.name} — ${SITE.role}`,
-    description: `${SITE.name} — Digital Designer based in Porto, Portugal.`,
+    description: `${SITE.name}, Digital Designer based in Porto, Portugal.`,
   },
 };
 

@@ -159,8 +159,8 @@ export function AboutClient() {
                   height={15}
                 />
                 <span>Dopa Studio</span>
-              </a>{" "}
-              — designing responsive web platforms, landing pages, and digital
+              </a>
+              , designing responsive web platforms, landing pages, and digital
               products while evolving the studio’s design system and
               streamlining developer handoff.
             </p>
@@ -181,7 +181,7 @@ export function AboutClient() {
                 />
                 <span>CESAE / ISTEC</span>
               </a>{" "}
-              and Web &amp; UX/UI Designer at Digital Spirit — plus end-to-end
+              and Web &amp; UX/UI Designer at Digital Spirit, plus end-to-end
               product and brand work across SnapMeal, Arqolo, and retail
               strategy for Pingo Doce.
             </p>

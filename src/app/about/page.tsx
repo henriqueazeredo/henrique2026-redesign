@@ -4,7 +4,7 @@ import { SITE } from "@/data/portfolio";
 
 export const metadata: Metadata = {
   title: `About — ${SITE.name}`,
-  description: `About ${SITE.name} — Digital Designer based in Porto, Portugal.`,
+  description: `About ${SITE.name}, Digital Designer based in Porto, Portugal.`,
 };
 
 export default function AboutPage() {

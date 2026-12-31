@@ -95,7 +95,7 @@ export function HomeClient({ projects, shots }: HomeClientProps) {
       title: s.title,
       subtitle: s.category,
       description:
-        "Selected visual exploration from Henrique Azeredo's digital design archive — focusing on composition, typography, and interface clarity.",
+        "Selected visual exploration from Henrique Azeredo's digital design archive, focusing on composition, typography, and interface clarity.",
       src: s.src,
       aspect: s.width / s.height,
     }));

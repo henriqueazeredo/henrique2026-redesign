@@ -4,7 +4,7 @@ import { PROJECTS, SITE } from "@/data/portfolio";
 
 export const metadata: Metadata = {
   title: `Projects — ${SITE.name}`,
-  description: `Selected case studies by ${SITE.name} — across web, product, and brand.`,
+  description: `Selected case studies by ${SITE.name} across web, product, and brand.`,
 };
 
 export default function ProjectsPage() {
@@ -14,7 +14,7 @@ export default function ProjectsPage() {
         <h1 className="qb-works__title">Selected work</h1>
         <p className="qb-works__lede">
           Work I designed, shaped, and shipped. Different scales, different kinds
-          of problems — across web, product, and brand.
+          of problems across web, product, and brand.
         </p>
       </header>
 
