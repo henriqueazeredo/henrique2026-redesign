@@ -1087,9 +1087,7 @@ body.is-creative-space {
   position: fixed;
   inset: 0;
   z-index: 180;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: #ffffff;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1129,9 +1127,9 @@ body.is-creative-space {
   max-height: 76vh;
   border-radius: 0;
   overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--bg-subtle);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.08);
+  border: none;
+  background: transparent;
+  box-shadow: none;
 }
 
 .lightbox__img {
