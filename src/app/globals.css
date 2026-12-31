@@ -1127,7 +1127,7 @@ body.is-creative-space {
 .lightbox__frame {
   max-width: min(1160px, 92vw);
   max-height: 76vh;
-  border-radius: 6px;
+  border-radius: 0;
   overflow: hidden;
   border: 1px solid var(--border);
   background: var(--bg-subtle);
