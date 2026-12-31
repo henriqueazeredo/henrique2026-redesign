@@ -89,9 +89,6 @@ export function Lightbox({
         onClick={(e) => e.stopPropagation()}
       >
         <div>
-          <span className="mono" style={{ fontSize: 11, color: "var(--ink-muted)", marginRight: 10 }}>
-            #{shot.index}
-          </span>
           <span className="lightbox__title">{shot.title}</span>
           <span className="lightbox__subtitle">{shot.category}</span>
         </div>
