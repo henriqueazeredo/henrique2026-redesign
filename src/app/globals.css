@@ -2148,7 +2148,7 @@ body.is-creative-space {
 }
 
 .kura-cover {
-  border-radius: 16px;
+  border-radius: 0;
   overflow: hidden;
   background: #fafafa;
 }
@@ -2237,7 +2237,7 @@ body.is-creative-space {
 
 .kura-asset__frame {
   width: 100%;
-  border-radius: 16px;
+  border-radius: 0;
   overflow: hidden;
   background: #fafafa;
 }
@@ -2249,7 +2249,7 @@ body.is-creative-space {
 }
 
 .kura-asset__grid {
-  border-radius: 16px;
+  border-radius: 0;
   overflow: hidden;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
