@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Shot } from "@/data/portfolio";
 import { Lightbox } from "./Lightbox";
 
-type ViewMode = "grid" | "shelf" | "list";
+type ViewMode = "grid" | "shelf";
 
 interface ShotsClientProps {
   shots: Shot[];
@@ -21,11 +21,6 @@ export function ShotsClient({ shots }: ShotsClientProps) {
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [columns, setColumns] = useState<number>(3);
   const [shelfIndex, setShelfIndex] = useState<number>(0);
-  const [hoveredListIdx, setHoveredListIdx] = useState<number | null>(null);
-  const [previewPos, setPreviewPos] = useState<{ x: number; y: number }>({
-    x: 0,
-    y: 0,
-  });
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const wheelLockRef = useRef<number>(0);
 
@@ -69,31 +64,19 @@ export function ShotsClient({ shots }: ShotsClientProps) {
   };
 
   const activeShelfShot = shots[shelfIndex];
-  const hoveredListShot = hoveredListIdx !== null ? shots[hoveredListIdx] : null;
 
   return (
     <main className="qb-works shots-page">
-      <header className="qb-works__intro">
-        <h1 className="qb-works__title">
-          Shots <span className="qb-works__count">{shots.length}</span>
-        </h1>
-        <p className="qb-works__lede">
-          A collection of visual explorations, interface details, and design
-          studies across web, mobile, and brand.
-        </p>
-      </header>
-
-      {/* Toolbar: Segmented Grid / Shelf / List switcher + Grid columns slider */}
+      {/* Centered Toolbar: Grid / Shelf switcher + Grid column slider */}
       <div className="shots-toolbar">
         <div
           className="shots-segmented"
           role="radiogroup"
           aria-label="Shots view mode"
         >
-          {(["grid", "shelf", "list"] as ViewMode[]).map((mode) => {
+          {(["grid", "shelf"] as ViewMode[]).map((mode) => {
             const active = viewMode === mode;
-            const label =
-              mode === "grid" ? "Grid" : mode === "shelf" ? "Shelf" : "List";
+            const label = mode === "grid" ? "Grid" : "Shelf";
             return (
               <button
                 key={mode}
@@ -111,9 +94,6 @@ export function ShotsClient({ shots }: ShotsClientProps) {
 
         {viewMode === "grid" && (
           <div className="shots-slider">
-            <label htmlFor="shots-cols-range" className="shots-slider__label">
-              Columns
-            </label>
             <div className="shots-slider__track-wrap">
               <input
                 id="shots-cols-range"
@@ -135,7 +115,6 @@ export function ShotsClient({ shots }: ShotsClientProps) {
                 ))}
               </div>
             </div>
-            <span className="shots-slider__value">{columns}</span>
           </div>
         )}
       </div>
@@ -171,7 +150,7 @@ export function ShotsClient({ shots }: ShotsClientProps) {
         </section>
       )}
 
-      {/* SHELF VIEW: 3D Cover-Flow bookshelf with wheel & arrow navigation */}
+      {/* SHELF VIEW: 3D Cover-Flow bookshelf with full opacity cards */}
       {viewMode === "shelf" && activeShelfShot && (
         <section
           className="shots-shelf"
@@ -206,7 +185,6 @@ export function ShotsClient({ shots }: ShotsClientProps) {
                 const translateZ = isCenter ? 60 : -140 - abs * 42;
                 const rotateY = isCenter ? 0 : sign * -46;
                 const scale = isCenter ? 1 : Math.max(0.72, 0.86 - abs * 0.04);
-                const opacity = isCenter ? 1 : Math.max(0.28, 0.9 - abs * 0.14);
                 const zIndex = 20 - abs;
 
                 return (
@@ -216,7 +194,7 @@ export function ShotsClient({ shots }: ShotsClientProps) {
                     className={`shots-shelf__card${isCenter ? " is-active" : ""}`}
                     style={{
                       transform: `translate(-50%, -50%) translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
-                      opacity,
+                      opacity: 1,
                       zIndex,
                     }}
                     onClick={() => {
@@ -258,44 +236,6 @@ export function ShotsClient({ shots }: ShotsClientProps) {
               {activeShelfShot.category}
             </span>
           </div>
-        </section>
-      )}
-
-      {/* LIST VIEW: Minimal hairline rows with floating hover preview */}
-      {viewMode === "list" && (
-        <section
-          className="shots-list"
-          aria-label="Visual shots list"
-          onPointerMove={(e) =>
-            setPreviewPos({ x: e.clientX, y: e.clientY })
-          }
-          onPointerLeave={() => setHoveredListIdx(null)}
-        >
-          {shots.map((shot, idx) => (
-            <button
-              key={shot.id}
-              type="button"
-              className="shots-list__row"
-              onPointerEnter={() => setHoveredListIdx(idx)}
-              onClick={() => setLightboxIndex(idx)}
-              aria-label={`Inspect ${shot.title}`}
-            >
-              <span className="shots-list__title">{shot.title}</span>
-              <span className="shots-list__category">{shot.category}</span>
-            </button>
-          ))}
-
-          {hoveredListShot && (
-            <div
-              className="shots-list__preview"
-              style={{
-                transform: `translate3d(${previewPos.x + 28}px, ${previewPos.y - 84}px, 0)`,
-              }}
-              aria-hidden="true"
-            >
-              <img src={hoveredListShot.src} alt="" />
-            </div>
-          )}
         </section>
       )}
 
