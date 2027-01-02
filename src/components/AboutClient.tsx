@@ -150,8 +150,10 @@ export function AboutClient() {
               <BioPeekLink
                 href="https://www.dopastudio.pt/en"
                 className="ks-inline-brand"
-                mediaSrc="/images/bio-preview/dopa-studio.jpg"
-                mediaAlt="Dopa Studio preview"
+                mediaType="video"
+                mediaSrc="https://stream.mux.com/Ig1ptM97o3i3oa1qbjbz02bGIImnEk3oiIUYgbvVy4iA/1080p.mp4"
+                poster="https://image.mux.com/Ig1ptM97o3i3oa1qbjbz02bGIImnEk3oiIUYgbvVy4iA/thumbnail.webp?time=0"
+                mediaAlt="Dopa Studio showreel preview"
                 title="Dopa Studio"
                 subtitle="Product, Web & UX/UI"
               >

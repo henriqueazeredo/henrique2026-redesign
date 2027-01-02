@@ -9,6 +9,7 @@ interface BioPeekLinkProps {
   mediaSrc: string;
   mediaType?: "image" | "video";
   mediaAlt?: string;
+  poster?: string;
   title?: string;
   subtitle?: string;
   children: React.ReactNode;
@@ -25,11 +26,13 @@ export function BioPeekLink({
   mediaSrc,
   mediaType = "image",
   mediaAlt = "",
+  poster,
   title,
   subtitle,
   children,
 }: BioPeekLinkProps) {
   const triggerRef = useRef<HTMLAnchorElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const lastXRef = useRef<number | null>(null);
   const idleTimerRef = useRef<number | null>(null);
   const [mounted, setMounted] = useState(false);
@@ -131,6 +134,16 @@ export function BioPeekLink({
     pos.placement === "above" ? `${pos.originX}px 100%` : `${pos.originX}px 0%`;
   const riseY = open ? 0 : pos.placement === "above" ? 10 : -10;
 
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || mediaType !== "video") return;
+    if (open) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [open, mediaType]);
+
   return (
     <>
       <a
@@ -165,8 +178,10 @@ export function BioPeekLink({
               <div className="bio-peek-media">
                 {mediaType === "video" ? (
                   <video
+                    ref={videoRef}
                     src={mediaSrc}
-                    autoPlay
+                    poster={poster}
+                    preload="metadata"
                     loop
                     muted
                     playsInline
