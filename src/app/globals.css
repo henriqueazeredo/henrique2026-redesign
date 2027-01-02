@@ -205,18 +205,21 @@ blockquote {
 }
 
 .gn-nav {
-  position: absolute;
-  inset-inline: 0;
-  margin-inline: auto;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
   width: fit-content;
   display: inline-flex;
   align-items: center;
   gap: 2px;
   padding: 4px;
   border-radius: 16px;
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: none;
+  pointer-events: auto;
 }
 
 .gn-pill {
@@ -227,7 +230,7 @@ blockquote {
   padding: 0 10px;
   border-radius: 12px;
   background: transparent;
-  color: rgba(13, 13, 13, 0.62);
+  color: rgba(255, 255, 255, 0.65);
   font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 500;
@@ -241,7 +244,7 @@ blockquote {
   display: inline-block;
   font-size: 11px;
   font-weight: 400;
-  color: rgba(13, 13, 13, 0.38);
+  color: rgba(255, 255, 255, 0.45);
   font-variant-numeric: tabular-nums;
   max-width: 0;
   opacity: 0;
@@ -253,8 +256,8 @@ blockquote {
 
 .gn-pill:hover,
 .gn-pill:focus-visible {
-  color: #0d0d0d;
-  background: rgba(13, 13, 13, 0.06);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .gn-pill:hover .gn-pill__count,
@@ -267,17 +270,17 @@ blockquote {
 
 .gn-pill:hover .gn-pill__count,
 .gn-pill:focus-visible .gn-pill__count {
-  color: rgba(13, 13, 13, 0.52);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .gn-pill.is-active {
-  background: #2c2c2c;
-  color: #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+  background: #ffffff;
+  color: #0d0d0d;
+  box-shadow: none;
 }
 
 .gn-pill.is-active .gn-pill__count {
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(13, 13, 13, 0.55);
 }
 
 .gn-location-time {
@@ -296,6 +299,10 @@ blockquote {
   .gn-brand-name,
   .gn-location-time {
     display: none;
+  }
+
+  .gn-nav {
+    bottom: 40px;
   }
 }
 
