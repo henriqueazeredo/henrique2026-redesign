@@ -5,6 +5,7 @@ import { SITE } from "@/data/portfolio";
 
 export function CornerBar() {
   const [time, setTime] = useState<string>("--:--:--");
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const updateClock = () => {
@@ -26,6 +27,16 @@ export function CornerBar() {
     const id = setInterval(updateClock, 1000);
     return () => clearInterval(id);
   }, []);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${SITE.email}`;
+    }
+  };
 
   return (
     <div className="bg-corner-bar">
@@ -54,6 +65,18 @@ export function CornerBar() {
         >
           LinkedIn
         </a>
+        <span className="bg-socials__sep" aria-hidden="true">
+          |
+        </span>
+        <button
+          type="button"
+          onClick={handleCopyEmail}
+          className="bg-socials__link"
+          title={SITE.email}
+          aria-label="Copy email address"
+        >
+          {copied ? "Copied ✓" : "Email"}
+        </button>
       </nav>
     </div>
   );
