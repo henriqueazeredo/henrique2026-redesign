@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { SITE } from "@/data/portfolio";
 import { PlayableCollage } from "./PlayableCollage";
+import { BioPeekLink } from "./BioPeekLink";
 
 interface ToolItem {
   name: string;
@@ -146,11 +147,13 @@ export function AboutClient() {
 
             <p className="ks-bio">
               Currently Product, Web &amp; UX/UI Designer at{" "}
-              <a
+              <BioPeekLink
                 href="https://www.dopastudio.pt/en"
-                target="_blank"
-                rel="noopener noreferrer"
                 className="ks-inline-brand"
+                mediaSrc="/images/bio-preview/dopa-studio.jpg"
+                mediaAlt="Dopa Studio preview"
+                title="Dopa Studio"
+                subtitle="Product, Web & UX/UI"
               >
                 <img
                   src="/images/experience/dopastudio.png"
@@ -159,7 +162,7 @@ export function AboutClient() {
                   height={15}
                 />
                 <span>Dopa Studio</span>
-              </a>
+              </BioPeekLink>
               , designing responsive web platforms, landing pages, and digital
               products while evolving the studio’s design system and
               streamlining developer handoff.
@@ -167,11 +170,13 @@ export function AboutClient() {
 
             <p className="ks-bio">
               Previously 3D Instructor at{" "}
-              <a
+              <BioPeekLink
                 href="https://cesaedigital.pt/fldrSite/default.aspx"
-                target="_blank"
-                rel="noopener noreferrer"
                 className="ks-inline-brand"
+                mediaSrc="/images/bio-preview/cesae-istec.jpg"
+                mediaAlt="CESAE / ISTEC 3D modeling preview"
+                title="CESAE / ISTEC"
+                subtitle="3D Modeling & Animation"
               >
                 <img
                   src="/images/experience/cesae.png"
@@ -180,7 +185,7 @@ export function AboutClient() {
                   height={15}
                 />
                 <span>CESAE / ISTEC</span>
-              </a>{" "}
+              </BioPeekLink>{" "}
               and Web &amp; UX/UI Designer at Digital Spirit, plus end-to-end
               product and brand work across SnapMeal, Arqolo, and retail
               strategy for Pingo Doce.

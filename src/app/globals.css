@@ -4383,3 +4383,85 @@ body.is-creative-space {
   }
 }
 
+/* =========================================
+   ABOUT BIO HOVER PREVIEW (ANUDEEP-STYLE)
+   ========================================= */
+.bio-peek-preview {
+  position: fixed;
+  z-index: 220;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.16s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.18s;
+  will-change: transform, opacity;
+}
+
+.bio-peek-preview.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.16s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+.bio-peek-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(40, 36, 20, 0.18);
+}
+
+.bio-peek-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px #e0dfdc;
+}
+
+.bio-peek-media {
+  width: 100%;
+  height: 144px;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.bio-peek-media img,
+.bio-peek-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bio-peek-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 9px 12px 11px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.bio-peek-caption__title {
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.bio-peek-caption__sub {
+  font-weight: 400;
+  color: var(--ink-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bio-peek-preview {
+    transition: opacity 0.12s ease;
+  }
+}
+
+
